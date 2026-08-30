@@ -1,127 +1,158 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mukammal Dizayndagi Sayt</title>
+    <title>TERMINAL - SYSTEM ACCESS</title>
     <style>
-        /* Asosiy uslublar */
-        * {
+        /* Asosiy xakerlik uslublari */
+        body, html {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #0f172a;
-            color: #f8fafc;
+            height: 100%;
+            overflow: hidden;
+            background-color: black;
+            color: #0f0; /* Klassik yashil matn */
+            font-family: 'Courier New', Courier, monospace; /* Monospace shrift */
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+        }
+
+        /* Fon rasm (Matrix effekti) */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15; /* Matn o'qilishi uchun xira qilingan */
+        }
+
+        /* Markaziy konsol oynasi */
+        .terminal-window {
+            width: 80%;
+            max-width: 600px;
+            height: 70%;
+            border: 2px solid #0f0;
+            border-radius: 10px;
             padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Asosiy karta container */
-        .card {
-            background: #1e293b;
-            border-radius: 20px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
-            max-width: 400px;
-            width: 100%;
-            overflow: hidden;
-            border: 1px solid #334155;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 25px 30px -5px rgba(56, 189, 248, 0.15);
-        }
-
-        /* Rasm joylashuvi */
-        .card-image {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-        }
-
-        /* Kontent bo'limi */
-        .card-body {
-            padding: 24px;
+        /* Terminal sarlavhasi */
+        .terminal-header {
             text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: flicker 1s infinite alternate; /* Miltillash effekti */
         }
 
-        /* Sarlavha */
-        .title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #38bdf8;
-            margin-bottom: 12px;
+        /* Terminal matn maydoni */
+        .terminal-content {
+            flex-grow: 1;
+            overflow-y: auto; /* Agar matn sig'masa, aylantirish */
+            font-size: 0.9em;
+            line-height: 1.5;
         }
 
-        /* Matn */
-        .description {
-            font-size: 15px;
-            color: #94a3b8;
-            line-height: 1.6;
-            margin-bottom: 24px;
+        /* Matn animatsiyasi */
+        .typing {
+            white-space: pre-wrap; /* Bo'shliqlarni saqlash */
         }
 
-        /* Tugma stili */
-        .btn {
+        /* Pulsatsiya effekti animatsiyasi */
+        @keyframes flicker {
+            0% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Matn satrlari */
+        .line {
+            display: none; /* Dastlab hamma satrlar yashirilgan */
+        }
+
+        /* Yaltiraydigan tugma */
+        .btn-access {
             display: inline-block;
-            width: 100%;
-            padding: 14px 28px;
-            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 16px;
-            border: none;
-            border-radius: 12px;
+            margin-top: 20px;
+            padding: 10px 20px;
+            border: 2px solid #0f0;
+            background-color: transparent;
+            color: #0f0;
+            text-transform: uppercase;
+            font-size: 1em;
             cursor: pointer;
-            box-shadow: 0 4px 14px 0 rgba(56, 189, 248, 0.39);
-            transition: all 0.3s ease;
+            border-radius: 5px;
+            transition: all 0.3s;
+            align-self: center; /* O'rtaga tekislash */
+            text-decoration: none;
         }
 
-        .btn:hover {
-            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
-            transform: scale(1.02);
+        .btn-access:hover {
+            background-color: #0f0;
+            color: black;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 1);
         }
 
-        .btn:active {
-            transform: scale(0.98);
-        }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <!-- Yuqoridagi rasm -->
-        <img class="card-image" src="https://picsum.photos/600/400" alt="Zamonaviy Dizayn">
-        
-        <div class="card-body">
-            <!-- Sarlavha -->
-            <h2 class="title">Zamonaviy Sayt Loyihasi</h2>
-            
-            <!-- Tavsif matni -->
-            <p class="description">
-                Bu GitHub Pages orqali yaratilgan mukammal dizayn namunasidir. Bu yerda tugmalar, animatsiyalar va zamonaviy ranglar qoʻllanilgan.
-            </p>
-            
-            <!-- Interaktiv tugma -->
-            <button class="btn" onclick="salomlash()">Boshlash 🚀</button>
+    <!-- Matrix fon rasmi (Namuna rasm) -->
+    <img id="matrix-bg" src="https://picsum.photos/1920/1080?blur=10&random=1" alt="Matrix Fon">
+
+    <div class="terminal-window">
+        <div class="terminal-header">
+            :: SYSTEM_CRACKER_V3.1 ::
         </div>
+        <div class="terminal-content typing">
+            <span class="line" id="line1">Initializing connection...</span>
+            <span class="line" id="line2">Securing tunnel... [DONE]</span>
+            <span class="line" id="line3">Searching target IP... 192.168.1.105 [FOUND]</span>
+            <span class="line" id="line4">Injecting exploit pack... [34%]</span>
+            <span class="line" id="line5">Injecting exploit pack... [68%]</span>
+            <span class="line" id="line6">Injecting exploit pack... [DONE]</span>
+            <span class="line" id="line7">Bypassing firewall...</span>
+            <span class="line" id="line8">Firewall bypassed. Gain root access...</span>
+            <span class="line" id="line9">Accessing secure files...</span>
+            <span class="line" id="line10">> /etc/shadow [READING...]</span>
+            <span class="line" id="line11">> /var/log/syslog [CLEARING...]</span>
+            <span class="line" id="line12">SYSTEM_CRACK_SUCCESSFUL. Waiting for command...</span>
+        </div>
+        <a href="#" class="btn-access" id="access-btn">Execute Payload</a>
     </div>
 
     <script>
-        function salomlash() {
-            alert("Tabriklayman! Saytingiz mukammal ko'rinishda ishlamoqda.");
+        // Matnni ketma-ket chiqarish animatsiyasi
+        const lines = document.querySelectorAll('.line');
+        const delay = 800; // Har bir satr orasidagi vaqt (millisekundda)
+
+        function showLine(index) {
+            if (index < lines.length) {
+                lines[index].style.display = 'block'; // Satrni ko'rsatish
+                setTimeout(() => showLine(index + 1), delay); // Keyingi satrga o'tish
+            }
         }
+
+        // Sahifa yuklanganda animatsiyani boshlash
+        window.onload = function() {
+            showLine(0);
+        };
+
+        // Tugma bosilganda hazil bildirishnomani ko'rsatish
+        document.getElementById('access-btn').addEventListener('click', function(e) {
+            e.preventDefault(); // Havolani ochmaslik
+            alert("TABRIKLAYMAN! Siz barchani muvaffaqiyatli qo'rqitdingiz.\n\nHech qanday tizim buzilmadi, bu shunchaki o'yin edi! :)");
+        });
     </script>
 
 </body>
 </html>
-
