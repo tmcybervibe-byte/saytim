@@ -498,4 +498,89 @@
   </script>
 </body>
 </html>
+  <script>
+    /* =========================================
+       7-QISM: GEMINI AI BILAN HAR QANDAY SAVOLGA JAVOB
+       ========================================= */
+    const _before7GetBotReply = (typeof getBotReply === "function") ? getBotReply : null;
+
+    const GEMINI_API_KEY = "AIzaSyDLtZSMa1Y-qj9SGBkc5qzaTCop09nLWYQ";
+
+    async function askRealAI(promptText) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `Siz "8-B GALEREYA" saytining aqlli, do'stona va foydali AI yordamchisisiz. Javobni o'zbek tilida, tushunarli va tabiiy bering. Savol: ${promptText}`
+            }]
+          }]
+        })
+      });
+      if (!res.ok) throw new Error("Gemini API xatosi");
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!reply) throw new Error("Bo'sh javob");
+      return reply.replace(/\n/g, "<br>");
+    }
+
+    sendMsg = async function() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, "user");
+      input.value = "";
+
+      const clean = text
+        .toLowerCase()
+        .replace(/[?!.,'’"“”]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const isClear = clean.includes("tozala") || clean.includes("ochir") || clean.includes("o'chir") || clean.includes("yangi chat");
+      const isSpin = clean.includes("aylantir") || clean.includes("baraban") || clean.includes("spin");
+
+      let matchedSpecial = false;
+      if (typeof classProfiles !== "undefined") {
+        const words = clean.split(" ");
+        for (const w of words) {
+          if (Object.prototype.hasOwnProperty.call(classProfiles, w)) {
+            matchedSpecial = true;
+            break;
+          }
+        }
+      }
+
+      if (isClear || isSpin || matchedSpecial) {
+        const localReply = _before7GetBotReply ? _before7GetBotReply(text) : "Tayyor!";
+        setTimeout(() => addMessage(localReply, "bot"), 250);
+        return;
+      }
+
+      const thinkingId = "ai-thinking-" + Date.now();
+      const box = document.getElementById("aiMessages");
+      const thinkingDiv = document.createElement("div");
+      thinkingDiv.className = "msg bot";
+      thinkingDiv.id = thinkingId;
+      thinkingDiv.innerHTML = "<i>O'ylayapman...</i>";
+      box.appendChild(thinkingDiv);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        const aiAnswer = await askRealAI(text);
+        const el = document.getElementById(thinkingId);
+        if (el) el.innerHTML = aiAnswer;
+      } catch (err) {
+        const el = document.getElementById(thinkingId);
+        const fallback = _before7GetBotReply ? _before7GetBotReply(text) : "Hozircha AI servisga ulanishda vaqtinchalik uzilish bo'ldi.";
+        if (el) el.innerHTML = fallback;
+      }
+      box.scrollTop = box.scrollHeight;
+    };
+  </script>
+</body>
+</html>
 
