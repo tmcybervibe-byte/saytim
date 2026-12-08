@@ -497,6 +497,61 @@ bu<!DOCTYPE html>
     };
   </script>
 
+  <script>
+    const _oldSendMsg = sendMsg;
+
+    function findBasicMath(text) {
+      let s = (text || "")
+        .toLowerCase()
+        .replace(/[o‘oʻg‘gʻ’ʻ`]/g, m => (m.toLowerCase().startsWith("o") ? "o" : "g"))
+        .replace(/karra/gi, "*")
+        .replace(/[×x*]/g, "*")
+        .replace(/[÷:]/g, "/");
+
+      s = s
+        .replace(/(\d+)\s*(?:ga\s*)?ko'?paytir(?:sa|ish|ib)?\s*(\d+)/gi, "$1*$2")
+        .replace(/(\d+)\s*(?:ga\s*)?bo'?l(?:sa|ish|ib)?\s*(\d+)/gi, "$1/$2")
+        .replace(/(\d+)\s*(?:ga\s*)?qo'?sh(?:sa|ish|ib)?\s*(\d+)/gi, "$1+$2")
+        .replace(/(\d+)\s*(?:dan\s*)?ayir(?:sa|ish|ib)?\s*(\d+)/gi, "$1-$2");
+
+      const match = s.match(/(\d+)\s*([+\-*/])\s*(\d+)/);
+      if (!match) return null;
+
+      const a = Number(match[1]);
+      const op = match[2];
+      const b = Number(match[3]);
+
+      if (op === "*") return `${a * b}.`;
+      if (op === "+") return `${a + b}.`;
+      if (op === "-") return `${a - b}.`;
+      if (op === "/") {
+        if (b === 0) return "0 ga bo'lib bo'lmaydi.";
+        const res = Math.round((a / b) * 1000) / 1000;
+        return `${res}.`;
+      }
+
+      return null;
+    }
+
+    sendMsg = function() {
+      const input = document.getElementById("aiInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const mathAns = findBasicMath(text);
+      if (mathAns) {
+        addMessage(text, "user");
+        input.value = "";
+        setTimeout(() => {
+          addMessage(mathAns, "bot");
+        }, 120);
+        return;
+      }
+
+      return _oldSendMsg();
+    };
+  </script>
+
    <script>
     const _oldSendMsg = sendMsg;
 
