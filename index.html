@@ -1,4 +1,4 @@
-ó<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
@@ -78,7 +78,7 @@
       background: radial-gradient(circle at center, rgba(212,175,55,0.08), transparent 70%);
       border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); text-align: center;
     }
-    .wheel-wrapper { position: relative; width: 330px; height: 330px; margin: 0 auto 26px; }
+    .wheel-wrapper { position: relative; width: 340px; height: 340px; margin: 0 auto 26px; }
     .pointer {
       position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
       border-left: 14px solid transparent; border-right: 14px solid transparent;
@@ -89,7 +89,7 @@
       box-shadow: 0 0 35px rgba(212,175,55,0.3);
       transition: transform 10s cubic-bezier(0.12, 0.85, 0.18, 1);
     }
-    .spin-result { margin-top: 18px; min-height: 36px; font-size: 1.2rem; font-weight: 700; color: var(--gold-light); }
+    .spin-result { margin-top: 18px; min-height: 36px; font-size: 1.25rem; font-weight: 700; color: var(--gold-light); }
     footer { text-align: center; padding: 28px 20px; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--gold-dim); }
     .ai-launcher {
       position: fixed; bottom: 20px; right: 20px; z-index: 999;
@@ -174,7 +174,7 @@
     </div>
     <div class="wheel-wrapper">
       <div class="pointer"></div>
-      <canvas id="wheel" width="460" height="460"></canvas>
+      <canvas id="wheel" width="480" height="480"></canvas>
     </div>
     <button id="spinBtn" class="btn-gold" onclick="spinWheel()">AYLANTIRISH (10s)</button>
     <div id="spinResult" class="spin-result"></div>
@@ -202,44 +202,16 @@
     </div>
   </div>
   <script>
-        const canvas = document.getElementById('wheel');
+          const canvas = document.getElementById('wheel');
     const ctx = canvas.getContext('2d');
-        const prizes = [
-      "E'zozaxon",
-      "Ilhombek",
-      "Nazokat",
-      "Elbek",
-      "Javohir",
-      "Muhammadyusuf",
-      "Aylina",
-      "Muhammadziyo",
-      "El'yorbek",
-      "Parizoda",
-      "Shahzoda",
-      "Mubinabegim",
-      "A. Mubina",
-      "Bargida",
-      "E'zoza",
-      "Shoxjaxon",
-      "J. Mubina",
-      "Davronbek",
-      "Sug'diyona",
-      "M. Behruzjon",
-      "R. Behruz",
-      "Samir",
-      "Sardor",
-      "Iroda",
-      "Soxiba",
-      "Azizbek",
-      "Mubinabonu",
-      "O'g'iloy",
-      "Mexruzbek",
-      "Murodbek",
-      "Muhammadrasul",
-      "Humora",
-      "Faxriddin"
-    ];
-
+    const prizes = [
+      "E'zozaxon", "Ilhombek", "Nazokat", "Elbek", "Javohir",
+      "Muhammadyusuf", "Aylina", "Muhammadziyo", "El'yorbek", "Parizoda",
+      "Shahzoda", "Mubinabegim", "A. Mubina", "Bargida", "E'zoza",
+      "Shoxjaxon", "J. Mubina", "Davronbek", "Sug'diyona", "M. Behruzjon",
+      "R. Behruz", "Samir", "Sardor", "Iroda", "Soxiba",
+      "Azizbek", "Mubinabonu", "O'g'iloy", "Mexruzbek", "Murodbek",
+      "Muhammadrasul", "Humora", "Faxriddin"
     ];
     const colors = ["#18181b", "#b8860b", "#27272a", "#d4af37", "#1f1f24", "#9a7b1c"];
     let currentRotation = 0;
@@ -269,7 +241,7 @@
         ctx.rotate(start + arc / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = (i % 2 === 0) ? "#f3e5ab" : "#09090b";
-        ctx.font = "bold 11px Plus Jakarta Sans, sans-serif";
+        ctx.font = "bold 11.5px Plus Jakarta Sans, sans-serif";
         ctx.fillText(prizes[i], cx - 12, 4);
         ctx.restore();
       }
@@ -299,7 +271,7 @@
     }
         const knowledgeBase = [
       {
-        keys: ["salom", "assalomu", "alaykum", "qalesan", "qalaysan", "qalaysiz", "privet", "hello", "hi", "hy", "hormang", "kechki salom", "xayrli tong", "xayrli kun", "xayrli kech"],
+        keys: ["salom", "assalomu", "alaykum", "qalesan", "qalaysan", "qalaysiz", "privet", "hello", "hi", "hy", "hormang", "xayrli tong", "xayrli kun", "xayrli kech"],
         replies: [
           "Va alaykum assalom! Kayfiyatlaringiz zo'rmi? Bugun 8-B saytida nima qilmoqchisiz?",
           "Salom! Xush kelibsiz. Men 8-B AI yordamchisiman — xohlasangiz suhbatlashamiz, hazillashamiz yoki barabanni aylantiramiz!",
@@ -332,7 +304,7 @@
       {
         keys: ["8-b", "8b", "33", "sinf", "maktab", "3-maktab", "oquvchi", "o'quvchi", "sinfdosh", "ustoz", "dars", "baholar", "navbatchi"],
         replies: [
-          "8-B sinfida 33 nafar o'quvchi bor! Barabanga ham xuddi shu 33 nafar o'quvchi ismi kiritilgan.",
+          "8-B sinfida 33 nafar o'quvchi bor! Barabanga ham xuddi shu 33 nafar o'quvchining haqiqiy ismi kiritilgan.",
           "3-maktabning 8-B sinfi — ham ahil, ham harakatchan jamoa. Darslarda ham, loyihalarda ham faol!",
           "Agar navbatchi yoki javobgar o'quvchini adolatli tanlash kerak bo'lsa, Lucky Spin barabani 10 soniyada hal qilib beradi!"
         ]
@@ -358,7 +330,7 @@
           "33 o'quvchili sinfda eng qiyin ish nima? Hamma bir vaqtda 'Men emas!' deb aytishini eshitish! 😅"
         ]
       },
-      {
+          {
         keys: ["maslahat", "foydali", "tavsiya", "o'qish", "oqish", "kitob", "vaqtni boshqarish", "reja"],
         replies: [
           "Foydali maslahat: katta ishni kichik qismlarga bo'ling va har 40–45 daqiqada 5–10 daqiqa dam oling.",
@@ -366,16 +338,16 @@
         ]
       },
       {
-        keys: ["kim yaratgan", "muallif", "egasi", "dasturchi", "yasagan", "qilgan", "yusuf", "muhammad"],
+        keys: ["kim yaratgan", "muallif", "egasi", "dasturchi", "yasagan", "qilgan", "yusuf", "muhammad", "muhammadyusuf"],
         replies: [
-          "Bu sahifa va AI yordamchi 8-B sinfining yosh dasturchisi tomonidan GitHub Pages'da tayyorlangan!",
-          "Sayt muallifi o'z g'oyalarini kodga ko'chirib, sinf uchun chiroyli loyiha qilib qo'yibdi."
+          "Bu sahifa va AI yordamchi Muhammadyusuf tomonidan 8-B sinf uchun GitHub Pages'da maxsus tayyorlangan!",
+          "Sayt muallifi o'z g'oyalarini kodga ko'chirib, 33 sinfdoshi uchun chiroyli loyiha qilib qo'yibdi."
         ]
       },
       {
         keys: ["dasturlash", "kod", "html", "css", "js", "javascript", "sayt", "github", "it", "kompyuter", "telefon"],
         replies: [
-          "Sayt HTML (tuzilma), CSS (qora va oltin dizayn) va JavaScript (baraban va AI chat) yordamida ishlaydi.",
+          "Sayt HTML (tuzilma), CSS (qora va oltin dizayn) va JavaScript (33 o'quvchili baraban va AI chat) yordamida ishlaydi.",
           "IT sohasida eng muhimi — taslim bo'lmasdan xatolarni topib, kodni takomillashtirib borish!"
         ]
       },
@@ -454,5 +426,3 @@
   </script>
 </body>
 </html>
-
-         
