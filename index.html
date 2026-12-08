@@ -500,44 +500,265 @@
   <script>
     const _oldSendMsg = sendMsg;
 
-    async function askFreeAI(promptText) {
-      try {
-        const res = await fetch("https://text.pollinations.ai/", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            messages: [
-              {
-                role: "system",
-                content: "Sen '8-B GALEREYA' saytining aqlli, do'stona va hazilkash AI yordamchisisan. Savollarga faqat o'zbek tilida, qisqa, tushunarli va tabiiy javob ber."
-              },
-              {
-                role: "user",
-                content: promptText
-              }
-            ],
-            model: "openai"
-          })
-        });
+    // Istalgan payt shu massiv oxiriga {"savol": "...", "javob": "..."} qo'shib boring
+    const customQA = [
+      {"savol":"O‘zbekistonning poytaxti qayer?","javob":"Toshkent."},
+      {"savol":"O‘zbekistonning davlat tili qaysi?","javob":"O‘zbek tili."},
+      {"savol":"O‘zbekiston mustaqillik kunini qachon nishonlaydi?","javob":"1-sentabr."},
+      {"savol":"Yerning tabiiy yo‘ldoshi nima?","javob":"Oy."},
+      {"savol":"Quyosh tizimidagi eng katta sayyora qaysi?","javob":"Yupiter."},
+      {"savol":"Quyoshga eng yaqin sayyora qaysi?","javob":"Merkuriy."},
+      {"savol":"Qizil sayyora qaysi?","javob":"Mars."},
+      {"savol":"Bir yilda necha oy bor?","javob":"12 oy."},
+      {"savol":"Bir haftada necha kun bor?","javob":"7 kun."},
+      {"savol":"Bir sutkada necha soat bor?","javob":"24 soat."},
+      {"savol":"Bir soatda necha daqiqa bor?","javob":"60 daqiqa."},
+      {"savol":"Uchburchakning nechta tomoni bor?","javob":"3 ta."},
+      {"savol":"Kvadratning nechta tomoni bor?","javob":"4 ta."},
+      {"savol":"5 × 6 nechaga teng?","javob":"30."},
+      {"savol":"100 ning yarmi nechaga teng?","javob":"50."},
+      {"savol":"Eng kichik tub son qaysi?","javob":"2."},
+      {"savol":"Suvning kimyoviy formulasi nima?","javob":"H2O."},
+      {"savol":"Inson nafas olish uchun qaysi gazni qabul qiladi?","javob":"Kislorod."},
+      {"savol":"Inson tanasida qonni qaysi a'zo haydaydi?","javob":"Yurak."},
+      {"savol":"Inson qaysi a'zo bilan ko‘radi?","javob":"Ko‘z."},
+      {"savol":"Dunyoning eng katta okeani qaysi?","javob":"Tinch okeani."},
+      {"savol":"Fransiyaning poytaxti qaysi?","javob":"Parij."},
+      {"savol":"Yaponiyaning poytaxti qaysi?","javob":"Tokio."},
+      {"savol":"Turkiyaning poytaxti qaysi?","javob":"Anqara."},
+      {"savol":"Buyuk Britaniyaning poytaxti qaysi?","javob":"London."},
+      {"savol":"AQShning poytaxti qaysi?","javob":"Vashington."},
+      {"savol":"Yer yuzidagi eng baland tog‘ qaysi?","javob":"Everest."},
+      {"savol":"Asalarilar nima ishlab chiqaradi?","javob":"Asal."},
+      {"savol":"Gepard qanday hayvon?","javob":"Juda tez yuguradigan yirtqich hayvon."},
+      {"savol":"Baliqlar nima bilan nafas oladi?","javob":"Jabra bilan."},
+      {"savol":"O‘rgimchakning nechta oyog‘i bor?","javob":"8 ta."},
+      {"savol":"Kamalak nechta rangdan iborat?","javob":"7 ta."},
+      {"savol":"Muz necha darajada eriydi?","javob":"0°C da."},
+      {"savol":"Suv necha darajada qaynaydi?","javob":"100°C da."},
+      {"savol":"Elektr tokini yaxshi o‘tkazadigan metall qaysi?","javob":"Mis."},
+      {"savol":"Kompyuterning miyasi nima?","javob":"Protsessor."},
+      {"savol":"Internet sahifasini ochadigan dastur nima?","javob":"Brauzer."},
+      {"savol":"HTML nima uchun kerak?","javob":"Veb-sahifa yaratish uchun."},
+      {"savol":"CSS nima uchun kerak?","javob":"Sayt dizaynini yaratish uchun."},
+      {"savol":"JavaScript nima uchun ishlatiladi?","javob":"Saytga interaktivlik qo‘shish uchun."},
+      {"savol":"Dunyodagi eng katta hayvon qaysi?","javob":"Ko‘k kit."},
+      {"savol":"Sher qayerda yashaydi?","javob":"Asosan Afrika va Osiyoning ayrim hududlarida."},
+      {"savol":"Tuya necha o‘rkachli bo‘lishi mumkin?","javob":"Bir yoki ikki o‘rkachli."},
+      {"savol":"Qaysi qush gapirishni o‘rgana oladi?","javob":"To‘tiqush."},
+      {"savol":"Daraxtlar qanday gazni yutadi?","javob":"Karbonat angidrid."},
+      {"savol":"O‘simlikning yashil rangini nima beradi?","javob":"Xlorofill."},
+      {"savol":"Yer qanday shaklda?","javob":"Qutblardan biroz yassilangan shar shaklida."},
+      {"savol":"Quyosh nima?","javob":"Yulduz."},
+      {"savol":"Oy o‘zidan nur chiqaradimi?","javob":"Yo‘q, Quyosh nurini qaytaradi."},
+      {"savol":"Yilning eng qisqa oyi qaysi?","javob":"Fevral."},
+      {"savol":"Kabisa yilida necha kun bo‘ladi?","javob":"366 kun."},
+      {"savol":"Bir kilometr necha metr?","javob":"1000 metr."},
+      {"savol":"Bir metr necha santimetr?","javob":"100 santimetr."},
+      {"savol":"Bir kilogramm necha gramm?","javob":"1000 gramm."},
+      {"savol":"9 × 9 nechaga teng?","javob":"81."},
+      {"savol":"144 ning kvadrat ildizi nechaga teng?","javob":"12."},
+      {"savol":"Eng kichik ikki xonali son qaysi?","javob":"10."},
+      {"savol":"Eng katta bir xonali son qaysi?","javob":"9."},
+      {"savol":"Doiraning burchagi bormi?","javob":"Yo‘q."},
+      {"savol":"To‘g‘ri burchak necha gradus?","javob":"90 gradus."},
+      {"savol":"O‘zbekiston qaysi qit'ada joylashgan?","javob":"Osiyoda."},
+      {"savol":"O‘zbekistonning pul birligi nima?","javob":"So‘m."},
+      {"savol":"Samarqand qaysi davlatda?","javob":"O‘zbekistonda."},
+      {"savol":"Buxoro nimasi bilan mashhur?","javob":"Tarixiy obidalari bilan."},
+      {"savol":"Amudaryo qaysi mintaqada joylashgan?","javob":"Markaziy Osiyoda."},
+      {"savol":"O‘zbekiston nechta davlat bilan chegaradosh?","javob":"5 ta davlat bilan."},
+      {"savol":"O‘zbekistonning eng katta shaharlaridan biri qaysi?","javob":"Toshkent."},
+      {"savol":"Registon qayerda joylashgan?","javob":"Samarqandda."},
+      {"savol":"Ipak yo‘li nima bo‘lgan?","javob":"Qadimgi savdo yo‘llari tarmog‘i."},
+      {"savol":"Amir Temur kim bo‘lgan?","javob":"Buyuk davlat arbobi va sarkarda."},
+      {"savol":"Alisher Navoiy kim?","javob":"Buyuk o‘zbek shoiri va mutafakkiri."},
+      {"savol":"Abu Ali ibn Sino kim bo‘lgan?","javob":"Buyuk tabib va olim."},
+      {"savol":"Mirzo Ulug‘bek kim?","javob":"Astronom va hukmdor."},
+      {"savol":"Zahiriddin Muhammad Bobur kim?","javob":"Shoir, davlat arbobi va sarkarda."},
+      {"savol":"Jaloliddin Manguberdi kim bo‘lgan?","javob":"Xorazmshohlar davlatining mashhur sarkardasi."},
+      {"savol":"Qadimgi Misr piramidalari nima uchun qurilgan?","javob":"Asosan fir'avnlar maqbarasi sifatida."},
+      {"savol":"Birinchi jahon urushi qaysi yillarda bo‘lgan?","javob":"1914–1918-yillarda."},
+      {"savol":"Ikkinchi jahon urushi qachon tugagan?","javob":"1945-yilda."},
+      {"savol":"BMT qachon tashkil etilgan?","javob":"1945-yilda."},
+      {"savol":"Tarix nimani o‘rganadi?","javob":"O‘tmishdagi voqealar va insoniyat hayotini."},
+      {"savol":"Kompyuter nima?","javob":"Ma'lumotlarni qayta ishlaydigan elektron qurilma."},
+      {"savol":"CPU nimani anglatadi?","javob":"Markaziy protsessor."},
+      {"savol":"RAM nima?","javob":"Tezkor xotira."},
+      {"savol":"SSD nima?","javob":"Ma'lumot saqlash qurilmasi."},
+      {"savol":"Wi-Fi nima?","javob":"Simsiz tarmoq texnologiyasi."},
+      {"savol":"Bluetooth nima?","javob":"Qurilmalarni simsiz ulash texnologiyasi."},
+      {"savol":"USB nima uchun kerak?","javob":"Qurilmalarni ulash va ma'lumot uzatish uchun."},
+      {"savol":"Operatsion tizim nima?","javob":"Kompyuter yoki qurilmani boshqaradigan dasturiy tizim."},
+      {"savol":"Android nima?","javob":"Mobil operatsion tizim."},
+      {"savol":"iOS nima?","javob":"Apple mobil qurilmalari operatsion tizimi."},
+      {"savol":"Python nima?","javob":"Dasturlash tili."},
+      {"savol":"HTMLning to‘liq nomi nima?","javob":"HyperText Markup Language."},
+      {"savol":"CSSning vazifasi nima?","javob":"Veb-sahifalarni bezash."},
+      {"savol":"JavaScript qayerda ishlatiladi?","javob":"Veb-saytlar va turli dasturlarda."},
+      {"savol":"Algoritm nima?","javob":"Muammoni hal qilish uchun ketma-ket ko‘rsatmalar."},
+      {"savol":"Sun'iy intellekt nima?","javob":"Mashinalarning aqlli vazifalarni bajarish texnologiyasi."},
+      {"savol":"Robot nima?","javob":"Dastur asosida vazifalarni bajaradigan qurilma."},
+      {"savol":"QR-kod nima?","javob":"Ma'lumotni kodlangan shaklda saqlovchi ikki o‘lchamli kod."},
+      {"savol":"Parol nima uchun kerak?","javob":"Hisob va ma'lumotlarni himoya qilish uchun."},
+      {"savol":"Antivirus nima?","javob":"Zararli dasturlarni aniqlash va ulardan himoyalash dasturi."},
+      {"savol":"Inson tanasida nechta yurak bor?","javob":"Bitta."},
+      {"savol":"Odamning asosiy nafas olish a'zosi nima?","javob":"O‘pka."},
+      {"savol":"Qonning qizil rangini nima beradi?","javob":"Gemoglobin."},
+      {"savol":"Tishlar nima uchun kerak?","javob":"Ovqatni chaynash uchun."},
+      {"savol":"Insonda nechta sezgi turi bor deb o‘rgatiladi?","javob":"5 ta asosiy sezgi."},
+      {"savol":"Miya qayerda joylashgan?","javob":"Bosh suyagi ichida."},
+      {"savol":"Suyaklar nima vazifani bajaradi?","javob":"Tanaga tayanch beradi va a'zolarni himoya qiladi."},
+      {"savol":"Vitamin D qaysi jarayonga yordam beradi?","javob":"Suyaklar salomatligiga."},
+      {"savol":"Qaysi mevada C vitamini ko‘p?","javob":"Apelsinda."},
+      {"savol":"Sabzi tarkibida qaysi vitaminning manbai ko‘p?","javob":"A vitaminiga aylanuvchi beta-karotin."},
+      {"savol":"Sog‘lom bo‘lish uchun nima muhim?","javob":"Muvozanatli ovqatlanish, uyqu va jismoniy faollik."},
+      {"savol":"Odam nima uchun suv ichadi?","javob":"Organizmning normal ishlashi uchun."},
+      {"savol":"Uyqu nima uchun kerak?","javob":"Tana va miya dam olishi uchun."},
+      {"savol":"Tana haroratini nima bilan o‘lchash mumkin?","javob":"Termometr bilan."},
+      {"savol":"Shifokor nima qiladi?","javob":"Kasalliklarni aniqlaydi va davolashga yordam beradi."},
+      {"savol":"Tish shifokori kim?","javob":"Stomatolog."},
+      {"savol":"Ko‘z shifokori kim?","javob":"Oftalmolog."},
+      {"savol":"Qon tomirlarining vazifasi nima?","javob":"Qonni tana bo‘ylab tashish."},
+      {"savol":"Ovqat hazm qilish qayerdan boshlanadi?","javob":"Og‘iz bo‘shlig‘idan."},
+      {"savol":"Jigar qanday a'zo?","javob":"Moddalar almashinuvida qatnashadigan muhim ichki a'zo."},
+      {"savol":"Ingliz tilida salom qanday aytiladi?","javob":"Hello."},
+      {"savol":"Ingliz tilida rahmat nima?","javob":"Thank you."},
+      {"savol":"Ingliz tilida xayr nima?","javob":"Goodbye."},
+      {"savol":"Ingliz tilida kitob nima?","javob":"Book."},
+      {"savol":"Ingliz tilida maktab nima?","javob":"School."},
+      {"savol":"Ingliz tilida suv nima?","javob":"Water."},
+      {"savol":"Ingliz tilida olma nima?","javob":"Apple."},
+      {"savol":"Ingliz tilida mushuk nima?","javob":"Cat."},
+      {"savol":"Ingliz tilida it nima?","javob":"Dog."},
+      {"savol":"Ingliz tilida quyosh nima?","javob":"Sun."},
+      {"savol":"Ingliz tilida oy nima?","javob":"Moon."},
+      {"savol":"Ingliz tilida do‘st nima?","javob":"Friend."},
+      {"savol":"Ingliz tilida oila nima?","javob":"Family."},
+      {"savol":"Ingliz tilida qizil rang nima?","javob":"Red."},
+      {"savol":"Ingliz tilida yashil rang nima?","javob":"Green."},
+      {"savol":"Ingliz tilida bir soni nima?","javob":"One."},
+      {"savol":"Ingliz tilida o‘n soni nima?","javob":"Ten."},
+      {"savol":"Ingliz tilida xayrli tong nima?","javob":"Good morning."},
+      {"savol":"Ingliz tilida isming nima deb so‘raladi?","javob":"What is your name?"},
+      {"savol":"Ingliz tilida yaxshimisan qanday aytiladi?","javob":"How are you?"},
+      {"savol":"Dunyodagi eng katta qit'a qaysi?","javob":"Osiyo."},
+      {"savol":"Dunyodagi eng kichik qit'a qaysi?","javob":"Avstraliya."},
+      {"savol":"Antarktida qanday joy?","javob":"Muz bilan qoplangan qit'a."},
+      {"savol":"Sahroi Kabir qayerda joylashgan?","javob":"Afrikada."},
+      {"savol":"Amazonka daryosi qaysi qit'ada?","javob":"Janubiy Amerikada."},
+      {"savol":"Hindiston poytaxti qaysi?","javob":"Yangi Dehli."},
+      {"savol":"Xitoy poytaxti qaysi?","javob":"Pekin."},
+      {"savol":"Germaniya poytaxti qaysi?","javob":"Berlin."},
+      {"savol":"Italiya poytaxti qaysi?","javob":"Rim."},
+      {"savol":"Ispaniya poytaxti qaysi?","javob":"Madrid."},
+      {"savol":"Kanada poytaxti qaysi?","javob":"Ottava."},
+      {"savol":"Avstraliya poytaxti qaysi?","javob":"Kanberra."},
+      {"savol":"Braziliya poytaxti qaysi?","javob":"Brazilia."},
+      {"savol":"Janubiy Koreya poytaxti qaysi?","javob":"Seul."},
+      {"savol":"Qozog‘iston poytaxti qaysi?","javob":"Astana."},
+      {"savol":"Qirg‘iziston poytaxti qaysi?","javob":"Bishkek."},
+      {"savol":"Tojikiston poytaxti qaysi?","javob":"Dushanbe."},
+      {"savol":"Turkmaniston poytaxti qaysi?","javob":"Ashxobod."},
+      {"savol":"Rossiya poytaxti qaysi?","javob":"Moskva."},
+      {"savol":"Misr poytaxti qaysi?","javob":"Qohira."},
+      {"savol":"Dunyodagi eng tez yuguradigan hayvon qaysi?","javob":"Gepard."},
+      {"savol":"Eng katta qush qaysi?","javob":"Tuyaqush."},
+      {"savol":"Qaysi hayvon sut beradi?","javob":"Sutemizuvchilar."},
+      {"savol":"Delfin qanday hayvon?","javob":"Sutemizuvchi dengiz hayvoni."},
+      {"savol":"Kit qayerda yashaydi?","javob":"Dengiz va okeanlarda."},
+      {"savol":"Qaysi hayvon uzoq umr ko‘radi?","javob":"Grenlandiya akulasi uzoq umr ko‘ruvchi hayvonlardan biri."},
+      {"savol":"Toshbaqa qanday hayvon?","javob":"Sudralib yuruvchi hayvon."},
+      {"savol":"Qurbaqa qayerda yashaydi?","javob":"Suvda va quruqlikda."},
+      {"savol":"Ilonning oyog‘i bormi?","javob":"Yo‘q."},
+      {"savol":"Qaysi qush ucha olmaydi?","javob":"Tuyaqush va pingvin."},
+      {"savol":"Asalarilar qaysi gullardan nektar yig‘adi?","javob":"Gulli o‘simliklardan."},
+      {"savol":"Daraxtlar nima ishlab chiqaradi?","javob":"Fotosintez jarayonida kislorod ajratadi."},
+      {"savol":"Qaysi faslda qor yog‘adi?","javob":"Ko‘pincha qishda."},
+      {"savol":"Bahorda tabiatda nima sodir bo‘ladi?","javob":"O‘simliklar uyg‘onib, gullar ochiladi."},
+      {"savol":"Yomg‘ir qanday hosil bo‘ladi?","javob":"Bulutlardagi suv tomchilari yerga tushganda."},
+      {"savol":"Shamol nima?","javob":"Havoning harakati."},
+      {"savol":"Vulqon nima?","javob":"Yer ichidagi magma yuzaga chiqadigan geologik tuzilma."},
+      {"savol":"Zilzila nima?","javob":"Yer qobig‘ining silkinishi."},
+      {"savol":"Tuman nima?","javob":"Yerga yaqin havodagi mayda suv tomchilari."},
+      {"savol":"Qor nimadan hosil bo‘ladi?","javob":"Muz kristallaridan."},
+      {"savol":"2 + 2 nechaga teng?","javob":"4."},
+      {"savol":"10 × 10 nechaga teng?","javob":"100."},
+      {"savol":"50 + 50 nechaga teng?","javob":"100."},
+      {"savol":"100 - 25 nechaga teng?","javob":"75."},
+      {"savol":"12 × 12 nechaga teng?","javob":"144."},
+      {"savol":"81 ning kvadrat ildizi nechaga teng?","javob":"9."},
+      {"savol":"1000 ning yarmi qancha?","javob":"500."},
+      {"savol":"Bir millionda nechta nol bor?","javob":"6 ta."},
+      {"savol":"Eng kichik natural son qaysi?","javob":"1."},
+      {"savol":"10 ning kubi nechaga teng?","javob":"1000."},
+      {"savol":"Yer Quyosh atrofida aylanadimi?","javob":"Ha."},
+      {"savol":"Yer o‘z o‘qi atrofida qancha vaqtda aylanadi?","javob":"Taxminan 24 soatda."},
+      {"savol":"Yer Quyosh atrofida qancha vaqtda aylanadi?","javob":"Taxminan 365,25 kunda."},
+      {"savol":"Eng yorqin yulduzlardan biri qaysi?","javob":"Sirius."},
+      {"savol":"Galaktikamizning nomi nima?","javob":"Somon yo‘li."},
+      {"savol":"Astronavt kim?","javob":"Kosmosga parvoz qiluvchi inson."},
+      {"savol":"Birinchi inson kosmosga qachon uchgan?","javob":"1961-yilda."},
+      {"savol":"Birinchi inson Oyga qachon qadam qo‘ygan?","javob":"1969-yilda."},
+      {"savol":"Kosmosni o‘rganadigan fan nima?","javob":"Astronomiya."},
+      {"savol":"Yer atmosferasi nima?","javob":"Yerni o‘rab turgan gazlar qatlami."}
+    ];
 
-        if (!res.ok) throw new Error("Server xatosi");
-        const reply = await res.text();
-        if (reply && reply.trim()) {
-          return reply.trim().replace(/\n/g, "<br>");
+    function normUz(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[o‘oʻg‘gʻ’ʻ`]/g, m => (m.toLowerCase().startsWith("o") ? "o" : "g"))
+        .replace(/[×x*]/g, "x")
+        .replace(/[^a-z0-9а-яё\s]/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function findCustomAnswer(userText) {
+      const qNorm = normUz(userText);
+      if (!qNorm) return null;
+
+      // 1) Aniq yoki deyarli aniq moslik
+      for (const item of customQA) {
+        const sNorm = normUz(item.savol);
+        if (qNorm === sNorm || sNorm.includes(qNorm) || qNorm.includes(sNorm)) {
+          return item.javob;
         }
-      } catch (e) {
-        // Zaxira usul (GET orqali)
-        try {
-          const fallbackUrl = `https://text.pollinations.ai/${encodeURIComponent("O'zbek tilida javob ber: " + promptText)}`;
-          const r2 = await fetch(fallbackUrl);
-          if (r2.ok) {
-            const t2 = await r2.text();
-            if (t2 && t2.trim()) return t2.trim().replace(/\n/g, "<br>");
-          }
-        } catch (_) {}
       }
 
-      return "Hozircha internet yoki serverda qisqa uzilish bo'ldi, yana bir bor yozib ko'ring!";
+      // 2) Kalit so'zlar bo'yicha moslik
+      const qWords = qNorm.split(" ").filter(w => w.length > 1);
+      if (qWords.length === 0) return null;
+
+      let bestScore = 0;
+      let bestAnswer = null;
+
+      for (const item of customQA) {
+        const sWords = normUz(item.savol).split(" ").filter(w => w.length > 1);
+        let hits = 0;
+        for (const qw of qWords) {
+          if (sWords.includes(qw)) hits++;
+        }
+        const score = hits / Math.max(qWords.length, 1);
+        if (hits >= 2 && score > bestScore) {
+          bestScore = score;
+          bestAnswer = item.javob;
+        }
+      }
+
+      return bestScore >= 0.5 ? bestAnswer : null;
+    }
+
+    async function askOnlineFallback(promptText) {
+      try {
+        const url = `https://text.pollinations.ai/${encodeURIComponent("O'zbek tilida qisqa va aniq javob ber: " + promptText)}`;
+        const res = await fetch(url);
+        if (res.ok) {
+          const txt = await res.text();
+          if (txt && txt.trim()) return txt.trim().replace(/\n/g, "<br>");
+        }
+      } catch (_) {}
+      return "Bu savol hali bazamda yo'q ekan. Xohlasangiz, uni bazaga qo'shib qo'yishimiz mumkin!";
     }
 
     sendMsg = async function() {
@@ -570,6 +791,14 @@
       addMessage(text, "user");
       input.value = "";
 
+      const localAns = findCustomAnswer(text);
+      if (localAns) {
+        setTimeout(() => {
+          addMessage(localAns, "bot");
+        }, 120);
+        return;
+      }
+
       const box = document.getElementById("aiMessages");
       const wait = document.createElement("div");
       wait.className = "msg bot";
@@ -577,7 +806,7 @@
       box.appendChild(wait);
       box.scrollTop = box.scrollHeight;
 
-      wait.innerHTML = await askFreeAI(text);
+      wait.innerHTML = await askOnlineFallback(text);
       box.scrollTop = box.scrollHeight;
     };
   </script>
