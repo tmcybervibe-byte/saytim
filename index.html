@@ -497,62 +497,47 @@
     };
   </script>
 
-    <script>
+  <script>
     const GEMINI_API_KEY = "AIzaSyDLtZSMa1Y-qj9SGBkc5qzaTCop09nLWYQ";
-    const GEMINI_MODELS = [
-      "gemini-flash-latest",
-      "gemini-2.5-flash",
-      "gemini-2.5-flash-lite"
-    ];
     const _oldSendMsg = sendMsg;
 
-    async function askReliableAI(promptText) {
-      const promptWithContext =
-        `Siz "8-B GALEREYA" saytining aqlli, do'stona va foydali AI yordamchisisiz. ` +
-        `Javobni o'zbek tilida, tushunarli, tabiiy va foydali qilib bering. Savol: ${promptText}`;
+    async function askFastAI(promptText) {
+      const systemPrompt = `Siz "8-B GALEREYA" saytining aqlli va do'stona yordamchisisiz. Javobni o'zbek tilida, tushunarli va tabiiy bering. Savol: ${promptText}`;
 
-      for (const model of GEMINI_MODELS) {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
-
-        for (let attempt = 0; attempt < 2; attempt++) {
-          try {
-            const res = await fetch(url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: promptWithContext }] }]
-              })
-            });
-
-            const data = await res.json();
-            if (res.ok) {
-              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-              if (text && text.trim()) {
-                return text.trim().replace(/\n/g, "<br>");
-              }
-            }
-
-            const errMsg = (data?.error?.message || "").toLowerCase();
-            const isTemporary =
-              res.status === 429 ||
-              res.status === 500 ||
-              res.status === 503 ||
-              errMsg.includes("high demand") ||
-              errMsg.includes("overloaded") ||
-              errMsg.includes("quota");
-
-            if (!isTemporary) {
-              break;
-            }
-          } catch (_) {
-            // Tarmoqda qisqa uzilish bo'lsa, keyingi urinishga o'tadi
+      // 1) Avval Gemini Flash'ni tezkor sinab ko'ramiz
+      try {
+        const gRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: systemPrompt }] }]
+            })
           }
-
-          await new Promise(resolve => setTimeout(resolve, 1000));
+        );
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const gText = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (gText && gText.trim()) {
+            return gText.trim().replace(/\n/g, "<br>");
+          }
         }
-      }
+      } catch (_) {}
 
-      return "Hozir AI serverlarida vaqtinchalik yuklama biroz yuqori ekan. 10–15 soniyadan keyin savolingizni yana bir bor yuborib ko'ring — albatta javob beraman!";
+      // 2) Gemini band bo'lsa, tez javob beruvchi muqobil API'ga murojaat qilamiz
+      try {
+        const altUrl = `https://text.pollinations.ai/${encodeURIComponent(systemPrompt)}`;
+        const aRes = await fetch(altUrl);
+        if (aRes.ok) {
+          const aText = await aRes.text();
+          if (aText && aText.trim()) {
+            return aText.trim().replace(/\n/g, "<br>");
+          }
+        }
+      } catch (_) {}
+
+      return "Hozir tashqi AI xizmatlariga ulanishda vaqtinchalik uzilish bo'ldi. Birozdan keyin yana urinib ko'ring!";
     }
 
     sendMsg = async function() {
@@ -592,8 +577,7 @@
       box.appendChild(wait);
       box.scrollTop = box.scrollHeight;
 
-      const replyHtml = await askReliableAI(text);
-      wait.innerHTML = replyHtml;
+      wait.innerHTML = await askFastAI(text);
       box.scrollTop = box.scrollHeight;
     };
   </script>
