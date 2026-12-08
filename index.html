@@ -498,46 +498,46 @@
   </script>
 
   <script>
-    const GEMINI_API_KEY = "AIzaSyDLtZSMa1Y-qj9SGBkc5qzaTCop09nLWYQ";
     const _oldSendMsg = sendMsg;
 
-    async function askFastAI(promptText) {
-      const systemPrompt = `Siz "8-B GALEREYA" saytining aqlli va do'stona yordamchisisiz. Javobni o'zbek tilida, tushunarli va tabiiy bering. Savol: ${promptText}`;
-
-      // 1) Avval Gemini Flash'ni tezkor sinab ko'ramiz
+    async function askFreeAI(promptText) {
       try {
-        const gRes = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: systemPrompt }] }]
-            })
-          }
-        );
-        if (gRes.ok) {
-          const gData = await gRes.json();
-          const gText = gData?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (gText && gText.trim()) {
-            return gText.trim().replace(/\n/g, "<br>");
-          }
-        }
-      } catch (_) {}
+        const res = await fetch("https://text.pollinations.ai/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            messages: [
+              {
+                role: "system",
+                content: "Sen '8-B GALEREYA' saytining aqlli, do'stona va hazilkash AI yordamchisisan. Savollarga faqat o'zbek tilida, qisqa, tushunarli va tabiiy javob ber."
+              },
+              {
+                role: "user",
+                content: promptText
+              }
+            ],
+            model: "openai"
+          })
+        });
 
-      // 2) Gemini band bo'lsa, tez javob beruvchi muqobil API'ga murojaat qilamiz
-      try {
-        const altUrl = `https://text.pollinations.ai/${encodeURIComponent(systemPrompt)}`;
-        const aRes = await fetch(altUrl);
-        if (aRes.ok) {
-          const aText = await aRes.text();
-          if (aText && aText.trim()) {
-            return aText.trim().replace(/\n/g, "<br>");
-          }
+        if (!res.ok) throw new Error("Server xatosi");
+        const reply = await res.text();
+        if (reply && reply.trim()) {
+          return reply.trim().replace(/\n/g, "<br>");
         }
-      } catch (_) {}
+      } catch (e) {
+        // Zaxira usul (GET orqali)
+        try {
+          const fallbackUrl = `https://text.pollinations.ai/${encodeURIComponent("O'zbek tilida javob ber: " + promptText)}`;
+          const r2 = await fetch(fallbackUrl);
+          if (r2.ok) {
+            const t2 = await r2.text();
+            if (t2 && t2.trim()) return t2.trim().replace(/\n/g, "<br>");
+          }
+        } catch (_) {}
+      }
 
-      return "Hozir tashqi AI xizmatlariga ulanishda vaqtinchalik uzilish bo'ldi. Birozdan keyin yana urinib ko'ring!";
+      return "Hozircha internet yoki serverda qisqa uzilish bo'ldi, yana bir bor yozib ko'ring!";
     }
 
     sendMsg = async function() {
@@ -577,7 +577,7 @@
       box.appendChild(wait);
       box.scrollTop = box.scrollHeight;
 
-      wait.innerHTML = await askFastAI(text);
+      wait.innerHTML = await askFreeAI(text);
       box.scrollTop = box.scrollHeight;
     };
   </script>
