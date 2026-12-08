@@ -497,10 +497,63 @@
     };
   </script>
 
-  <script>
+    <script>
     const GEMINI_API_KEY = "AIzaSyDLtZSMa1Y-qj9SGBkc5qzaTCop09nLWYQ";
-    const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent";
+    const GEMINI_MODELS = [
+      "gemini-flash-latest",
+      "gemini-2.5-flash",
+      "gemini-2.5-flash-lite"
+    ];
     const _oldSendMsg = sendMsg;
+
+    async function askReliableAI(promptText) {
+      const promptWithContext =
+        `Siz "8-B GALEREYA" saytining aqlli, do'stona va foydali AI yordamchisisiz. ` +
+        `Javobni o'zbek tilida, tushunarli, tabiiy va foydali qilib bering. Savol: ${promptText}`;
+
+      for (const model of GEMINI_MODELS) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY.trim())}`;
+
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: promptWithContext }] }]
+              })
+            });
+
+            const data = await res.json();
+            if (res.ok) {
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text && text.trim()) {
+                return text.trim().replace(/\n/g, "<br>");
+              }
+            }
+
+            const errMsg = (data?.error?.message || "").toLowerCase();
+            const isTemporary =
+              res.status === 429 ||
+              res.status === 500 ||
+              res.status === 503 ||
+              errMsg.includes("high demand") ||
+              errMsg.includes("overloaded") ||
+              errMsg.includes("quota");
+
+            if (!isTemporary) {
+              break;
+            }
+          } catch (_) {
+            // Tarmoqda qisqa uzilish bo'lsa, keyingi urinishga o'tadi
+          }
+
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+      }
+
+      return "Hozir AI serverlarida vaqtinchalik yuklama biroz yuqori ekan. 10–15 soniyadan keyin savolingizni yana bir bor yuborib ko'ring — albatta javob beraman!";
+    }
 
     sendMsg = async function() {
       const input = document.getElementById("aiInput");
@@ -508,7 +561,15 @@
       if (!text) return;
 
       const low = text.toLowerCase();
-      if (low.includes("aylantir") || low.includes("baraban") || low.includes("tozala") || low.includes("ochir") || low.includes("o'chir")) {
+      if (
+        low.includes("aylantir") ||
+        low.includes("baraban") ||
+        low.includes("spin") ||
+        low.includes("tozala") ||
+        low.includes("ochir") ||
+        low.includes("o'chir") ||
+        low.includes("yangi chat")
+      ) {
         return _oldSendMsg();
       }
 
@@ -527,36 +588,12 @@
       const box = document.getElementById("aiMessages");
       const wait = document.createElement("div");
       wait.className = "msg bot";
-      wait.textContent = "O'ylayapman...";
+      wait.innerHTML = "<i>O'ylayapman...</i>";
       box.appendChild(wait);
       box.scrollTop = box.scrollHeight;
 
-      try {
-        const r = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [
-              {
-                parts: [
-                  {
-                    text: `Siz "8-B GALEREYA" saytining aqlli va do'stona yordamchisisiz. Javobni o'zbek tilida, tushunarli va tabiiy bering. Savol: ${text}`
-                  }
-                ]
-              }
-            ]
-          })
-        });
-        const d = await r.json();
-        if (!r.ok) {
-          wait.textContent = "API javobi: " + (d.error && d.error.message ? d.error.message : r.status);
-        } else {
-          const ans = d.candidates[0].content.parts[0].text;
-          wait.innerHTML = ans.replace(/\n/g, "<br>");
-        }
-      } catch (e) {
-        wait.textContent = "Xato: " + e.message;
-      }
+      const replyHtml = await askReliableAI(text);
+      wait.innerHTML = replyHtml;
       box.scrollTop = box.scrollHeight;
     };
   </script>
