@@ -426,3 +426,76 @@
   </script>
 </body>
 </html>
+  <script>
+    /* =========================================
+       6-QISM: UMUMIY BAZA (5 TA JABOB + QOLGANLAR)
+       ========================================= */
+    const classProfiles = {
+      "bargida": "starsta",
+      "samir": "kit kat",
+      "aylina": "qaychi",
+      "sardor": "kmu",
+      "parizoda": "kitobxon",
+
+      "e'zozaxon": "",
+      "ezozaxon": "",
+      "ilhombek": "",
+      "nazokat": "",
+      "elbek": "",
+      "javohir": "",
+      "muhammadyusuf": "",
+      "muhammadziyo": "",
+      "el'yorbek": "",
+      "elyorbek": "",
+      "shahzoda": "",
+      "mubinabegim": "",
+      "mubina": "",
+      "e'zoza": "",
+      "ezoza": "",
+      "shoxjaxon": "",
+      "davronbek": "",
+      "sug'diyona": "",
+      "sugdiyona": "",
+      "behruzjon": "",
+      "behruz": "",
+      "iroda": "",
+      "soxiba": "",
+      "azizbek": "",
+      "mubinabonu": "",
+      "o'g'iloy": "",
+      "ogiloy": "",
+      "mexruzbek": "",
+      "murodbek": "",
+      "muhammadrasul": "",
+      "humora": "",
+      "faxriddin": ""
+    };
+
+    const _before6GetBotReply = (typeof getBotReply === "function") ? getBotReply : null;
+
+    getBotReply = function(userText) {
+      const clean = userText
+        .toLowerCase()
+        .replace(/[?!.,'’"“”]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      const words = clean.split(" ");
+
+      for (const word of words) {
+        if (Object.prototype.hasOwnProperty.call(classProfiles, word)) {
+          const val = classProfiles[word];
+          const nameOut = word.charAt(0).toUpperCase() + word.slice(1);
+          if (val && val.trim() !== "") {
+            return `<b>${nameOut}</b> — <b>${val}</b>.`;
+          }
+          return `<b>${nameOut}</b> — hali tanimayman.`;
+        }
+      }
+
+      return _before6GetBotReply ? _before6GetBotReply(userText) : "Tayyor!";
+    };
+  </script>
+</body>
+</html>
+
