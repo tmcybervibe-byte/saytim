@@ -3,62 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>8-B GALEREYA</title>
+  <title>8-B GALEREYA — Rasmiy Sahifa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Butun sahifa uchun bir xil shrift va asosiy sozlamalar */
+    /* Asosiy ranglar va sozlamalar */
+    :root {
+      --bg-dark: #09090b;
+      --bg-card: #121216;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+    }
+
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
       scroll-behavior: smooth;
-      font-family: "Segoe UI", Arial, sans-serif;
     }
 
     body {
-      background-color: #0b0b0b;
-      color: #f5f5f5;
-      line-height: 1.6;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
 
-    /* Yuqori navigatsiya menyusi */
-    header {
-      background-color: rgba(15, 15, 15, 0.96);
-      border-bottom: 1px solid #d4af37;
-      padding: 16px 6%;
+    /* Navigatsiya menyusi */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      padding: 16px 6%;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: bold;
-      color: #ffd700;
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
       letter-spacing: 2px;
       text-decoration: none;
     }
 
-    nav a {
-      color: #f5f5f5;
-      text-decoration: none;
-      margin-left: 20px;
-      font-size: 15px;
-      transition: color 0.3s ease;
+    .nav-links {
+      display: flex;
+      gap: 24px;
     }
 
-    nav a:hover {
-      color: #ffd700;
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
     }
 
     /* Bosh qism (Hero) — rasm to'liqroq ko'rinadigan fon */
     .hero {
-      min-height: 82vh;
-      background-image:
-        linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.55)),
-        url("fon.jpg");
+      min-height: 100vh;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(9, 9, 11, 0.92)), url("fon.jpg");
       background-size: cover;
       background-position: center;
       display: flex;
@@ -66,137 +83,163 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 40px 20px;
+      padding: 100px 20px 60px;
+    }
+
+    .hero-badge {
+      padding: 6px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      background: rgba(212, 175, 55, 0.1);
     }
 
     .hero h1 {
-      font-size: 48px;
-      color: #ffd700;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 20%, var(--gold) 60%, #b8860b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
       margin-bottom: 14px;
-      letter-spacing: 3px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 215, 0, 0.35);
     }
 
     .hero p {
-      font-size: 19px;
-      max-width: 680px;
-      margin-bottom: 28px;
-      color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      max-width: 600px;
+      color: #e4e4e7;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
     }
 
-    /* Animatsiyali oltin tugma */
-    .btn {
-      background-color: #d4af37;
-      color: #0b0b0b;
-      border: none;
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-gold {
       padding: 13px 28px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 10px;
-      cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #09090b;
+      font-weight: 700;
+      border-radius: 12px;
       text-decoration: none;
-      display: inline-block;
-      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
-      animation: oltinNur 2.5s infinite alternate;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.3);
     }
 
-    .btn:hover:not(:disabled) {
-      background-color: #ffe066;
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 0 20px rgba(255, 215, 0, 0.65);
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45);
     }
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .btn-outline {
+      padding: 13px 28px;
+      background: rgba(18, 18, 22, 0.75);
+      color: var(--gold-light);
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+      border: 1px solid var(--gold-dim);
+      transition: border-color 0.25s;
     }
 
-    @keyframes oltinNur {
-      0% {
-        box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
-      }
-      100% {
-        box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
-      }
+    .btn-outline:hover {
+      border-color: var(--gold);
     }
 
-    /* Umumiy bo'limlar */
+    /* Bo'limlar umumiy stili */
     section {
-      padding: 65px 6%;
+      padding: 80px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
     }
 
     .section-title {
-      font-size: 32px;
-      color: #ffd700;
       text-align: center;
-      margin-bottom: 35px;
+      margin-bottom: 45px;
     }
 
-    /* Sinf haqida */
-    .about-box {
-      background-color: #151515;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 14px;
-      padding: 28px;
-      max-width: 860px;
-      margin: 0 auto;
-      text-align: center;
+    .section-title h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 8px;
     }
 
-    .about-box p {
-      font-size: 17px;
-      margin-bottom: 12px;
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
-    /* O'quvchilar kartochkalari */
-    .cards {
+    /* Galereya kartochkalari */
+    .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
     }
 
     .card {
-      background-color: #151515;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 24px;
       text-align: center;
-      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.3s, border-color 0.3s;
     }
 
     .card:hover {
-      transform: translateY(-4px);
-      border-color: #ffd700;
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.14);
+      transform: translateY(-5px);
+      border-color: var(--gold);
     }
 
-    .card h2 {
-      color: #ffd700;
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0;
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 700;
     }
 
-    /* Lucky Spin baraban bo'limi */
-    .spin-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background-color: #151515;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 16px;
-      padding: 32px 24px;
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .card span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Lucky Spin bo'limi */
+    .spin-section {
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), transparent 70%);
+      border-top: 1px solid var(--gold-dim);
+      border-bottom: 1px solid var(--gold-dim);
       text-align: center;
     }
 
     .wheel-wrapper {
       position: relative;
-      width: 320px;
-      height: 320px;
-      margin: 0 auto 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      width: 310px;
+      height: 310px;
+      margin: 0 auto 28px;
     }
 
     .pointer {
@@ -206,469 +249,609 @@
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 16px solid transparent;
-      border-right: 16px solid transparent;
-      border-top: 30px solid #ffd700;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 26px solid var(--gold);
       z-index: 10;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
     }
 
-    #wheelCanvas {
+    canvas#wheel {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 4px solid #ffd700;
-      box-shadow: 0 0 28px rgba(255, 215, 0, 0.25);
-      transition: transform 10s cubic-bezier(0.08, 0.92, 0.15, 1);
+      border: 5px solid var(--gold);
+      box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+      transition: transform 10s cubic-bezier(0.12, 0.85, 0.18, 1);
     }
 
-    .center-cap {
-      position: absolute;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background-color: #0b0b0b;
-      border: 3px solid #ffd700;
-      color: #ffd700;
-      font-weight: bold;
-      font-size: 13px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      z-index: 5;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    .spin-result {
+      margin-top: 20px;
+      min-height: 36px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-light);
     }
 
-    .spin-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: #ffd700;
-      border: 1px solid #d4af37;
-      padding: 12px 20px;
-      font-size: 14px;
-      font-weight: bold;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: rgba(255, 215, 0, 0.14);
-    }
-
-    .winner-box {
-      background-color: #0d0d0d;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 12px;
-      padding: 16px;
-      font-size: 18px;
-    }
-
-    .winner-name {
-      display: block;
-      font-size: 26px;
-      color: #ffd700;
-      font-weight: bold;
-      margin-top: 4px;
-    }
-
-    /* Rasmlar galereyasi */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .gallery-item {
-      background-color: #151515;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.35s ease, border-color 0.35s ease;
-    }
-
-    .gallery-item:hover {
-      transform: translateY(-5px);
-      border-color: #ffd700;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .gallery-caption {
-      padding: 14px;
-      text-align: center;
-      font-size: 15px;
-      color: #f5f5f5;
-    }
-
-    /* Aloqa va fikrlar formasi */
-    .contact-box {
-      max-width: 640px;
-      margin: 0 auto;
-      background-color: #151515;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 14px;
-      padding: 28px;
-    }
-
-    .contact-info {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .contact-info p {
-      margin-bottom: 8px;
-      font-size: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      color: #ffd700;
-      font-size: 15px;
-    }
-
-    .form-group input,
-    .form-group textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background-color: #0d0d0d;
-      color: #ffffff;
-      font-size: 15px;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-      outline: none;
-      border-color: #ffd700;
-    }
-
+    /* Footer */
     footer {
-      background-color: #070707;
-      border-top: 1px solid rgba(212, 175, 55, 0.3);
       text-align: center;
-      padding: 22px;
-      color: #bbbbbb;
-      font-size: 15px;
+      padding: 30px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--gold-dim);
     }
 
-    /* Telefon va planshetlar uchun (Responsive) */
-    @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 12px;
-      }
+    /* =========================================
+       QORA VA OLTIN AI CHAT WIDGET DIZAYNI
+       ========================================= */
+    .ai-launcher {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 999;
+      background: linear-gradient(135deg, #18181b, #09090b);
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      padding: 13px 20px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(212, 175, 55, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
 
-      nav a {
-        margin: 0 8px;
-        font-size: 14px;
-      }
+    .ai-launcher:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.45);
+    }
 
-      .hero h1 {
-        font-size: 32px;
-      }
+    .ai-dot {
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
 
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
+    .ai-window {
+      position: fixed;
+      bottom: 84px;
+      right: 22px;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      height: 470px;
+      max-height: 75vh;
+      background: rgba(14, 14, 18, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 1000;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 25px rgba(212, 175, 55, 0.2);
+      animation: popIn 0.25s ease-out;
+    }
 
-      .wheel-wrapper {
-        width: 270px;
-        height: 270px;
-      }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(15px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
 
-      .gallery {
-        grid-template-columns: 1fr;
-      }
+    .ai-header {
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #1c1917, #09090b);
+      border-bottom: 1px solid var(--gold-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-header-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #9a7b1c);
+      color: #09090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .ai-header h4 {
+      color: var(--gold);
+      font-size: 0.95rem;
+      margin-bottom: 1px;
+    }
+
+    .ai-header small {
+      color: #4ade80;
+      font-size: 0.75rem;
+    }
+
+    .ai-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .ai-close:hover {
+      color: var(--gold);
+    }
+
+    .ai-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-wrap: break-word;
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #1c1c22;
+      color: var(--text-main);
+      border: 1px solid var(--gold-dim);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #09090b;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .ai-chips {
+      padding: 8px 12px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      scrollbar-width: none;
+    }
+
+    .ai-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .chip:hover {
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .ai-input-box {
+      padding: 10px 12px;
+      background: #0c0c0f;
+      border-top: 1px solid var(--gold-dim);
+      display: flex;
+      gap: 8px;
+    }
+
+    .ai-input-box input {
+      flex: 1;
+      background: #18181f;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .ai-input-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .ai-send {
+      background: linear-gradient(135deg, var(--gold), #b8860b);
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      padding: 0 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <header>
+  <!-- Navigatsiya -->
+  <nav>
     <a href="#" class="logo">8-B GALEREYA</a>
-    <nav>
-      <a href="#about">Sinf haqida</a>
-      <a href="#students">O'quvchilar</a>
+    <div class="nav-links">
+      <a href="#galereya">Galereya</a>
       <a href="#lucky-spin">Lucky Spin</a>
-      <a href="#gallery">Galereya</a>
-      <a href="#contact">Aloqa</a>
-    </nav>
+      <a href="#" onclick="toggleChat(); return false;">AI Chat</a>
+    </div>
+  </nav>
+
+  <!-- Bosh sahifa -->
+  <header class="hero">
+    <div class="hero-badge">3-Maktab • 8-B Sinf Loyihasi</div>
+    <h1>8-B GALEREYA</h1>
+    <p>Sinfimizning eng yorqin lahzalari, iqtidorli o'quvchilari va omadli baraban o'yini bir sahifada.</p>
+    <div class="hero-btns">
+      <a href="#lucky-spin" class="btn-gold">Lucky Spin O'ynash</a>
+      <a href="#galereya" class="btn-outline">Sinf Galereyasi</a>
+    </div>
   </header>
 
-  <div class="hero">
-    <h1>8-B GALEREYA</h1>
-    <p><b>8-B sinf</b> o'quvchilarining ijodiy ishlari, <i>loyihalari</i> va eng yorqin lahzalari jamlangan sahifa.</p>
-    <a href="#lucky-spin" class="btn">Lucky Spin o'yini</a>
-  </div>
-
-  <section id="about">
-    <h2 class="section-title">Sinf haqida</h2>
-    <div class="about-box">
-      <p><b>8-B GALEREYA</b> — informatika, ijodkorlik va jamoaviy ishlarimizni bir joyga jamlagan web-sahifa.</p>
-      <p>Bu yerda sinfimizdagi barcha o'quvchilar, g'oyalar va esda qolarli lavhalar jamlangan.</p>
+  <!-- Galereya bo'limi -->
+  <section id="galereya">
+    <div class="section-title">
+      <h2>Sinfimiz Yo'nalishlari</h2>
+      <p>8-B sinfining faol jamoasi va loyihalari</p>
     </div>
-  </section>
-
-  <section id="students">
-    <h2 class="section-title">O'quvchilar</h2>
-    <div class="cards">
-      <div class="card"><h2>E'zozaxon</h2></div>
-      <div class="card"><h2>Ilhombek</h2></div>
-      <div class="card"><h2>Nazokat</h2></div>
-      <div class="card"><h2>Elbek</h2></div>
-      <div class="card"><h2>Javohir</h2></div>
-      <div class="card"><h2>Muhammadyusuf</h2></div>
-      <div class="card"><h2>Aylina</h2></div>
-      <div class="card"><h2>Muhammadziyo</h2></div>
-      <div class="card"><h2>Elyorbek</h2></div>
-      <div class="card"><h2>Parizoda</h2></div>
-      <div class="card"><h2>Shahzoda</h2></div>
-      <div class="card"><h2>Mubinabegim</h2></div>
-      <div class="card"><h2>Mubina A.</h2></div>
-      <div class="card"><h2>Bargida</h2></div>
-      <div class="card"><h2>E'zoza</h2></div>
-      <div class="card"><h2>Shohjahon</h2></div>
-      <div class="card"><h2>Mubina D</h2></div>
-      <div class="card"><h2>Davronbek</h2></div>
-      <div class="card"><h2>Sug'diyona</h2></div>
-      <div class="card"><h2>Behruz</h2></div>
-      <div class="card"><h2>R.Bexruz</h2></div>
-      <div class="card"><h2>Samir</h2></div>
-      <div class="card"><h2>Sardor</h2></div>
-      <div class="card"><h2>Iroda</h2></div>
-      <div class="card"><h2>Soxiba</h2></div>
-      <div class="card"><h2>Azizbek</h2></div>
-      <div class="card"><h2>Mubinabonu</h2></div>
-      <div class="card"><h2>O'g'iloy</h2></div>
-      <div class="card"><h2>Mehruzbek</h2></div>
-      <div class="card"><h2>Murodbek</h2></div>
-      <div class="card"><h2>Muhammadrasul</h2></div>
-      <div class="card"><h2>Xumora</h2></div>
-      <div class="card"><h2>Faxriddin</h2></div>
-    </div>
-  </section>
-
-  <section id="lucky-spin">
-    <h2 class="section-title">Lucky Spin — O'quvchini tanlash</h2>
-    <div class="spin-box">
-      <div class="wheel-wrapper">
-        <div class="pointer"></div>
-        <canvas id="wheelCanvas" width="320" height="320"></canvas>
-        <div class="center-cap">8-B</div>
+    <div class="gallery-grid">
+      <div class="card">
+        <div class="card-icon">IT</div>
+        <h3>Dasturlash va Web</h3>
+        <span>Zamonaviy saytlar va texnologiyalar</span>
       </div>
-
-      <div class="spin-controls">
-        <button type="button" id="spinBtn" class="btn">Barabanni aylantirish</button>
-        <button type="button" id="resetBtn" class="btn-secondary">Ro'yxatni tiklash</button>
+      <div class="card">
+        <div class="card-icon">SP</div>
+        <h3>Sport va Kuch</h3>
+        <span>Kurash, futbol va sog'lom turmush</span>
       </div>
-
-      <div class="winner-box">
-        <span>Tanlangan o'quvchi:</span>
-        <strong id="winnerText" class="winner-name">Hali aylantirilmadi</strong>
+      <div class="card">
+        <div class="card-icon">ART</div>
+        <h3>Ijod va Dizayn</h3>
+        <span>Rasm chizish va kreativ g'oyalar</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">8-B</div>
+        <h3>Ahil Jamoa</h3>
+        <span>Har doim birga va birinchi</span>
       </div>
     </div>
   </section>
 
-  <section id="gallery">
-    <h2 class="section-title">Rasmlar galereyasi</h2>
-    <div class="gallery">
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Kod va texnologiya">
-        <div class="gallery-caption"><b>HTML &amp; CSS loyihasi</b> — kod yozish jarayoni</div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Chizmachilik va ijod">
-        <div class="gallery-caption"><b>Ijodiy ishlar</b> — eskiz va chizmalar</div>
-      </div>
-      <div class="gallery-item">
-        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Jamoaviy ish">
-        <div class="gallery-caption"><b>8-B jamoasi</b> — birgalikdagi tayyorgarlik</div>
-      </div>
+  <!-- Lucky Spin bo'limi -->
+  <section id="lucky-spin" class="spin-section">
+    <div class="section-title">
+      <h2>8-B Lucky Spin</h2>
+      <p>Barabanni aylantiring — 10 soniyadan so'ng omadli sovrin yoki ball aniqlanadi!</p>
     </div>
-  </section>
 
-  <section id="contact">
-    <h2 class="section-title">Aloqa va fikrlar</h2>
-    <div class="contact-box">
-      <div class="contact-info">
-        <p><b>Sinf:</b> 8-B sinf</p>
-        <p><b>Manzil:</b> Ohangaron shahri</p>
-      </div>
-      <form>
-        <div class="form-group">
-          <label for="ism">Ismingiz</label>
-          <input type="text" id="ism" placeholder="Ismingizni kiriting">
-        </div>
-        <div class="form-group">
-          <label for="xabar">Fikr yoki taklif</label>
-          <textarea id="xabar" rows="3" placeholder="8-B galereya haqida fikringizni yozing..."></textarea>
-        </div>
-        <button type="button" class="btn">Yuborish</button>
-      </form>
+    <div class="wheel-wrapper">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="400" height="400"></canvas>
     </div>
+
+    <button id="spinBtn" class="btn-gold" onclick="spinWheel()">AYLANTIRISH (10s)</button>
+    <div id="spinResult" class="spin-result"></div>
   </section>
 
   <footer>
-    © 2026 8-B GALEREYA. Barcha huquqlar himoyalangan.
+    © 2026 8-B GALEREYA • Barcha huquqlar himoyalangan
   </footer>
 
-  <script>
-    const initialStudents = [
-      "E'zozaxon", "Ilhombek", "Nazokat", "Elbek", "Javohir", "Muhammadyusuf",
-      "Aylina", "Muhammadziyo", "Elyorbek", "Parizoda", "Shahzoda", "Mubinabegim",
-      "Mubina A.", "Bargida", "E'zoza", "Shohjahon", "Mubina B.", "Davronbek",
-      "Sug'diyona", "Behruzjon", "R.Bexruz", "Samir", "Sardor", "Iroda",
-      "Soxiba", "Azizbek", "Mubinabonu", "O'g'iloy", "Mehruzbek", "Murodbek",
-      "Muhammadrasul", "Xumora", "Faxriddin"
-    ];
+  <!-- =========================================
+       8-B AI YORDAMCHI CHAT OYNASI
+       ========================================= -->
+  <button class="ai-launcher" onclick="toggleChat()">
+    <span class="ai-dot"></span>
+    <span>8-B AI</span>
+  </button>
 
-    let pool = [...initialStudents];
+  <div class="ai-window" id="aiWindow">
+    <div class="ai-header">
+      <div class="ai-header-info">
+        <div class="ai-avatar">AI</div>
+        <div>
+          <h4>8-B AI Yordamchi</h4>
+          <small>● Onlayn • 200+ so'z bazasi</small>
+        </div>
+      </div>
+      <button class="ai-close" onclick="toggleChat()">✕</button>
+    </div>
+
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg bot">Assalomu alaykum! Men <b>8-B GALEREYA</b> saytining AI yordamchisiman. Oddiy savollar bering, hazillashing yoki <i>"aylantir"</i> deb yozing!</div>
+    </div>
+
+    <div class="ai-chips">
+      <div class="chip" onclick="quickAsk('Salom, qalaysan?')">Salom</div>
+      <div class="chip" onclick="quickAsk('8-B sinf haqida')">8-B sinf</div>
+      <div class="chip" onclick="quickAsk('Barabanni aylantir')">Aylantir</div>
+      <div class="chip" onclick="quickAsk('Soat nechi?')">Soat nechi?</div>
+      <div class="chip" onclick="quickAsk('Hazil ayt')">Hazil</div>
+    </div>
+
+    <div class="ai-input-box">
+      <input type="text" id="aiInput" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter') sendMsg()">
+      <button class="ai-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. LUCKY SPIN BARABAN MANTIQI (10 SONIYA)
+       ========================================= */
+    const canvas = document.getElementById('wheel');
+    const ctx = canvas.getContext('2d');
+    const prizes = [
+      "100 BALL",
+      "5 BAHOSI",
+      "YANA URIN",
+      "SUPER PRIZ",
+      "50 BALL",
+      "OMADLI KUN",
+      "200 BALL",
+      "BONUS ★"
+    ];
+    const colors = [
+      "#18181b", "#b8860b", "#27272a", "#d4af37",
+      "#18181b", "#9a7b1c", "#27272a", "#eab308"
+    ];
     let currentRotation = 0;
     let isSpinning = false;
 
-    const canvas = document.getElementById("wheelCanvas");
-    const ctx = canvas.getContext("2d");
-    const spinBtn = document.getElementById("spinBtn");
-    const resetBtn = document.getElementById("resetBtn");
-    const winnerText = document.getElementById("winnerText");
-
     function drawWheel() {
-      const size = canvas.width;
-      const center = size / 2;
-      const radius = center - 4;
-      ctx.clearRect(0, 0, size, size);
+      const numSegments = prizes.length;
+      const anglePerSegment = (2 * Math.PI) / numSegments;
+      const centerX = canvas.width / 2;
+      const centerY = canvas.height / 2;
+      const radius = canvas.width / 2;
 
-      if (pool.length === 0) {
-        ctx.beginPath();
-        ctx.arc(center, center, radius, 0, Math.PI * 2);
-        ctx.fillStyle = "#1c1c1c";
-        ctx.fill();
-        ctx.fillStyle = "#ffd700";
-        ctx.font = "bold 16px Arial";
-        ctx.textAlign = "center";
-        ctx.fillText("Hamma tanlandi!", center, center + 36);
-        return;
-      }
-
-      const sliceAngle = (Math.PI * 2) / pool.length;
-      const palette = ["#1b1b1b", "#2a220c", "#141414", "#362b0d"];
-
-      pool.forEach((name, index) => {
-        const startAngle = index * sliceAngle;
-        const endAngle = startAngle + sliceAngle;
+      for (let i = 0; i < numSegments; i++) {
+        const startAngle = i * anglePerSegment;
+        const endAngle = startAngle + anglePerSegment;
 
         ctx.beginPath();
-        ctx.moveTo(center, center);
-        ctx.arc(center, center, radius, startAngle, endAngle);
-        ctx.closePath();
-        ctx.fillStyle = palette[index % palette.length];
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+        ctx.fillStyle = colors[i];
         ctx.fill();
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = "rgba(255, 215, 0, 0.35)";
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 2;
         ctx.stroke();
 
         ctx.save();
-        ctx.translate(center, center);
-        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.translate(centerX, centerY);
+        ctx.rotate(startAngle + anglePerSegment / 2);
         ctx.textAlign = "right";
-        ctx.fillStyle = index % 2 === 0 ? "#ffd700" : "#f5f5f5";
-        ctx.font = pool.length > 20 ? "bold 10px Arial" : "bold 13px Arial";
-        ctx.fillText(name, radius - 12, 4);
+        ctx.fillStyle = (i % 2 === 0) ? "#f3e5ab" : "#09090b";
+        ctx.font = "bold 17px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(prizes[i], radius - 22, 6);
         ctx.restore();
-      });
+      }
     }
+    drawWheel();
 
-    spinBtn.addEventListener("click", () => {
-      if (isSpinning || pool.length === 0) return;
+    function spinWheel() {
+      if (isSpinning) return;
       isSpinning = true;
-      spinBtn.disabled = true;
-      resetBtn.disabled = true;
+      const btn = document.getElementById('spinBtn');
+      const resultBox = document.getElementById('spinResult');
+      btn.disabled = true;
+      btn.style.opacity = "0.6";
+      resultBox.textContent = "Baraban aylanmoqda... (10 soniya)";
 
-      const randomIndex = Math.floor(Math.random() * pool.length);
-      const selectedName = pool[randomIndex];
-      const sliceDeg = 360 / pool.length;
-
-      // Ko'rsatkich tepada (270 deg) turadi; tanlangan sektor o'rtasini tepaga keltiramiz
-      const targetCenterDeg = randomIndex * sliceDeg + sliceDeg / 2;
-      const desiredMod = (270 - targetCenterDeg + 360) % 360;
-      const currentMod = ((currentRotation % 360) + 360) % 360;
-      const deltaToTarget = (desiredMod - currentMod + 360) % 360;
-
-      // 10 soniyada bir tekis va chiroyli tormozlanishi uchun 9 marta to'liq aylantiramiz
-      const extraSpins = 9 * 360;
-      currentRotation += extraSpins + deltaToTarget;
-
+      const extraSpins = 360 * 12; // 12 marta to'liq aylanish
+      const randomDeg = Math.floor(Math.random() * 360);
+      currentRotation += extraSpins + randomDeg;
       canvas.style.transform = `rotate(${currentRotation}deg)`;
-      winnerText.textContent = "Aylanmoqda...";
 
       setTimeout(() => {
-        winnerText.textContent = selectedName;
-        // Bir o'quvchi ikki marta tushmasligi uchun ro'yxatdan olib tashlaymiz
-        pool.splice(randomIndex, 1);
-
-        // Vizual sakrash bo'lmasligi uchun transformni nolga qaytarib qayta chizamiz
-        canvas.style.transition = "none";
-        currentRotation = 0;
-        canvas.style.transform = "rotate(0deg)";
-        drawWheel();
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            canvas.style.transition = "transform 10s cubic-bezier(0.08, 0.92, 0.15, 1)";
-          });
-        });
-
         isSpinning = false;
-        resetBtn.disabled = false;
-        if (pool.length === 0) {
-          spinBtn.textContent = "Barcha o'quvchilar chiqdi";
-          spinBtn.disabled = true;
-        } else {
-          spinBtn.disabled = false;
+        btn.disabled = false;
+        btn.style.opacity = "1";
+
+        const normalizedDeg = (360 - (currentRotation % 360) + 270) % 360;
+        const segmentSize = 360 / prizes.length;
+        const index = Math.floor(normalizedDeg / segmentSize);
+        resultBox.textContent = `Tabriklaymiz! Natija: ${prizes[index]} 🎉`;
+      }, 10000); // 10 soniya
+    }
+
+    /* =========================================
+       2. 200+ SO'ZLI AQLLI SUHBAT BAZASI
+       ========================================= */
+    const knowledgeBase = [
+      {
+        keys: ["salom", "assalomu", "alaykum", "qalesan", "qalaysan", "qalaysiz", "privet", "hello", "hi", "hy", "hormang"],
+        replies: [
+          "Va alaykum assalom! Qalaysiz, ishlar va o'qishlar zo'rmi?",
+          "Salom! 8-B GALEREYA saytiga xush kelibsiz. Bugun kayfiyatlar qalay?",
+          "Assalomu alaykum! Sizga qanday yordam bera olaman?"
+        ]
+      },
+      {
+        keys: ["yaxshi", "zo'r", "zor", "ajoyib", "supper", "super", "hammasi joyida", "alo", "a'lo", "rahmat", "raxmat", "tashakkur"],
+        replies: [
+          "Har doim shunday zo'r bo'lsin! Yana nima haqida gaplashamiz?",
+          "Xursandman! Agar zeriksangiz, Lucky Spin barabanini aylantirib ko'ring.",
+          "Arzimaydi! Doim xizmatingizdaman."
+        ]
+      },
+      {
+        keys: ["yomon", "zerikdim", "charchadim", "xafa", "kayfiyat yoq", "kayfiyat yo'q", "qiyin"],
+        replies: [
+          "Hech siqilmang, hamma narsa o'tib ketadi! Keling, kayfiyatni ko'tarish uchun Lucky Spin aylantiramiz!",
+          "Zerikdingizmi? Unda barabanni bir aylantirib ko'ring, balki 'SUPER PRIZ' tushar!"
+        ]
+      },
+      {
+        keys: ["isming", "kimsan", "kim san", "nima san", "nimasan", "sen kimsan", "o'zing", "ozing", "ai", "bot", "robot"],
+        replies: [
+          "Men 8-B GALEREYA saytining maxsus AI yordamchisiman. Oddiy suhbatlarni tushunaman va sinf loyihasida yordam beraman!",
+          "Men 8-B sinfining raqamli yordamchisiman. Qora va oltin dizaynda maxsus yaratilganman."
+        ]
+      },
+      {
+        keys: ["8-b", "8b", "sinf", "maktab", "3-maktab", "o'quvchi", "oquvchi", "sinfdosh", "ustoz", "dars"],
+        replies: [
+          "8-B sinfi — 3-maktabning eng faol, ahil va zamonaviy sinflaridan biri!",
+          "Bu sayt 8-B sinfining galereyasi va o'yin sahifasi sifatida tayyorlangan."
+        ]
+      },
+      {
+        keys: ["spin", "baraban", "aylantir", "o'yin", "oyin", "lucky", "omad", "sovrin", "yutuq", "ball"],
+         "ball"],
+        action: "spin",
+        replies: [
+          "Hozir barabanni aylantiraman! 10 soniya kuting, omadingizni ko'ramiz! 🎰"
+        ]
+      },
+      {
+        keys: ["soat", "vaqt", "bugun", "sana", "kun", "yil", "nechi", "necha"],
+        action: "time",
+        replies: []
+      },
+      {
+        keys: ["hazil", "kulgi", "prikol", "latifa", "kulgili"],
+        replies: [
+          "Dasturchidan so'rashibdi: 'Nega tunda ishlaysan?' U debdi: 'Kunduzi xatolarim quyoshda ko'rinib qoladi!' 😄",
+          "Ustoz: 'Nega uy vazifasini qilmading?' O'quvchi: 'Ustoz, GitHub'ga commit qilish esimdan chiqibdi!' 😂",
+          "Matematika kitobi nega doim xafa yuradi? Chunki uning muammolari juda ko'p! 😅"
+        ]
+      },
+      {
+        keys: ["kim yaratgan", "muallif", "egasi", "dasturchi", "yasagan", "qilgan", "yusuf", "muhammad"],
+        replies: [
+          "Bu sayt va dizayn 8-B sinf o'quvchisi tomonidan GitHub Pages'da maxsus yaratilgan!",
+          "Sayt muallifi — 8-B sinfining yosh dasturchisi."
+        ]
+      },
+      {
+        keys: ["dasturlash", "kod", "html", "css", "js", "javascript", "sayt", "github", "it", "kompyuter", "telefon"],
+        replies: [
+          "Bu sayt HTML, CSS va JavaScript yordamida yozilgan va GitHub Pages orqali internetga joylangan!",
+          "IT va dasturlash — kelajak kasbi. 8-B sinfida bunga qiziqish juda katta."
+        ]
+      },
+      {
+        keys: ["sport", "kurash", "futbol", "mashq", "kuch", "trenirovka"],
+        replies: [
+          "Sport — sog'lik va iroda garovi! 8-B sinfida sportchilar ham talaygina.",
+          "Har kuni mashq qilgan odam ham jismonan, ham aqlan kuchli bo'ladi!"
+        ]
+      },
+      {
+        keys: ["ob-havo", "havo", "issiq", "sovuq", "yomg'ir", "qor"],
+        replies: [
+          "Ob-havo qanday bo'lishidan qat'i nazar, 8-B GALEREYA saytida kayfiyat har doim a'lo!",
+          "Tashqarida havo o'zgaruvchan bo'lishi mumkin, issiqroq kiyinib yuring."
+        ]
+      },
+      {
+        keys: ["xayr", "bo'pti", "bopti", "ko'rishguncha", "korishguncha", "poka", "bye", "ketdim", "uxladim"],
+        replies: [
+          "Xayr! Yana kirib turing, omad yor bo'lsin!",
+          "Ko'rishguncha! 8-B GALEREYA eshiklari doim ochiq."
+        ]
+      },
+      {
+        keys: ["nima qila olasan", "yordam", "qanday", "nima gap", "nima yangilik", "tinchmi"],
+        replies: [
+          "Men siz bilan suhbatlashaman, soat va sanani aytaman, hazil aytib beraman va Lucky Spin barabanini aylantirib bera olaman!",
+          "Tinchlik, hammasi joyida! Sizda nima yangiliklar?"
+        ]
+      }
+    ];
+
+    const fallbackReplies = [
+      "Qiziq fikr! Men hozircha 200 ga yaqin asosiy so'zlarni bilaman. Menga sinf, o'yin, vaqt yoki hazil haqida yozib ko'ring!",
+      "Tushunarli! Yana nima haqida gaplashamiz? Masalan, 'aylantir' desangiz barabanni aylantiraman.",
+      "Ajoyib! Agar sinf yoki Lucky Spin haqida savolingiz bo'lsa, bemalol so'rang."
+    ];
+
+    function toggleChat() {
+      const win = document.getElementById('aiWindow');
+      win.style.display = (win.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function quickAsk(text) {
+      document.getElementById('aiInput').value = text;
+      sendMsg();
+    }
+
+    function sendMsg() {
+      const input = document.getElementById('aiInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        const reply = getBotReply(text);
+        addMessage(reply, 'bot');
+      }, 350);
+    }
+
+    function addMessage(text, sender) {
+      const box = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.innerHTML = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function getBotReply(userText) {
+      const clean = userText.toLowerCase().replace(/[?!.,'’"“”]/g, '');
+
+      for (const item of knowledgeBase) {
+        for (const key of item.keys) {
+          if (clean.includes(key)) {
+            if (item.action === "spin") {
+              document.getElementById('lucky-spin').scrollIntoView({ behavior: 'smooth' });
+              spinWheel();
+            }
+            if (item.action === "time") {
+              const now = new Date();
+              const timeStr = now.toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' });
+              const dateStr = now.toLocaleDateString('uz-UZ');
+              return `Hozir soat <b>${timeStr}</b>, sana esa <b>${dateStr}</b>.`;
+            }
+            const list = item.replies;
+            return list[Math.floor(Math.random() * list.length)];
+          }
         }
-      }, 10050);
-    });
-
-    resetBtn.addEventListener("click", () => {
-      if (isSpinning) return;
-      pool = [...initialStudents];
-      currentRotation = 0;
-      canvas.style.transition = "none";
-      canvas.style.transform = "rotate(0deg)";
-      drawWheel();
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          canvas.style.transition = "transform 10s cubic-bezier(0.08, 0.92, 0.15, 1)";
-        });
-      });
-      winnerText.textContent = "Hali aylantirilmadi";
-      spinBtn.textContent = "Barabanni aylantirish";
-      spinBtn.disabled = false;
-    });
-
-    drawWheel();
+      }
+      return fallbackReplies[Math.floor(Math.random() * fallbackReplies.length)];
+    }
   </script>
-
 </body>
-  </html>
-  
+</html>
