@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8-B GALEREYA</title>
+  <style>
+    /* Butun sahifa uchun bir xil shrift va asosiy sozlamalar */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    /* Yuqori navigatsiya menyusi */
+    header {
+      background-color: rgba(15, 15, 15, 0.96);
+      border-bottom: 1px solid #d4af37;
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      color: #ffd700;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    nav a {
+      color: #f5f5f5;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #ffd700;
+    }
+
+    /* Bosh qism (Hero) — rasm to'liqroq ko'rinadigan fon */
+    .hero {
+      min-height: 82vh;
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.55)),
+        url("fon.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      color: #ffd700;
+      margin-bottom: 14px;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85), 0 0 18px rgba(255, 215, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: 19px;
+      max-width: 680px;
+      margin-bottom: 28px;
+      color: #ffffff;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Animatsiyali oltin tugma */
+    .btn {
+      background-color: #d4af37;
+      color: #0b0b0b;
+      border: none;
+      padding: 13px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      animation: oltinNur 2.5s infinite alternate;
+    }
+
+    .btn:hover:not(:disabled) {
+      background-color: #ffe066;
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.65);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @keyframes oltinNur {
+      0% {
+        box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
+      }
+      100% {
+        box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+      }
+    }
+
+    /* Umumiy bo'limlar */
+    section {
+      padding: 65px 6%;
+    }
+
+    .section-title {
+      font-size: 32px;
+      color: #ffd700;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    /* Sinf haqida */
+    .about-box {
+      background-color: #151515;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 28px;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-box p {
+      font-size: 17px;
+      margin-bottom: 12px;
+    }
+
+    /* O'quvchilar kartochkalari */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background-color: #151515;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: center;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #ffd700;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.14);
+    }
+
+    .card h2 {
+      color: #ffd700;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Lucky Spin baraban bo'limi */
+    .spin-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: #151515;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin: 0 auto 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 30px solid #ffd700;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
+      z-index: 10;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid #ffd700;
+      box-shadow: 0 0 28px rgba(255, 215, 0, 0.25);
+      transition: transform 10s cubic-bezier(0.08, 0.92, 0.15, 1);
+    }
+
+    .center-cap {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #0b0b0b;
+      border: 3px solid #ffd700;
+      color: #ffd700;
+      font-weight: bold;
+      font-size: 13px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .spin-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ffd700;
+      border: 1px solid #d4af37;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: rgba(255, 215, 0, 0.14);
+    }
+
+    .winner-box {
+      background-color: #0d0d0d;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 18px;
+    }
+
+    .winner-name {
+      display: block;
+      font-size: 26px;
+      color: #ffd700;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    /* Rasmlar galereyasi */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      background-color: #151515;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      border-color: #ffd700;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 14px;
+      text-align: center;
+      font-size: 15px;
+      color: #f5f5f5;
+    }
+
+    /* Aloqa va fikrlar formasi */
+    .contact-box {
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: #151515;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .contact-info {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .contact-info p {
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: #ffd700;
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ffd700;
+    }
+
+    footer {
+      background-color: #070707;
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      text-align: center;
+      padding: 22px;
+      color: #bbbbbb;
+      font-size: 15px;
+    }
+
+    /* Telefon va planshetlar uchun (Responsive) */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav a {
+        margin: 0 8px;
+        font-size: 14px;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .wheel-wrapper {
+        width: 270px;
+        height: 270px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">8-B GALEREYA</a>
+    <nav>
+      <a href="#about">Sinf haqida</a>
+      <a href="#students">O'quvchilar</a>
+      <a href="#lucky-spin">Lucky Spin</a>
+      <a href="#gallery">Galereya</a>
+      <a href="#contact">Aloqa</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>8-B GALEREYA</h1>
+    <p><b>8-B sinf</b> o'quvchilarining ijodiy ishlari, <i>loyihalari</i> va eng yorqin lahzalari jamlangan sahifa.</p>
+    <a href="#lucky-spin" class="btn">Lucky Spin o'yini</a>
+  </div>
+
+  <section id="about">
+    <h2 class="section-title">Sinf haqida</h2>
+    <div class="about-box">
+      <p><b>8-B GALEREYA</b> — informatika, ijodkorlik va jamoaviy ishlarimizni bir joyga jamlagan web-sahifa.</p>
+      <p>Bu yerda sinfimizdagi barcha o'quvchilar, g'oyalar va esda qolarli lavhalar jamlangan.</p>
+    </div>
+  </section>
+
+  <section id="students">
+    <h2 class="section-title">O'quvchilar</h2>
+    <div class="cards">
+      <div class="card"><h2>E'zozaxon</h2></div>
+      <div class="card"><h2>Ilhombek</h2></div>
+      <div class="card"><h2>Nazokat</h2></div>
+      <div class="card"><h2>Elbek</h2></div>
+      <div class="card"><h2>Javohir</h2></div>
+      <div class="card"><h2>Muhammadyusuf</h2></div>
+      <div class="card"><h2>Aylina</h2></div>
+      <div class="card"><h2>Muhammadziyo</h2></div>
+      <div class="card"><h2>Elyorbek</h2></div>
+      <div class="card"><h2>Parizoda</h2></div>
+      <div class="card"><h2>Shahzoda</h2></div>
+      <div class="card"><h2>Mubinabegim</h2></div>
+      <div class="card"><h2>Mubina A.</h2></div>
+      <div class="card"><h2>Bargida</h2></div>
+      <div class="card"><h2>E'zoza</h2></div>
+      <div class="card"><h2>Shohjahon</h2></div>
+      <div class="card"><h2>Mubina B.</h2></div>
+      <div class="card"><h2>Davronbek</h2></div>
+      <div class="card"><h2>Sug'diyona</h2></div>
+      <div class="card"><h2>Behruzjon</h2></div>
+      <div class="card"><h2>R.Bexruz</h2></div>
+      <div class="card"><h2>Samir</h2></div>
+      <div class="card"><h2>Sardor</h2></div>
+      <div class="card"><h2>Iroda</h2></div>
+      <div class="card"><h2>Soxiba</h2></div>
+      <div class="card"><h2>Azizbek</h2></div>
+      <div class="card"><h2>Mubinabonu</h2></div>
+      <div class="card"><h2>O'g'iloy</h2></div>
+      <div class="card"><h2>Mehruzbek</h2></div>
+      <div class="card"><h2>Murodbek</h2></div>
+      <div class="card"><h2>Muhammadrasul</h2></div>
+      <div class="card"><h2>Xumora</h2></div>
+      <div class="card"><h2>Faxriddin</h2></div>
+    </div>
+  </section>
+
+  <section id="lucky-spin">
+    <h2 class="section-title">Lucky Spin — O'quvchini tanlash</h2>
+    <div class="spin-box">
+      <div class="wheel-wrapper">
+        <div class="pointer"></div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+        <div class="center-cap">8-B</div>
+      </div>
+
+      <div class="spin-controls">
+        <button type="button" id="spinBtn" class="btn">Barabanni aylantirish</button>
+        <button type="button" id="resetBtn" class="btn-secondary">Ro'yxatni tiklash</button>
+      </div>
+
+      <div class="winner-box">
+        <span>Tanlangan o'quvchi:</span>
+        <strong id="winnerText" class="winner-name">Hali aylantirilmadi</strong>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2 class="section-title">Rasmlar galereyasi</h2>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" alt="Kod va texnologiya">
+        <div class="gallery-caption"><b>HTML &amp; CSS loyihasi</b> — kod yozish jarayoni</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" alt="Chizmachilik va ijod">
+        <div class="gallery-caption"><b>Ijodiy ishlar</b> — eskiz va chizmalar</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Jamoaviy ish">
+        <div class="gallery-caption"><b>8-B jamoasi</b> — birgalikdagi tayyorgarlik</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Aloqa va fikrlar</h2>
+    <div class="contact-box">
+      <div class="contact-info">
+        <p><b>Sinf:</b> 8-B sinf</p>
+        <p><b>Manzil:</b> Ohangaron shahri</p>
+      </div>
+      <form>
+        <div class="form-group">
+          <label for="ism">Ismingiz</label>
+          <input type="text" id="ism" placeholder="Ismingizni kiriting">
+        </div>
+        <div class="form-group">
+          <label for="xabar">Fikr yoki taklif</label>
+          <textarea id="xabar" rows="3" placeholder="8-B galereya haqida fikringizni yozing..."></textarea>
+        </div>
+        <button type="button" class="btn">Yuborish</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 8-B GALEREYA. Barcha huquqlar himoyalangan.
+  </footer>
+
+  <script>
+    const initialStudents = [
+      "E'zozaxon", "Ilhombek", "Nazokat", "Elbek", "Javohir", "Muhammadyusuf",
+      "Aylina", "Muhammadziyo", "Elyorbek", "Parizoda", "Shahzoda", "Mubinabegim",
+      "Mubina A.", "Bargida", "E'zoza", "Shohjahon", "Mubina B.", "Davronbek",
+      "Sug'diyona", "Behruzjon", "R.Bexruz", "Samir", "Sardor", "Iroda",
+      "Soxiba", "Azizbek", "Mubinabonu", "O'g'iloy", "Mehruzbek", "Murodbek",
+      "Muhammadrasul", "Xumora", "Faxriddin"
+    ];
+
+    let pool = [...initialStudents];
+    let currentRotation = 0;
+    let isSpinning = false;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+    const spinBtn = document.getElementById("spinBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const winnerText = document.getElementById("winnerText");
+
+    function drawWheel() {
+      const size = canvas.width;
+      const center = size / 2;
+      const radius = center - 4;
+      ctx.clearRect(0, 0, size, size);
+
+      if (pool.length === 0) {
+        ctx.beginPath();
+        ctx.arc(center, center, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#1c1c1c";
+        ctx.fill();
+        ctx.fillStyle = "#ffd700";
+        ctx.font = "bold 16px Arial";
+        ctx.textAlign = "center";
+        ctx.fillText("Hamma tanlandi!", center, center + 36);
+        return;
+      }
+
+      const sliceAngle = (Math.PI * 2) / pool.length;
+      const palette = ["#1b1b1b", "#2a220c", "#141414", "#362b0d"];
+
+      pool.forEach((name, index) => {
+        const startAngle = index * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = palette[index % palette.length];
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "rgba(255, 215, 0, 0.35)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = index % 2 === 0 ? "#ffd700" : "#f5f5f5";
+        ctx.font = pool.length > 20 ? "bold 10px Arial" : "bold 13px Arial";
+        ctx.fillText(name, radius - 12, 4);
+        ctx.restore();
+      });
+    }
+
+    spinBtn.addEventListener("click", () => {
+      if (isSpinning || pool.length === 0) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      resetBtn.disabled = true;
+
+      const randomIndex = Math.floor(Math.random() * pool.length);
+      const selectedName = pool[randomIndex];
+      const sliceDeg = 360 / pool.length;
+
+      // Ko'rsatkich tepada (270 deg) turadi; tanlangan sektor o'rtasini tepaga keltiramiz
+      const targetCenterDeg = randomIndex * sliceDeg + sliceDeg / 2;
+      const desiredMod = (270 - targetCenterDeg + 360) % 360;
+      const currentMod = ((currentRotation % 360) + 360) % 360;
+      const deltaToTarget = (desiredMod - currentMod + 360) % 360;
+
+      // 10 soniyada bir tekis va chiroyli tormozlanishi uchun 9 marta to'liq aylantiramiz
+      const extraSpins = 9 * 360;
+      currentRotation += extraSpins + deltaToTarget;
+
+      canvas.style.transform = `rotate(${currentRotation}deg)`;
+      winnerText.textContent = "Aylanmoqda...";
+
+      setTimeout(() => {
+        winnerText.textContent = selectedName;
+        // Bir o'quvchi ikki marta tushmasligi uchun ro'yxatdan olib tashlaymiz
+        pool.splice(randomIndex, 1);
+
+        // Vizual sakrash bo'lmasligi uchun transformni nolga qaytarib qayta chizamiz
+        canvas.style.transition = "none";
+        currentRotation = 0;
+        canvas.style.transform = "rotate(0deg)";
+        drawWheel();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            canvas.style.transition = "transform 10s cubic-bezier(0.08, 0.92, 0.15, 1)";
+          });
+        });
+
+        isSpinning = false;
+        resetBtn.disabled = false;
+        if (pool.length === 0) {
+          spinBtn.textContent = "Barcha o'quvchilar chiqdi";
+          spinBtn.disabled = true;
+        } else {
+          spinBtn.disabled = false;
+        }
+      }, 10050);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      pool = [...initialStudents];
+      currentRotation = 0;
+      canvas.style.transition = "none";
+      canvas.style.transform = "rotate(0deg)";
+      drawWheel();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          canvas.style.transition = "transform 10s cubic-bezier(0.08, 0.92, 0.15, 1)";
+        });
+      });
+      winnerText.textContent = "Hali aylantirilmadi";
+      spinBtn.textContent = "Barabanni aylantirish";
+      spinBtn.disabled = false;
+    });
+
+    drawWheel();
+  </script>
+
+</body>
+  </html>
+  
