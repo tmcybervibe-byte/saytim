@@ -20,12 +20,12 @@
     nav {
       position: fixed; top: 0; width: 100%; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 16px 6%; background: rgba(9, 9, 11, 0.88);
+      padding: 15px 6%; background: rgba(9, 9, 11, 0.88);
       backdrop-filter: blur(12px); border-bottom: 1px solid var(--gold-dim);
     }
-    .logo { font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 800; color: var(--gold); letter-spacing: 2px; text-decoration: none; }
-    .nav-links { display: flex; gap: 20px; }
-    .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.3s; }
+    .logo { font-family: 'Cinzel', serif; font-size: 1.25rem; font-weight: 800; color: var(--gold); letter-spacing: 2px; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; }
+    .nav-links a { color: var(--text-main); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: 0.3s; }
     .nav-links a:hover { color: var(--gold); }
     .hero {
       min-height: 100vh;
@@ -70,7 +70,7 @@
       width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%;
       background: rgba(212,175,55,0.12); border: 1px solid var(--gold);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; color: var(--gold); font-weight: 800;
+      font-size: 1.15rem; color: var(--gold); font-weight: 800;
     }
     .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
     .card span { font-size: 0.85rem; color: var(--text-muted); }
@@ -78,7 +78,7 @@
       background: radial-gradient(circle at center, rgba(212,175,55,0.08), transparent 70%);
       border-top: 1px solid var(--gold-dim); border-bottom: 1px solid var(--gold-dim); text-align: center;
     }
-    .wheel-wrapper { position: relative; width: 310px; height: 310px; margin: 0 auto 26px; }
+    .wheel-wrapper { position: relative; width: 330px; height: 330px; margin: 0 auto 26px; }
     .pointer {
       position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
       border-left: 14px solid transparent; border-right: 14px solid transparent;
@@ -100,8 +100,8 @@
     }
     .ai-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 8px #22c55e; }
     .ai-window {
-      position: fixed; bottom: 82px; right: 20px; width: 345px; max-width: calc(100vw - 32px);
-      height: 460px; max-height: 75vh; background: rgba(14,14,18,0.97);
+      position: fixed; bottom: 82px; right: 20px; width: 350px; max-width: calc(100vw - 32px);
+      height: 470px; max-height: 75vh; background: rgba(14,14,18,0.97);
       border: 1.5px solid var(--gold); border-radius: 20px; display: none;
       flex-direction: column; overflow: hidden; z-index: 1000;
       box-shadow: 0 20px 50px rgba(0,0,0,0.9);
@@ -149,7 +149,7 @@
   <header class="hero">
     <div class="hero-badge">3-Maktab • 8-B Sinf Loyihasi</div>
     <h1>8-B GALEREYA</h1>
-    <p>Sinfimizning eng yorqin lahzalari, iqtidorli o'quvchilari va omadli baraban o'yini bir sahifada.</p>
+    <p>Sinfimizning eng yorqin lahzalari, 33 nafar o'quvchisi va 10 soniyalik omadli baraban o'yini bir sahifada.</p>
     <div class="hero-btns">
       <a href="#lucky-spin" class="btn-gold">Lucky Spin O'ynash</a>
       <a href="#galereya" class="btn-outline">Sinf Galereyasi</a>
@@ -164,17 +164,17 @@
       <div class="card"><div class="card-icon">IT</div><h3>Dasturlash va Web</h3><span>Zamonaviy saytlar va texnologiyalar</span></div>
       <div class="card"><div class="card-icon">SP</div><h3>Sport va Kuch</h3><span>Kurash, futbol va sog'lom turmush</span></div>
       <div class="card"><div class="card-icon">ART</div><h3>Ijod va Dizayn</h3><span>Rasm chizish va kreativ g'oyalar</span></div>
-      <div class="card"><div class="card-icon">8-B</div><h3>Ahil Jamoa</h3><span>Har doim birga va birinchi</span></div>
+      <div class="card"><div class="card-icon">33</div><h3>Ahil Jamoa</h3><span>33 nafar o'quvchi — bir maqsad</span></div>
     </div>
   </section>
   <section id="lucky-spin" class="spin-section">
     <div class="section-title">
-      <h2>8-B Lucky Spin</h2>
-      <p>Barabanni aylantiring — 10 soniyadan so'ng omadli sovrin yoki ball aniqlanadi!</p>
+      <h2>8-B Lucky Spin (33 O'quvchi)</h2>
+      <p>Barabanni aylantiring — 10 soniyadan so'ng sinfdoshlardan biri tanlanadi!</p>
     </div>
     <div class="wheel-wrapper">
       <div class="pointer"></div>
-      <canvas id="wheel" width="400" height="400"></canvas>
+      <canvas id="wheel" width="460" height="460"></canvas>
     </div>
     <button id="spinBtn" class="btn-gold" onclick="spinWheel()">AYLANTIRISH (10s)</button>
     <div id="spinResult" class="spin-result"></div>
@@ -183,18 +183,18 @@
   <button class="ai-launcher" onclick="toggleChat()"><span class="ai-dot"></span><span>8-B AI</span></button>
   <div class="ai-window" id="aiWindow">
     <div class="ai-header">
-      <div class="ai-header-info"><div class="ai-avatar">AI</div><div><h4>8-B AI Yordamchi</h4><small>● Onlayn</small></div></div>
+      <div class="ai-header-info"><div class="ai-avatar">AI</div><div><h4>8-B AI Yordamchi</h4><small>● Onlayn • Ko'p gapli rejim</small></div></div>
       <button class="ai-close" onclick="toggleChat()">✕</button>
     </div>
     <div class="ai-messages" id="aiMessages">
-      <div class="msg bot">Assalomu alaykum! Men <b>8-B AI</b> yordamchisiman. Savol bering yoki <i>"aylantir"</i> deb yozing!</div>
+      <div class="msg bot">Assalomu alaykum! Men <b>8-B AI</b> yordamchisiman. Xohlagan savolingizni bering, hazillashing yoki <i>"aylantir"</i> deb yozing!</div>
     </div>
     <div class="ai-chips">
-      <div class="chip" onclick="quickAsk('Salom')">Salom</div>
-      <div class="chip" onclick="quickAsk('8-B sinf')">8-B sinf</div>
-      <div class="chip" onclick="quickAsk('Aylantir')">Aylantir</div>
-      <div class="chip" onclick="quickAsk('Soat nechi')">Soat nechi</div>
-      <div class="chip" onclick="quickAsk('Hazil')">Hazil</div>
+      <div class="chip" onclick="quickAsk('Salom, qalaysan?')">Salom</div>
+      <div class="chip" onclick="quickAsk('8-B sinf haqida')">8-B sinf</div>
+      <div class="chip" onclick="quickAsk('Barabanni aylantir')">Aylantir</div>
+      <div class="chip" onclick="quickAsk('Hazil ayt')">Hazil</div>
+      <div class="chip" onclick="quickAsk('Maslahat ber')">Maslahat</div>
     </div>
     <div class="ai-input-box">
       <input type="text" id="aiInput" placeholder="Xabar yozing..." onkeypress="if(event.key==='Enter') sendMsg()">
@@ -202,11 +202,18 @@
     </div>
   </div>
   <script>
-  /* 2-QISM SHU YERDAN ULANADI */
         const canvas = document.getElementById('wheel');
     const ctx = canvas.getContext('2d');
-    const prizes = ["100 BALL", "5 BAHOSI", "YANA URIN", "SUPER PRIZ", "50 BALL", "OMADLI KUN", "200 BALL", "BONUS ★"];
-    const colors = ["#18181b", "#b8860b", "#27272a", "#d4af37", "#18181b", "#9a7b1c", "#27272a", "#eab308"];
+    const prizes = [
+      "1. Muhammad Yusuf", "2. Abdulloh", "3. Azizbek", "4. Asadbek", "5. Behruz",
+      "6. Bilol", "7. Bobur", "8. Diyorbek", "9. Eldor", "10. Farrux",
+      "11. Humoyun", "12. Islombek", "13. Jasurbek", "14. Javohir", "15. Kamron",
+      "16. Madina", "17. Malika", "18. Marjona", "19. Mavjuda", "20. Munisa",
+      "21. Nodirbek", "22. Odilbek", "23. Oybek", "24. Rustam", "25. Sardor",
+      "26. Sevara", "27. Shahlo", "28. Shahzoda", "29. Shoxrux", "30. Temur",
+      "31. Ulug'bek", "32. Zarina", "33. Zuhra"
+    ];
+    const colors = ["#18181b", "#b8860b", "#27272a", "#d4af37", "#1f1f24", "#9a7b1c"];
     let currentRotation = 0;
     let isSpinning = false;
 
@@ -215,15 +222,18 @@
       const arc = (2 * Math.PI) / num;
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
       for (let i = 0; i < num; i++) {
         const start = i * arc;
+        const fill = colors[i % colors.length];
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, cx, start, start + arc);
-        ctx.fillStyle = colors[i];
+        ctx.arc(cx, cy, cx - 2, start, start + arc);
+        ctx.fillStyle = fill;
         ctx.fill();
         ctx.strokeStyle = "#d4af37";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
         ctx.save();
@@ -231,8 +241,8 @@
         ctx.rotate(start + arc / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = (i % 2 === 0) ? "#f3e5ab" : "#09090b";
-        ctx.font = "bold 17px sans-serif";
-        ctx.fillText(prizes[i], cx - 22, 6);
+        ctx.font = "bold 11px Plus Jakarta Sans, sans-serif";
+        ctx.fillText(prizes[i], cx - 12, 4);
         ctx.restore();
       }
     }
@@ -245,7 +255,7 @@
       const res = document.getElementById('spinResult');
       btn.disabled = true;
       btn.style.opacity = "0.6";
-      res.textContent = "Baraban aylanmoqda... (10 soniya)";
+      res.textContent = "33 o'quvchi orasidan tanlanmoqda... (10 soniya)";
 
       currentRotation += 360 * 12 + Math.floor(Math.random() * 360);
       canvas.style.transform = `rotate(${currentRotation}deg)`;
@@ -255,29 +265,119 @@
         btn.disabled = false;
         btn.style.opacity = "1";
         const deg = (360 - (currentRotation % 360) + 270) % 360;
-        const idx = Math.floor(deg / (360 / prizes.length));
-        res.textContent = `Tabriklaymiz! Natija: ${prizes[idx]} 🎉`;
+        const idx = Math.floor(deg / (360 / prizes.length)) % prizes.length;
+        res.textContent = `Tanlangan o'quvchi: ${prizes[idx]} 🎉`;
       }, 10000);
     }
-
-    const knowledgeBase = [
-      { keys: ["salom", "assalomu", "alaykum", "qalesan", "qalaysan", "qalaysiz", "privet", "hello", "hi"], replies: ["Va alaykum assalom! Qalaysiz, ishlar zo'rmi?", "Salom! 8-B GALEREYA saytiga xush kelibsiz!"] },
-      { keys: ["yaxshi", "zor", "zo'r", "ajoyib", "super", "rahmat", "raxmat", "alo"], replies: ["Har doim shunday zo'r bo'lsin! Lucky Spin o'ynab ko'rasizmi?", "Xursandman! Yana nima haqida gaplashamiz?"] },
-      { keys: ["yomon", "zerikdim", "charchadim", "xafa"], replies: ["Siqilmang! Keling, kayfiyatni ko'tarish uchun barabanni aylantiramiz!"] },
-      { keys: ["isming", "kimsan", "nimasan", "sen kimsan", "ai", "bot"], replies: ["Men 8-B GALEREYA saytining maxsus AI yordamchisiman!"] },
-      { keys: ["8-b", "8b", "sinf", "maktab", "3-maktab", "oquvchi", "o'quvchi", "ustoz"], replies: ["8-B sinfi — 3-maktabning eng faol va ahil sinflaridan biri!"] },
-      { keys: ["spin", "baraban", "aylantir", "oyin", "o'yin", "lucky", "omad", "sovrin", "ball"], action: "spin", replies: ["Barabanni aylantirdim! 10 soniya kuting, omadingizni ko'ramiz! 🎰"] },
-      { keys: ["soat", "vaqt", "bugun", "sana", "kun", "nechi"], action: "time", replies: [] },
-      { keys: ["hazil", "kulgi", "prikol", "latifa"], replies: ["Dasturchidan so'rashibdi: 'Nega tunda ishlaysan?' U debdi: 'Kunduzi xatolarim quyoshda ko'rinib qoladi!' 😄", "Ustoz: 'Nega uy vazifasini qilmading?' O'quvchi: 'Ustoz, GitHub'ga commit qilish esimdan chiqibdi!' 😂"] },
-      { keys: ["kim yaratgan", "muallif", "egasi", "dasturchi", "yasagan", "yusuf", "muhammad"], replies: ["Bu sayt 8-B sinf o'quvchisi tomonidan GitHub Pages'da maxsus yaratilgan!"] },
-      { keys: ["dasturlash", "kod", "html", "css", "js", "sayt", "github", "it"], replies: ["Bu sayt HTML, CSS va JavaScript yordamida yozilgan!"] },
-      { keys: ["sport", "kurash", "futbol", "mashq", "kuch"], replies: ["Sport — sog'lik va iroda garovi! 8-B sinfida sportchilar juda ko'p."] },
-      { keys: ["xayr", "bopti", "bo'pti", "korishguncha", "poka", "bye"], replies: ["Xayr! Yana kirib turing, omad yor bo'lsin!"] }
+        const knowledgeBase = [
+      {
+        keys: ["salom", "assalomu", "alaykum", "qalesan", "qalaysan", "qalaysiz", "privet", "hello", "hi", "hy", "hormang", "kechki salom", "xayrli tong", "xayrli kun", "xayrli kech"],
+        replies: [
+          "Va alaykum assalom! Kayfiyatlaringiz zo'rmi? Bugun 8-B saytida nima qilmoqchisiz?",
+          "Salom! Xush kelibsiz. Men 8-B AI yordamchisiman — xohlasangiz suhbatlashamiz, hazillashamiz yoki barabanni aylantiramiz!",
+          "Assalomu alaykum! Umid qilamanki, bugungi kuningiz omadli va mazmunli o'tyapti. Qanday yordam bera olaman?"
+        ]
+      },
+      {
+        keys: ["yaxshi", "zor", "zo'r", "ajoyib", "super", "supper", "alo", "a'lo", "rahmat", "raxmat", "tashakkur", "gap yoq", "gap yo'q", "ok", "okay"],
+        replies: [
+          "Juda zo'r! Yaxshi kayfiyat bilan har qanday ish oson bitadi. Yana nima haqida gaplashamiz?",
+          "Ajoyib! Agar omadingizni sinab ko'rmoqchi bo'lsangiz, 'aylantir' deb yozing, 33 o'quvchi ichidan birini tanlab beraman!",
+          "Arzimaydi! Sizga yordam berishdan har doim xursandman. Yana savolingiz bormi?"
+        ]
+      },
+      {
+        keys: ["yomon", "zerikdim", "charchadim", "xafa", "kayfiyat yoq", "kayfiyat yo'q", "qiyin", "uxlagim", "charchoq"],
+        replies: [
+          "Hech siqilmang! Biroz dam oling, keyin barabanni aylantirib ko'ring — balki omadingiz kelib kayfiyatingiz ko'tarilar!",
+          "Charchagan bo'lsangiz, qisqa tanaffus qilgan ma'qul. Xohlasangiz bitta hazil aytib beraman!",
+          "Zerikkanda eng yaxshi mashg'ulot — do'stlar bilan suhbatlashish yoki yangi g'oya o'ylab topish."
+        ]
+      },
+      {
+        keys: ["isming", "kimsan", "kim san", "nima san", "nimasan", "sen kimsan", "o'zing", "ozing", "ai", "bot", "robot", "suniy", "sun'iy"],
+        replies: [
+          "Men 8-B GALEREYA saytining maxsus AI yordamchisiman. Savollaringizga javob beraman, hazil aytaman va barabanni aylantira olaman.",
+          "Men 8-B sinfining aqlli raqamli yordamchisiman! Qora va oltin dizayn menga juda yarashib turibdi, to'g'rimi?"
+        ]
+      },
+      {
+        keys: ["8-b", "8b", "33", "sinf", "maktab", "3-maktab", "oquvchi", "o'quvchi", "sinfdosh", "ustoz", "dars", "baholar", "navbatchi"],
+        replies: [
+          "8-B sinfida 33 nafar o'quvchi bor! Barabanga ham xuddi shu 33 nafar o'quvchi ismi kiritilgan.",
+          "3-maktabning 8-B sinfi — ham ahil, ham harakatchan jamoa. Darslarda ham, loyihalarda ham faol!",
+          "Agar navbatchi yoki javobgar o'quvchini adolatli tanlash kerak bo'lsa, Lucky Spin barabani 10 soniyada hal qilib beradi!"
+        ]
+      },
+      {
+        keys: ["spin", "baraban", "aylantir", "oyin", "o'yin", "lucky", "omad", "tanla", "kim chiqadi", "navbat"],
+        action: "spin",
+        replies: [
+          "Barabanni ishga tushirdim! 33 o'quvchi orasidan 10 soniya ichida bittasi tanlanadi. Diqqat bilan kuzating! 🎰",
+          "Omad barabani aylana boshladi! 10 soniya kuting, natija hozir chiqadi!"
+        ]
+      },
+      {
+        keys: ["soat", "vaqt", "bugun", "sana", "kun", "yil", "nechi", "necha", "hafta"],
+        action: "time",
+        replies: []
+      },
+      {
+        keys: ["hazil", "kulgi", "prikol", "latifa", "kulgili", "hazillash"],
+        replies: [
+          "Dasturchidan so'rashibdi: 'Nega faqat tunda kod yozasan?' U debdi: 'Kunduzi xatolarim quyosh nurida yaltirab ko'rinib qoladi!' 😄",
+          "Ustoz: 'Nega uy vazifasini olib kelmading?' O'quvchi: 'Ustoz, fayl bulutda qolib ketibdi, internet past ekan!' 😂",
+          "33 o'quvchili sinfda eng qiyin ish nima? Hamma bir vaqtda 'Men emas!' deb aytishini eshitish! 😅"
+        ]
+      },
+      {
+        keys: ["maslahat", "foydali", "tavsiya", "o'qish", "oqish", "kitob", "vaqtni boshqarish", "reja"],
+        replies: [
+          "Foydali maslahat: katta ishni kichik qismlarga bo'ling va har 40–45 daqiqada 5–10 daqiqa dam oling.",
+          "Kitob o'qish va yangi narsalarni sinab ko'rish so'z boyligini ham, fikrlash tezligini ham kuchaytiradi."
+        ]
+      },
+      {
+        keys: ["kim yaratgan", "muallif", "egasi", "dasturchi", "yasagan", "qilgan", "yusuf", "muhammad"],
+        replies: [
+          "Bu sahifa va AI yordamchi 8-B sinfining yosh dasturchisi tomonidan GitHub Pages'da tayyorlangan!",
+          "Sayt muallifi o'z g'oyalarini kodga ko'chirib, sinf uchun chiroyli loyiha qilib qo'yibdi."
+        ]
+      },
+      {
+        keys: ["dasturlash", "kod", "html", "css", "js", "javascript", "sayt", "github", "it", "kompyuter", "telefon"],
+        replies: [
+          "Sayt HTML (tuzilma), CSS (qora va oltin dizayn) va JavaScript (baraban va AI chat) yordamida ishlaydi.",
+          "IT sohasida eng muhimi — taslim bo'lmasdan xatolarni topib, kodni takomillashtirib borish!"
+        ]
+      },
+      {
+        keys: ["sport", "kurash", "futbol", "mashq", "kuch", "trenirovka", "soglom", "sog'lom"],
+        replies: [
+          "Sport chidamlilik, kuch va intizomni o'rgatadi. Muntazam mashg'ulot odamni tetik tutadi.",
+          "Aqliy mashqlar (o'qish, dasturlash) bilan jismoniy mashqlar birga bo'lsa, natija yanada kuchli bo'ladi!"
+        ]
+      },
+      {
+        keys: ["xayr", "bo'pti", "bopti", "ko'rishguncha", "korishguncha", "poka", "bye", "ketdim", "uxladim", "xulosa"],
+        replies: [
+          "Xayr! Yana kirib turing, har doim suhbatlashishga tayyorman!",
+          "Ko'rishguncha! 8-B GALEREYA saytida sizni har doim kutamiz."
+        ]
+      },
+      {
+        keys: ["nima qila olasan", "yordam", "qanday", "nima gap", "nima yangilik", "tinchmi", "imkoniyat"],
+        replies: [
+          "Men salomlashaman, kayfiyatni ko'taraman, hazil aytaman, maslahat beraman, soat/sanani aytaman va 33 o'quvchili barabanni 10 soniyada aylantiraman!",
+          "Tinchlik, hammasi joyida! Sizdan nima gaplar, bugun qanday rejalar bor?"
+        ]
+      }
     ];
 
     const fallbackReplies = [
-      "Tushunarli! Menga sinf, soat, hazil haqida yozing yoki 'aylantir' deb barabanni ishga tushiring!",
-      "Qiziq fikr! Yana nima haqida suhbatlashamiz?"
+      "Qiziq gap aytdingiz! Menga sinf, hazil, maslahat, vaqt haqida yozing yoki 'aylantir' deb barabanni ishga tushiring!",
+      "Tushundim! Yana nima haqida gaplashamiz? Masalan, 'hazil ayt' yoki '33 o'quvchi' deb yozib ko'ring.",
+      "Zo'r fikr! Agar barabanni sinab ko'rmoqchi bo'lsangiz, shunchaki 'aylantir' deb yozing."
     ];
 
     function toggleChat() {
@@ -326,3 +426,5 @@
   </script>
 </body>
 </html>
+
+         
