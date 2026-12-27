@@ -1,752 +1,1290 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CyberArena Pro — Gaming Hub</title>
-    <style>
-        :root {
-            --bg-dark: #07070f;
-            --bg-panel: #101022;
-            --bg-card: #161630;
-            --neon-cyan: #00f0ff;
-            --neon-pink: #ff007a;
-            --neon-purple: #9d00ff;
-            --neon-gold: #ffd700;
-            --neon-green: #00ff88;
-            --text-main: #f0f4ff;
-            --text-muted: #8c92b0;
-            --border-glow: rgba(0, 240, 255, 0.25);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OMEGA // 7 — Zen Sleep Edition</title>
+  <style>
+    :root,
+    [data-theme="deep-night"] {
+      --bg-primary: #060913;
+      --bg-secondary: #0c1324;
+      --panel-bg: rgba(11, 18, 34, 0.72);
+      --panel-header: rgba(17, 27, 50, 0.88);
+      --panel-border: rgba(125, 211, 252, 0.18);
+      --text-primary: #eef6ff;
+      --text-muted: #93a8c7;
+      --accent: #67e8f9;
+      --accent-soft: rgba(103, 232, 249, 0.16);
+      --accent-glow: rgba(103, 232, 249, 0.35);
+      --secondary-accent: #818cf8;
+      --aurora-1: rgba(56, 189, 248, 0.14);
+      --aurora-2: rgba(99, 102, 241, 0.14);
+      --particle-core: #bae6fd;
+      --particle-trail: rgba(103, 232, 249, 0.45);
+      --ripple-color: rgba(125, 211, 252, 0.55);
+      --danger: #fb7185;
+      --success: #34d399;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            user-select: none;
-        }
+    [data-theme="lunar-mist"] {
+      --bg-primary: #0b0e17;
+      --bg-secondary: #151a2b;
+      --panel-bg: rgba(20, 25, 42, 0.74);
+      --panel-header: rgba(30, 37, 60, 0.9);
+      --panel-border: rgba(203, 213, 225, 0.2);
+      --text-primary: #f8fafc;
+      --text-muted: #a8b3c7;
+      --accent: #cbd5e1;
+      --accent-soft: rgba(203, 213, 225, 0.16);
+      --accent-glow: rgba(226, 232, 240, 0.32);
+      --secondary-accent: #94a3b8;
+      --aurora-1: rgba(148, 163, 184, 0.15);
+      --aurora-2: rgba(71, 85, 105, 0.16);
+      --particle-core: #f8fafc;
+      --particle-trail: rgba(203, 213, 225, 0.42);
+      --ripple-color: rgba(226, 232, 240, 0.55);
+    }
 
-        body {
-            background-color: var(--bg-dark);
-            background-image:
-                radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.14), transparent 40%),
-                radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.12), transparent 40%);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            padding-bottom: 40px;
-        }
+    [data-theme="warm-ember"] {
+      --bg-primary: #120907;
+      --bg-secondary: #21100c;
+      --panel-bg: rgba(31, 15, 11, 0.74);
+      --panel-header: rgba(46, 22, 16, 0.9);
+      --panel-border: rgba(251, 146, 60, 0.22);
+      --text-primary: #fff5ed;
+      --text-muted: #c9a796;
+      --accent: #fdba74;
+      --accent-soft: rgba(253, 186, 116, 0.16);
+      --accent-glow: rgba(251, 146, 60, 0.35);
+      --secondary-accent: #f472b6;
+      --aurora-1: rgba(251, 146, 60, 0.15);
+      --aurora-2: rgba(244, 114, 182, 0.11);
+      --particle-core: #ffedd5;
+      --particle-trail: rgba(253, 186, 116, 0.44);
+      --ripple-color: rgba(253, 186, 116, 0.58);
+    }
 
-        /* Yuqori boshqaruv paneli */
-        .top-bar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(10, 10, 24, 0.9);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glow);
-            padding: 12px 20px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
-        }
+    [data-theme="forest-sanctuary"] {
+      --bg-primary: #05110d;
+      --bg-secondary: #0b2019;
+      --panel-bg: rgba(10, 29, 22, 0.74);
+      --panel-header: rgba(15, 42, 32, 0.9);
+      --panel-border: rgba(52, 211, 153, 0.2);
+      --text-primary: #ecfdf5;
+      --text-muted: #8fb9a8;
+      --accent: #6ee7b7;
+      --accent-soft: rgba(110, 231, 183, 0.16);
+      --accent-glow: rgba(52, 211, 153, 0.35);
+      --secondary-accent: #2dd4bf;
+      --aurora-1: rgba(16, 185, 129, 0.15);
+      --aurora-2: rgba(20, 184, 166, 0.13);
+      --particle-core: #d1fae5;
+      --particle-trail: rgba(110, 231, 183, 0.44);
+      --ripple-color: rgba(110, 231, 183, 0.56);
+    }
 
-        .brand {
-            font-size: 1.4rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
-        }
+    [data-theme="midnight-aurora"] {
+      --bg-primary: #090614;
+      --bg-secondary: #140c29;
+      --panel-bg: rgba(20, 12, 41, 0.75);
+      --panel-header: rgba(31, 19, 62, 0.9);
+      --panel-border: rgba(192, 132, 252, 0.22);
+      --text-primary: #f5f3ff;
+      --text-muted: #b0a3d6;
+      --accent: #d8b4fe;
+      --accent-soft: rgba(216, 180, 254, 0.16);
+      --accent-glow: rgba(192, 132, 252, 0.36);
+      --secondary-accent: #38bdf8;
+      --aurora-1: rgba(168, 85, 247, 0.16);
+      --aurora-2: rgba(56, 189, 248, 0.13);
+      --particle-core: #f3e8ff;
+      --particle-trail: rgba(216, 180, 254, 0.45);
+      --ripple-color: rgba(216, 180, 254, 0.58);
+    }
 
-        .stats-bar {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .stat-pill {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
-            border-radius: 999px;
-            padding: 6px 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-        }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, var(--aurora-1), transparent 55%),
+                  radial-gradient(circle at 80% 75%, var(--aurora-2), transparent 55%),
+                  linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
+      color: var(--text-primary);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      transition: background 0.8s ease, color 0.5s ease;
+      user-select: none;
+    }
 
-        .stat-pill.coin-pill {
-            border-color: rgba(255, 215, 0, 0.5);
-            color: var(--neon-gold);
-            box-shadow: 0 0 12px rgba(255, 215, 0, 0.15);
-        }
+    #zen-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      cursor: crosshair;
+    }
+    /* Yuqori boshqaruv paneli */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.6s ease, border-color 0.6s ease;
+    }
 
-        .stat-pill.level-pill {
-            border-color: rgba(0, 255, 136, 0.5);
-            color: var(--neon-green);
-        }
+    body.zen-mode .top-bar,
+    body.zen-mode .dock,
+    body.zen-mode .window {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 24px auto;
-            padding: 0 16px;
-        }
+    .zen-exit-btn {
+      display: none;
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 60;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(14px);
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
 
-        /* Asosiy menyu tugmalari */
-        .main-nav {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 12px;
-            margin-bottom: 24px;
-        }
+    body.zen-mode .zen-exit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .nav-btn {
-            background: var(--bg-panel);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 14px 16px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-        }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .nav-btn:hover {
-            border-color: var(--neon-cyan);
-            color: var(--text-main);
-            transform: translateY(-2px);
-        }
+    .brand-badge {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      font-size: 13px;
+      color: var(--accent);
+    }
 
-        .nav-btn.active {
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(157, 0, 255, 0.22));
-            border-color: var(--neon-cyan);
-            color: var(--neon-cyan);
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
-        }
-        /* Bo'limlar (Tablar) */
-        .section {
-            display: none;
-            animation: fadeIn 0.3s ease;
-        }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-        .section.active {
-            display: block;
-        }
+    .palette-switcher {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .palette-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
 
-        /* Tugmalar ichidagi tugmalar (Sub-menu) */
-        .sub-nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding: 10px;
-            background: rgba(16, 16, 34, 0.7);
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
+    .palette-dot:hover {
+      transform: scale(1.14);
+    }
 
-        .sub-btn {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
+    .palette-dot.active {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transform: scale(1.12);
+    }
 
-        .sub-btn:hover {
-            border-color: var(--neon-pink);
-        }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .sub-btn.active {
-            background: var(--neon-pink);
-            color: #fff;
-            border-color: var(--neon-pink);
-            box-shadow: 0 0 14px rgba(255, 0, 122, 0.45);
-        }
+    .pill-btn {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--panel-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
 
-        .sub-content {
-            display: none;
-        }
+    .pill-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
 
-        .sub-content.active {
-            display: block;
-        }
+    /* Suzuvchi oynalar */
+    .window {
+      position: fixed;
+      z-index: 20;
+      width: 350px;
+      max-width: calc(100vw - 28px);
+      border-radius: 18px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: border-color 0.5s ease, background 0.6s ease;
+    }
 
-        /* Kartochkalar va O'yin maydonlari */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 18px;
-        }
+    .window.minimized .window-body {
+      display: none;
+    }
 
-        .card {
-            background: var(--bg-panel);
-            border: 1px solid var(--border-glow);
-            border-radius: 16px;
-            padding: 22px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        }
+    .window.closed {
+      display: none;
+    }
 
-        .card h2, .card h3 {
-            color: var(--neon-cyan);
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
+    .window-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: var(--panel-header);
+      border-bottom: 1px solid var(--panel-border);
+      cursor: grab;
+    }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            line-height: 1.5;
-            margin-bottom: 14px;
-        }
+    .window-header:active {
+      cursor: grabbing;
+    }
 
-        .btn-action {
-            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
-            color: #07070f;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.2s;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
+    .window-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
 
-        .btn-action:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
-        }
+    .window-controls {
+      display: flex;
+      gap: 6px;
+    }
 
-        .btn-action:active {
-            transform: scale(0.96);
-        }
+    .win-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
 
-        .btn-danger {
-            background: linear-gradient(90deg, var(--neon-pink), #ff4500);
-            color: #fff;
-        }
+    .win-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
 
-        .btn-gold {
-            background: linear-gradient(90deg, var(--neon-gold), #ff9900);
-            color: #07070f;
-        }
+    .window-body {
+      padding: 14px;
+      max-height: 62vh;
+      overflow-y: auto;
+      font-size: 13px;
+      line-height: 1.5;
+    }
 
-        /* Clicker tugmasi */
-        .miner-zone {
-            text-align: center;
-            padding: 30px 15px;
-        }
+    .control-row {
+      margin-bottom: 12px;
+    }
 
-        .cyber-core {
-            width: 170px;
-            height: 170px;
-            border-radius: 50%;
-            margin: 20px auto;
-            background: radial-gradient(circle, var(--neon-cyan) 0%, var(--neon-purple) 60%, #101022 100%);
-            border: 4px solid var(--neon-cyan);
-            box-shadow: 0 0 35px rgba(0, 240, 255, 0.5), inset 0 0 25px rgba(255, 255, 255, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            font-weight: 900;
-            color: #fff;
-            cursor: pointer;
-            transition: transform 0.08s ease;
-        }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
 
-        .cyber-core:active {
-            transform: scale(0.91);
-            box-shadow: 0 0 55px rgba(255, 0, 122, 0.8);
-        }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
 
-        /* Slot / Ruletka */
-        .slot-box {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin: 20px 0;
-        }
+    select, textarea, input[type="number"] {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--panel-border);
+      background: rgba(5, 9, 19, 0.55);
+      color: var(--text-primary);
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+    }
 
-        .reel {
-            width: 80px;
-            height: 80px;
-            background: #0a0a18;
-            border: 2px solid var(--neon-gold);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.25);
-        }
+    .action-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--panel-border);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 6px;
+    }
 
-        /* Reaksiya o'yini */
-        .reaction-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            max-width: 340px;
-            margin: 20px auto;
-        }
+    .action-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
 
-        .react-cell {
-            height: 85px;
-            background: var(--bg-card);
-            border: 2px solid rgba(255, 255, 255, 0.12);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: 0.15s;
-        }
+    .action-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--secondary-accent));
+      color: #07101d;
+      border: none;
+    }
 
-        .react-cell.target {
-            background: var(--neon-green);
-            border-color: #fff;
-            box-shadow: 0 0 25px var(--neon-green);
-        }
+    /* Meditatsiya markazi */
+    .meditation-anchor-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 14px;
+    }
 
-        /* Progress bar */
-        .progress-wrap {
-            width: 100%;
-            height: 12px;
-            background: #090915;
-            border-radius: 999px;
-            overflow: hidden;
-            margin: 10px 0;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    .meditation-orb {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--accent), transparent 70%);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 28px var(--accent-glow);
+      animation: calmPulse 6s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
 
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+    @keyframes calmPulse {
+      0%, 100% { transform: scale(0.88); opacity: 0.72; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
 
-        /* Bildirishnoma (Toast) */
-        #toast-container {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 999;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+    .meditation-cue {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-primary);
+      min-height: 38px;
+      padding: 0 6px;
+    }
 
-        .toast {
-            background: rgba(16, 16, 34, 0.95);
-            border-left: 4px solid var(--neon-cyan);
-            color: #fff;
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
-            animation: slideIn 0.25s ease;
-        }
+    .meditation-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--panel-border);
+    }
 
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-    </style>
+    .breath-circle {
+      width: 94px;
+      height: 94px;
+      margin: 8px auto 12px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      display: grid;
+      place-items: center;
+      font-weight: 600;
+      font-size: 12.5px;
+      transition: transform 1s ease-in-out, box-shadow 1s ease-in-out;
+    }
+
+    .note-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .note-del {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* Pastki Dock */
+    .dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 18px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      color: var(--text-primary);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dock-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  </style>
 </head>
-<body>
-    <header class="top-bar">
-        <div class="brand">CYBERARENA PRO</div>
-        <div class="stats-bar">
-            <div class="stat-pill coin-pill">🪙 <span id="ui-coins">100</span></div>
-            <div class="stat-pill level-pill">⚡ LVL <span id="ui-level">1</span></div>
-            <div class="stat-pill">💎 <span id="ui-power">1</span>/bosish</div>
+<body data-theme="deep-night">
+  <canvas id="zen-canvas"></canvas>
+
+  <button class="zen-exit-btn" id="zenExitBtn" onclick="toggleZenMode(false)">
+    ✨ Zen Rejimdan Chiqish
+  </button>
+
+  <header class="top-bar">
+    <div class="brand-group">
+      <div>
+        <div class="brand-badge">OMEGA // 7</div>
+        <div class="brand-sub">Zen Sleep &amp; Calm Sanctuary</div>
+      </div>
+    </div>
+
+    <div class="palette-switcher" title="Rang palitrasini tanlang">
+      <button class="palette-dot active" data-set-theme="deep-night" style="background: linear-gradient(135deg,#0c1324,#67e8f9);" title="Deep Night"></button>
+      <button class="palette-dot" data-set-theme="lunar-mist" style="background: linear-gradient(135deg,#334155,#e2e8f0);" title="Lunar Mist"></button>
+      <button class="palette-dot" data-set-theme="warm-ember" style="background: linear-gradient(135deg,#451a03,#fdba74);" title="Warm Ember"></button>
+      <button class="palette-dot" data-set-theme="forest-sanctuary" style="background: linear-gradient(135deg,#064e3b,#6ee7b7);" title="Forest Sanctuary"></button>
+      <button class="palette-dot" data-set-theme="midnight-aurora" style="background: linear-gradient(135deg,#3b0764,#d8b4fe);" title="Midnight Aurora"></button>
+    </div>
+
+    <div class="top-actions">
+      <button class="pill-btn" onclick="triggerScatterBurst()">🌊 Sochilish</button>
+      <button class="pill-btn" onclick="toggleZenMode(true)">🌙 Zen Rejim</button>
+    </div>
+  </header>
+
+  <!-- 1. Meditatsiya oynasi -->
+  <section class="window" id="win-meditation" style="top: 84px; left: 20px;">
+    <div class="window-header" data-win="win-meditation">
+      <div class="window-title">🧘 Meditatsiya</div>
+      <div class="window-controls">
+        <button class="win-btn" onclick="minimizeWin('win-meditation')">—</button>
+        <button class="win-btn" onclick="closeWin('win-meditation')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="control-row">
+        <div class="control-label"><span>Seans turi</span></div>
+        <select id="meditationSession" onchange="updateMeditationCue()">
+          <option value="body">Tana bo‘shashtirish (5 daq)</option>
+          <option value="thoughts">Fikrni bo‘shatish (7 daq)</option>
+          <option value="sleep">Uyquga kirish (10 daq)</option>
+          <option value="stillness">Sokinlik nafasida (4 daq)</option>
+        </select>
+      </div>
+
+      <div class="meditation-anchor-wrap">
+        <div class="meditation-orb" id="meditationOrb"></div>
+        <div class="meditation-cue" id="meditationCue">
+          Ko‘zlaringizni yumshoq yuming va diqqatni markazdagi nurga qarating.
         </div>
-    </header>
+      </div>
 
-    <main class="container">
-        <!-- Asosiy tugmalar -->
-        <nav class="main-nav">
-            <button class="nav-btn active" onclick="openSection('games', this)">🎮 O'yinlar</button>
-            <button class="nav-btn" onclick="openSection('shop', this)">🛒 Do'kon</button>
-            <button class="nav-btn" onclick="openSection('profile', this)">👤 Profil</button>
-            <button class="nav-btn" onclick="openSection('bonus', this)">🎁 Bonuslar</button>
-        </nav>
+      <div class="control-row">
+        <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);cursor:pointer;">
+          <input type="checkbox" id="meditationChime" checked />
+          Bosqich almashganda mayin qo‘ng‘iroq ovozi
+        </label>
+      </div>
 
-        <!-- 1. O'YINLAR BO'LIMI (Ichida tugmalar) -->
-        <section id="sec-games" class="section active">
-            <div class="sub-nav">
-                <button class="sub-btn active" onclick="openSub('game-miner', this)">⚡ Cyber Miner</button>
-                <button class="sub-btn" onclick="openSub('game-slot', this)">🎰 Neon Slot</button>
-                <button class="sub-btn" onclick="openSub('game-reflex', this)">🎯 Reflex Arena</button>
-            </div>
+      <button class="action-btn primary" id="meditationToggleBtn" onclick="toggleMeditation()">
+        Meditatsiyani Boshlash
+      </button>
+      <div style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:6px;" id="meditationTimerText">
+        Tayyor
+      </div>
 
-            <!-- Mini-o'yin 1: Cyber Miner -->
-            <div id="sub-game-miner" class="sub-content active card miner-zone">
-                <h2>⚡ Cyber Yadro Miner</h2>
-                <p>Yadroni bosing va har bir bosishda coin hamda XP ishlang!</p>
-                <div class="cyber-core" onclick="mineCoin()">BOS!</div>
-                <p>Avto-miner daromadi: <strong id="ui-auto" style="color:var(--neon-green)">0</strong> coin / soniya</p>
-            </div>
+      <div class="meditation-stats">
+        <span>Yakunlangan seanslar: <strong id="medCount">0</strong></span>
+        <span>Sokinlik seriyasi: <strong id="medStreak">0</strong> kun</span>
+      </div>
+    </div>
+  </section>
 
-            <!-- Mini-o'yin 2: Neon Slot -->
-            <div id="sub-game-slot" class="sub-content card" style="text-align:center;">
-                <h2>🎰 Neon Slot Mashinasi</h2>
-                <p>Stavka: <strong style="color:var(--neon-gold)">25 coin</strong>. 3 ta bir xil belgi = <strong>300 coin!</strong> 2 ta bir xil = <strong>50 coin!</strong></p>
-                <div class="slot-box">
-                    <div class="reel" id="reel-1">⚡</div>
-                    <div class="reel" id="reel-2">💎</div>
-                    <div class="reel" id="reel-3">🔥</div>
-                </div>
-                <button class="btn-action btn-gold" onclick="spinSlot()">AYLANTIRISH (-25 🪙)</button>
-                <p id="slot-result" style="margin-top:15px; font-weight:700;"></p>
-            </div>
+  <!-- 2. Tinchlantiruvchi Ovozlar oynasi -->
+  <section class="window" id="win-sounds" style="top: 84px; right: 20px;">
+    <div class="window-header" data-win="win-sounds">
+      <div class="window-title">🎧 Tinchlantiruvchi Ovozlar</div>
+      <div class="window-controls">
+        <button class="win-btn" onclick="minimizeWin('win-sounds')">—</button>
+        <button class="win-btn" onclick="closeWin('win-sounds')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="control-row">
+        <div class="control-label"><span>🌧 Yomg‘ir</span><span id="val-rain">0%</span></div>
+        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('rain', this.value)" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>🌊 Dengiz to‘lqinlari</span><span id="val-ocean">0%</span></div>
+        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('ocean', this.value)" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>🌌 Kosmik dron</span><span id="val-drone">0%</span></div>
+        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('drone', this.value)" />
+      </div>
+      <div class="control-row">
+        <div class="control-label"><span>🎵 432 Hz Garmoniya</span><span id="val-tone">0%</span></div>
+        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('tone', this.value)" />
+      </div>
+      <button class="action-btn" onclick="muteAllSounds()">🔇 Barcha ovozlarni o‘chirish</button>
+    </div>
+  </section>
 
-            <!-- Mini-o'yin 3: Reflex Arena -->
-            <div id="sub-game-reflex" class="sub-content card" style="text-align:center;">
-                <h2>🎯 Reflex Arena</h2>
-                <p>Yashil bo'lib yongan katakni tez bosing! Har bir to'g'ri bosish <strong>+15 coin</strong>.</p>
-                <div class="reaction-grid" id="reflex-grid"></div>
-                <button class="btn-action" id="btn-start-reflex" onclick="toggleReflex()">O'yinni Boshlash</button>
-                <p id="reflex-score" style="margin-top:12px;">Ball: <strong>0</strong></p>
-            </div>
-        </section>
+  <!-- 3. Nafas Mashqi oynasi -->
+  <section class="window closed" id="win-breath" style="top: 130px; left: 50%; transform: translateX(-50%);">
+    <div class="window-header" data-win="win-breath">
+      <div class="window-title">🌬 Nafas Mashqi (4-7-8)</div>
+      <div class="window-controls">
+        <button class="win-btn" onclick="minimizeWin('win-breath')">—</button>
+        <button class="win-btn" onclick="closeWin('win-breath')">✕</button>
+      </div>
+    </div>
+    <div class="window-body" style="text-align:center;">
+      <div class="breath-circle" id="breathCircle">Tayyor</div>
+      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+        Nafas olganda 3D zarrachalar sochiladi, chiqarganda sferaga yig‘iladi.
+      </p>
+      <button class="action-btn primary" id="breathBtn" onclick="toggleBreathing()">Mashqni Boshlash</button>
+    </div>
+  </section>
 
-        <!-- 2. DO'KON BO'LIMI (Ichida tugmalar) -->
-        <section id="sec-shop" class="section">
-            <div class="sub-nav">
-                <button class="sub-btn active" onclick="openSub('shop-upgrades', this)">🚀 Kuchaytirish</button>
-                <button class="sub-btn" onclick="openSub('shop-auto', this)">🤖 Avto-Botlar</button>
-            </div>
+  <!-- 4. Uyqu Taymeri oynasi -->
+  <section class="window closed" id="win-timer" style="top: 150px; right: 60px;">
+    <div class="window-header" data-win="win-timer">
+      <div class="window-title">⏳ Uyqu Taymeri</div>
+      <div class="window-controls">
+        <button class="win-btn" onclick="minimizeWin('win-timer')">—</button>
+        <button class="win-btn" onclick="closeWin('win-timer')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <div class="control-row">
+        <div class="control-label"><span>Daqiqa kiriting</span></div>
+        <input type="number" id="sleepMinutes" min="1" max="180" value="20" />
+      </div>
+      <button class="action-btn primary" onclick="startSleepTimer()">Taymerni Yoqish</button>
+      <button class="action-btn" onclick="stopSleepTimer()">To‘xtatish</button>
+      <div id="sleepCountdown" style="margin-top:10px;text-align:center;color:var(--accent);font-weight:600;">
+        Faol emas
+      </div>
+    </div>
+  </section>
 
-            <div id="sub-shop-upgrades" class="sub-content active grid">
-                <div class="card">
-                    <h3>💎 Kuchliroq Zarba</h3>
-                    <p>Har bir bosishdagi coin miqdorini +1 ga oshiradi.</p>
-                    <p>Narxi: <strong style="color:var(--neon-gold)" id="cost-power">50</strong> 🪙</p>
-                    <button class="btn-action" onclick="buyUpgrade('power')">Sotib olish</button>
-                </div>
-                <div class="card">
-                    <h3>⚡ Turbo Kvant</h3>
-                    <p>Har bir bosishdagi coin miqdorini +5 ga oshiradi.</p>
-                    <p>Narxi: <strong style="color:var(--neon-gold)" id="cost-turbo">250</strong> 🪙</p>
-                    <button class="btn-action" onclick="buyUpgrade('turbo')">Sotib olish</button>
-                </div>
-            </div>
+  <!-- 5. Tungi Qaydlar oynasi -->
+  <section class="window closed" id="win-notes" style="top: 150px; left: 60px;">
+    <div class="window-header" data-win="win-notes">
+      <div class="window-title">📓 Tungi Qaydlar</div>
+      <div class="window-controls">
+        <button class="win-btn" onclick="minimizeWin('win-notes')">—</button>
+        <button class="win-btn" onclick="closeWin('win-notes')">✕</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <textarea id="noteInput" rows="3" placeholder="Uyqudan oldin fikrlaringizni yozib qoldiring..."></textarea>
+      <button class="action-btn primary" onclick="addNote()">Qaydni Saqlash</button>
+      <div id="notesList"></div>
+    </div>
+  </section>
 
-            <div id="sub-shop-auto" class="sub-content grid">
-                <div class="card">
-                    <h3>🤖 Kiber Drone</h3>
-                    <p>Har soniyada avtomatik +2 coin yig'adi.</p>
-                    <p>Narxi: <strong style="color:var(--neon-gold)" id="cost-auto">120</strong> 🪙</p>
-                    <button class="btn-action btn-gold" onclick="buyUpgrade('auto')">Sotib olish</button>
-                </div>
-            </div>
-        </section>
+  <nav class="dock">
+    <button class="dock-btn" onclick="openWin('win-meditation')">🧘 Meditatsiya</button>
+    <button class="dock-btn" onclick="openWin('win-sounds')">🎧 Ovozlar</button>
+    <button class="dock-btn" onclick="openWin('win-breath')">🌬 Nafas</button>
+    <button class="dock-btn" onclick="openWin('win-timer')">⏳ Taymer</button>
+    <button class="dock-btn" onclick="openWin('win-notes')">📓 Qaydlar</button>
+  </nav>
+  <script>
+    // Rang palitralari
+    const themeDots = document.querySelectorAll('.palette-dot');
+    themeDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const theme = dot.dataset.setTheme;
+        document.body.setAttribute('data-theme', theme);
+        themeDots.forEach(d => d.classList.remove('active'));
+        dot.classList.add('active');
+        localStorage.setItem('omega7_theme', theme);
+      });
+    });
 
-        <!-- 3. PROFIL BO'LIMI -->
-        <section id="sec-profile" class="section">
-            <div class="card">
-                <h2>👤 O'yinchi Profili</h2>
-                <p>Daraja: <strong id="prof-level">1</strong> | XP: <strong id="prof-xp">0</strong> / <strong id="prof-xp-max">100</strong></p>
-                <div class="progress-wrap"><div class="progress-fill" id="xp-bar"></div></div>
-                <p>Jami ishlangan coinlar: <strong id="prof-total">100</strong> 🪙</p>
-                <button class="btn-action btn-danger" onclick="resetGame()" style="margin-top:10px;">🗑 Barcha ma'lumotlarni tozalash</button>
-            </div>
-        </section>
+    const savedTheme = localStorage.getItem('omega7_theme');
+    if (savedTheme) {
+      document.body.setAttribute('data-theme', savedTheme);
+      themeDots.forEach(d => d.classList.toggle('active', d.dataset.setTheme === savedTheme));
+    }
 
-        <!-- 4. BONUSLAR BO'LIMI -->
-        <section id="sec-bonus" class="section">
-            <div class="grid">
-                <div class="card">
-                    <h3>🎁 Kunlik Bonus</h3>
-                    <p>Har 1 daqiqada bepul +100 coin olish imkoniyati.</p>
-                    <button class="btn-action btn-gold" onclick="claimBonus()">Bonusni Olish (+100 🪙)</button>
-                </div>
-                <div class="card">
-                    <h3>🏆 Promokod</h3>
-                    <p>Sinov kodi: <strong>CYBER2026</strong></p>
-                    <input type="text" id="promo-input" placeholder="Promokodni kiriting..." style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--neon-cyan);background:#0a0a18;color:#fff;margin-bottom:10px;">
-                    <button class="btn-action" onclick="usePromo()">Faollashtirish</button>
-                </div>
-            </div>
-        </section>
-    </main>
+    function toggleZenMode(enable) {
+      document.body.classList.toggle('zen-mode', enable);
+    }
 
-    <div id="toast-container"></div>
-    <script>
-        // Boshlang'ich holat va LocalStorage dan yuklash
-        let state = JSON.parse(localStorage.getItem('cyberArenaState')) || {
-            coins: 100,
-            totalCoins: 100,
-            power: 1,
-            autoRate: 0,
-            xp: 0,
-            level: 1,
-            costPower: 50,
-            costTurbo: 250,
-            costAuto: 120,
-            lastBonus: 0,
-            promoUsed: false
-        };
+    // Oyna boshqaruvi (ochish, yopish, yig'ish, sudrash)
+    let topZ = 25;
+    function bringToFront(win) {
+      topZ += 1;
+      win.style.zIndex = topZ;
+    }
 
-        function saveState() {
-            localStorage.setItem('cyberArenaState', JSON.stringify(state));
+    function openWin(id) {
+      const win = document.getElementById(id);
+      win.classList.remove('closed', 'minimized');
+      bringToFront(win);
+    }
+
+    function closeWin(id) {
+      document.getElementById(id).classList.add('closed');
+    }
+
+    function minimizeWin(id) {
+      document.getElementById(id).classList.toggle('minimized');
+    }
+
+    document.querySelectorAll('.window').forEach(win => {
+      win.addEventListener('mousedown', () => bringToFront(win));
+    });
+
+    let dragWin = null;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    document.querySelectorAll('.window-header').forEach(header => {
+      header.addEventListener('mousedown', (e) => {
+        if (e.target.classList.contains('win-btn')) return;
+        dragWin = document.getElementById(header.dataset.win);
+        bringToFront(dragWin);
+        const rect = dragWin.getBoundingClientRect();
+        dragWin.style.transform = 'none';
+        dragWin.style.left = rect.left + 'px';
+        dragWin.style.top = rect.top + 'px';
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      });
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (!dragWin) return;
+      const maxX = window.innerWidth - dragWin.offsetWidth - 8;
+      const maxY = window.innerHeight - dragWin.offsetHeight - 8;
+      const x = Math.max(8, Math.min(maxX, e.clientX - offsetX));
+      const y = Math.max(8, Math.min(maxY, e.clientY - offsetY));
+      dragWin.style.left = x + 'px';
+      dragWin.style.top = y + 'px';
+    });
+
+    window.addEventListener('mouseup', () => {
+      dragWin = null;
+    });
+
+    // 3D Fibonacci Sfera: Sochilish -> Chetga urilib to'lqin -> Qayta yig'ilish
+    const canvas = document.getElementById('zen-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0, dpr = 1;
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const PARTICLE_COUNT = 220;
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const particles = [];
+    const ripples = [];
+
+    function createParticle(i) {
+      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
+      const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const bx = Math.cos(theta) * radiusAtY;
+      const by = y;
+      const bz = Math.sin(theta) * radiusAtY;
+
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 0.65 + Math.random() * 0.95;
+
+      return {
+        bx, by, bz,
+        x: width * 0.5,
+        y: height * 0.5,
+        z: bz * 120,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 1.8 + Math.random() * 2.1,
+        trail: []
+      };
+    }
+
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      particles.push(createParticle(i));
+    }
+
+    // Sikl: 0..1 -> sochilish va chetlardan qaytish, 1..2 -> sferaga yig'ilish
+    let cyclePhase = 0;
+    let breathScatterBoost = 0;
+
+    function triggerScatterBurst() {
+      breathScatterBoost = Math.min(1, breathScatterBoost + 0.55);
+      for (const p of particles) {
+        const a = Math.random() * Math.PI * 2;
+        const s = 1.4 + Math.random() * 1.6;
+        p.vx += Math.cos(a) * s;
+        p.vy += Math.sin(a) * s;
+      }
+    }
+
+    canvas.addEventListener('click', (e) => {
+      triggerScatterBurst();
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 6,
+        maxRadius: 90,
+        alpha: 0.45
+      });
+    });
+
+    function addEdgeRipple(x, y) {
+      ripples.push({
+        x, y,
+        radius: 4,
+        maxRadius: 68,
+        alpha: 0.55
+      });
+    }
+
+    function getCssVar(name) {
+      return getComputedStyle(document.body).getPropertyValue(name).trim();
+    }
+
+    let rotY = 0;
+    function render3D() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Sikl tezligi (uyquga mos sokin harakat)
+      cyclePhase = (cyclePhase + 0.0022) % 2;
+      const scattering = cyclePhase < 1.05;
+      rotY += 0.0035;
+
+      const baseRadius = Math.min(width, height) * 0.21;
+      const cx = width * 0.5;
+      const cy = height * 0.5;
+      const margin = 12;
+
+      const coreColor = getCssVar('--particle-core');
+      const trailColor = getCssVar('--particle-trail');
+      const rippleColor = getCssVar('--ripple-color');
+
+      for (const p of particles) {
+        // Aylanuvchi 3D sfera nuqtasi
+        const cosR = Math.cos(rotY);
+        const sinR = Math.sin(rotY);
+        const rx = p.bx * cosR - p.bz * sinR;
+        const rz = p.bx * sinR + p.bz * cosR;
+        const targetX = cx + rx * baseRadius;
+        const targetY = cy + p.by * baseRadius;
+
+        if (scattering || breathScatterBoost > 0.05) {
+          const pullStrength = breathScatterBoost > 0.05 ? 0.035 : 0.012;
+          p.x += p.vx * (1 + breathScatterBoost * 1.4);
+          p.y += p.vy * (1 + breathScatterBoost * 1.4);
+
+          // Markazdan tashqariga mayin itarish
+          const dx = p.x - cx;
+          const dy = p.y - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          p.vx += (dx / dist) * pullStrength;
+          p.vy += (dy / dist) * pullStrength;
+
+          // Tezlikni cheklash
+          const spd = Math.hypot(p.vx, p.vy);
+          if (spd > 2.3) {
+            p.vx = (p.vx / spd) * 2.3;
+            p.vy = (p.vy / spd) * 2.3;
+          }
+
+          // Ekran chetlariga yumshoq urilib qaytish + to'lqin
+          if (p.x < margin) {
+            p.x = margin;
+            p.vx = Math.abs(p.vx) * 0.88;
+            addEdgeRipple(margin, p.y);
+          } else if (p.x > width - margin) {
+            p.x = width - margin;
+            p.vx = -Math.abs(p.vx) * 0.88;
+            addEdgeRipple(width - margin, p.y);
+          }
+
+          if (p.y < margin) {
+            p.y = margin;
+            p.vy = Math.abs(p.vy) * 0.88;
+            addEdgeRipple(p.x, margin);
+          } else if (p.y > height - margin) {
+            p.y = height - margin;
+            p.vy = -Math.abs(p.vy) * 0.88;
+            addEdgeRipple(p.x, height - margin);
+          }
+        } else {
+          // Sekin va silliq sfera shakliga yig'ilish
+          p.x += (targetX - p.x) * 0.022;
+          p.y += (targetY - p.y) * 0.022;
+          p.vx *= 0.92;
+          p.vy *= 0.92;
         }
 
-        function showToast(msg, color = 'var(--neon-cyan)') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'toast';
-            toast.style.borderLeftColor = color;
-            toast.textContent = msg;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 3000);
+        breathScatterBoost *= 0.96;
+
+        // Mayin iz (trail)
+        p.trail.push({ x: p.x, y: p.y });
+        if (p.trail.length > 7) p.trail.shift();
+
+        if (p.trail.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(p.trail[0].x, p.trail[0].y);
+          for (let k = 1; k < p.trail.length; k++) {
+            ctx.lineTo(p.trail[k].x, p.trail[k].y);
+          }
+          ctx.strokeStyle = trailColor;
+          ctx.lineWidth = p.size * 0.65;
+          ctx.lineCap = 'round';
+          ctx.stroke();
         }
 
-        function updateUI() {
-            const xpMax = state.level * 100;
-            document.getElementById('ui-coins').textContent = Math.floor(state.coins);
-            document.getElementById('ui-level').textContent = state.level;
-            document.getElementById('ui-power').textContent = state.power;
-            document.getElementById('ui-auto').textContent = state.autoRate;
-            document.getElementById('cost-power').textContent = state.costPower;
-            document.getElementById('cost-turbo').textContent = state.costTurbo;
-            document.getElementById('cost-auto').textContent = state.costAuto;
-            document.getElementById('prof-level').textContent = state.level;
-            document.getElementById('prof-xp').textContent = Math.floor(state.xp);
-            document.getElementById('prof-xp-max').textContent = xpMax;
-            document.getElementById('prof-total').textContent = Math.floor(state.totalCoins);
-            document.getElementById('xp-bar').style.width = Math.min(100, (state.xp / xpMax) * 100) + '%';
+        // Zarracha nuqtasi
+        const depthScale = 0.75 + ((rz + 1) * 0.25);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * depthScale, 0, Math.PI * 2);
+        ctx.fillStyle = coreColor;
+        ctx.globalAlpha = 0.55 + depthScale * 0.35;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // Chetga urilganda paydo bo'ladigan to'lqinlar (ripples)
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const r = ripples[i];
+        r.radius += 1.15;
+        r.alpha *= 0.955;
+
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = rippleColor;
+        ctx.globalAlpha = Math.max(0, r.alpha);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        if (r.radius >= r.maxRadius || r.alpha < 0.02) {
+          ripples.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(render3D);
+    }
+    requestAnimationFrame(render3D);
+  </script>
+  <script>
+    // Web Audio API sintezator (tashqi fayllarsiz)
+    let audioCtx = null;
+    const soundNodes = {};
+
+    function initAudio() {
+      if (audioCtx) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      // 1. Yomg'ir (filtered pink/white noise)
+      const bufferSize = audioCtx.sampleRate * 2;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99765 * b0 + white * 0.099046;
+        b1 = 0.96300 * b1 + white * 0.2965164;
+        b2 = 0.57000 * b2 + white * 1.0526913;
+        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.08;
+      }
+      const rainSrc = audioCtx.createBufferSource();
+      rainSrc.buffer = noiseBuffer;
+      rainSrc.loop = true;
+      const rainFilter = audioCtx.createBiquadFilter();
+      rainFilter.type = 'bandpass';
+      rainFilter.frequency.value = 1100;
+      const rainGain = audioCtx.createGain();
+      rainGain.gain.value = 0;
+      rainSrc.connect(rainFilter).connect(rainGain).connect(audioCtx.destination);
+      rainSrc.start();
+      soundNodes.rain = rainGain;
+
+      // 2. Dengiz to'lqinlari (sekin LFO bilan modulyatsiyalangan shovqin)
+      const oceanSrc = audioCtx.createBufferSource();
+      oceanSrc.buffer = noiseBuffer;
+      oceanSrc.loop = true;
+      const oceanFilter = audioCtx.createBiquadFilter();
+      oceanFilter.type = 'lowpass';
+      oceanFilter.frequency.value = 420;
+      const oceanGain = audioCtx.createGain();
+      oceanGain.gain.value = 0;
+      const lfo = audioCtx.createOscillator();
+      lfo.frequency.value = 0.12;
+      const lfoGain = audioCtx.createGain();
+      lfoGain.gain.value = 220;
+      lfo.connect(lfoGain).connect(oceanFilter.frequency);
+      oceanSrc.connect(oceanFilter).connect(oceanGain).connect(audioCtx.destination);
+      oceanSrc.start();
+      lfo.start();
+      soundNodes.ocean = oceanGain;
+
+      // 3. Kosmik dron
+      const droneGain = audioCtx.createGain();
+      droneGain.gain.value = 0;
+      [65.41, 98.0, 130.81].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const subGain = audioCtx.createGain();
+        subGain.gain.value = 0.06;
+        osc.connect(subGain).connect(droneGain);
+        osc.start();
+      });
+      droneGain.connect(audioCtx.destination);
+      soundNodes.drone = droneGain;
+
+      // 4. 432 Hz garmoniya
+      const toneOsc = audioCtx.createOscillator();
+      toneOsc.type = 'sine';
+      toneOsc.frequency.value = 432;
+      const toneGain = audioCtx.createGain();
+      toneGain.gain.value = 0;
+      toneOsc.connect(toneGain).connect(audioCtx.destination);
+      toneOsc.start();
+      soundNodes.tone = toneGain;
+    }
+
+    function setSoundGain(key, val) {
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const num = Number(val);
+      document.getElementById('val-' + key).textContent = num + '%';
+      if (soundNodes[key]) {
+        soundNodes[key].gain.setTargetAtTime((num / 100) * 0.45, audioCtx.currentTime, 0.08);
+      }
+    }
+
+    function muteAllSounds() {
+      ['rain', 'ocean', 'drone', 'tone'].forEach(k => {
+        const slider = document.querySelector(`#win-sounds input[oninput*="'${k}'"]`);
+        if (slider) {
+          slider.value = 0;
+          setSoundGain(k, 0);
+        }
+      });
+    }
+
+    function playGentleChime() {
+      if (!document.getElementById('meditationChime').checked) return;
+      initAudio();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.4);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.5);
+    }
+
+    // Meditatsiya moduli
+    const meditationScripts = {
+      body: {
+        minutes: 5,
+        cues: [
+          'Oyoq barmoqlaringiz va boldirlaringizdagi taranglikni qo‘yib yuboring.',
+          'Tizzalar, son va bel mushaklari asta yumshasin.',
+          'Yelka va bo‘yinni pastga tushiring, jag‘ni bo‘sh qo‘ying.',
+          'Butun tanangiz sokin va og‘irliksiz tuyulsin.'
+        ]
+      },
+      thoughts: {
+        minutes: 7,
+        cues: [
+          'Fikrlarni to‘xtatishga urinmang — ularni osmondagi bulutdek kuzating.',
+          'Har bir kelgan fikrga "shunchaki fikr" deb qarang va o‘tib ketishiga ruxsat bering.',
+          'Diqqatni nafasning kirib-chiqishiga qaytaring.',
+          'Ichki maydoningiz keng va tiniq bo‘lsin.'
+        ]
+      },
+      sleep: {
+        minutes: 10,
+        cues: [
+          'Kunduzgi barcha ishlar yakunlandi — hozir faqat dam olish vaqti.',
+          'Har nafas chiqarganda qovoqlaringiz yanada og‘irlashsin.',
+          'Tashqi shovqinlar uzoqlashib, sokinlik yaqinlashmoqda.',
+          'O‘zingizni xavfsiz va osoyishta holatga qo‘yib bering.'
+        ]
+      },
+      stillness: {
+        minutes: 4,
+        cues: [
+          '4 soniya sekin nafas oling...',
+          '4 soniya sokin ushlab turing...',
+          '6 soniya yumshoq nafas chiqaring...',
+          'Sokinlik ichida bir zum jim turing.'
+        ]
+      }
+    };
+
+    let medInterval = null;
+    let medRemaining = 0;
+
+    let medStats = JSON.parse(localStorage.getItem('omega7_medStats') || '{"count":0,"streak":0,"lastDay":""}');
+    function renderMedStats() {
+      document.getElementById('medCount').textContent = medStats.count;
+      document.getElementById('medStreak').textContent = medStats.streak;
+    }
+    renderMedStats();
+
+    function updateMeditationCue() {
+      const key = document.getElementById('meditationSession').value;
+      document.getElementById('meditationCue').textContent = meditationScripts[key].cues[0];
+    }
+    updateMeditationCue();
+
+    function toggleMeditation() {
+      const btn = document.getElementById('meditationToggleBtn');
+      const timerTxt = document.getElementById('meditationTimerText');
+
+      if (medInterval) {
+        clearInterval(medInterval);
+        medInterval = null;
+        btn.textContent = 'Meditatsiyani Boshlash';
+        timerTxt.textContent = 'To‘xtatildi';
+        return;
+      }
+
+      const key = document.getElementById('meditationSession').value;
+      const script = meditationScripts[key];
+      medRemaining = script.minutes * 60;
+      const totalSec = medRemaining;
+      let lastCueIdx = -1;
+
+      playGentleChime();
+      btn.textContent = 'Seansni Yakunlash';
+
+      function tick() {
+        const mins = Math.floor(medRemaining / 60);
+        const secs = medRemaining % 60;
+        timerTxt.textContent = `Qolgan vaqt: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+        const elapsed = totalSec - medRemaining;
+        const idx = Math.min(
+          script.cues.length - 1,
+          Math.floor((elapsed / totalSec) * script.cues.length)
+        );
+        if (idx !== lastCueIdx) {
+          lastCueIdx = idx;
+          document.getElementById('meditationCue').textContent = script.cues[idx];
+          if (idx > 0) playGentleChime();
         }
 
-        function addXP(amount) {
-            state.xp += amount;
-            const xpMax = state.level * 100;
-            if (state.xp >= xpMax) {
-                state.xp -= xpMax;
-                state.level += 1;
-                state.coins += state.level * 50;
-                showToast(`🎉 TABRIKLAYMIZ! Daraja ${state.level} (+${state.level * 50} coin)!`, 'var(--neon-green)');
-            }
+        if (medRemaining <= 0) {
+          clearInterval(medInterval);
+          medInterval = null;
+          btn.textContent = 'Meditatsiyani Boshlash';
+          timerTxt.textContent = 'Seans yakunlandi ✨';
+          playGentleChime();
+
+          const today = new Date().toISOString().slice(0, 10);
+          if (medStats.lastDay !== today) {
+            medStats.streak += 1;
+            medStats.lastDay = today;
+          }
+          medStats.count += 1;
+          localStorage.setItem('omega7_medStats', JSON.stringify(medStats));
+          renderMedStats();
+          return;
         }
+        medRemaining -= 1;
+      }
 
-        // Asosiy bo'limlarni almashtirish
-        function openSection(name, btn) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('sec-' + name).classList.add('active');
-            btn.classList.add('active');
+      tick();
+      medInterval = setInterval(tick, 1000);
+    }
+
+    // Nafas mashqi (4-7-8) + 3D zarrachalar bilan uyg'unlik
+    let breathTimer = null;
+    function toggleBreathing() {
+      const btn = document.getElementById('breathBtn');
+      const circle = document.getElementById('breathCircle');
+
+      if (breathTimer) {
+        clearTimeout(breathTimer);
+        breathTimer = null;
+        btn.textContent = 'Mashqni Boshlash';
+        circle.textContent = 'Tayyor';
+        circle.style.transform = 'scale(1)';
+        return;
+      }
+
+      btn.textContent = 'To‘xtatish';
+
+      const steps = [
+        { label: 'Nafas oling (4s)', sec: 4, scale: 1.25, scatter: true },
+        { label: 'Ushlab turing (7s)', sec: 7, scale: 1.25, scatter: false },
+        { label: 'Chiqaring (8s)', sec: 8, scale: 0.85, scatter: false }
+      ];
+      let stepIdx = 0;
+
+      function runStep() {
+        const st = steps[stepIdx % steps.length];
+        circle.textContent = st.label;
+        circle.style.transform = `scale(${st.scale})`;
+        if (st.scatter) triggerScatterBurst();
+        stepIdx += 1;
+        breathTimer = setTimeout(runStep, st.sec * 1000);
+      }
+
+      runStep();
+    }
+
+    // Uyqu taymeri
+    let sleepInterval = null;
+    function startSleepTimer() {
+      stopSleepTimer();
+      const mins = Math.max(1, Number(document.getElementById('sleepMinutes').value) || 20);
+      let left = mins * 60;
+      const out = document.getElementById('sleepCountdown');
+
+      function update() {
+        const m = Math.floor(left / 60);
+        const s = left % 60;
+        out.textContent = `Qoldi: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (left <= 0) {
+          stopSleepTimer();
+          muteAllSounds();
+          toggleZenMode(true);
+          out.textContent = 'Uyqu vaqti boshlandi 🌙';
         }
+        left -= 1;
+      }
 
-        // Ichma-ich tugmalarni almashtirish
-        function openSub(name, btn) {
-            const parent = btn.closest('.section');
-            parent.querySelectorAll('.sub-content').forEach(c => c.classList.remove('active'));
-            parent.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('sub-' + name).classList.add('active');
-            btn.classList.add('active');
-        }
+      update();
+      sleepInterval = setInterval(update, 1000);
+    }
 
-        // Do'kon xaridlari
-        function buyUpgrade(type) {
-            if (type === 'power' && state.coins >= state.costPower) {
-                state.coins -= state.costPower;
-                state.power += 1;
-                state.costPower = Math.floor(state.costPower * 1.6);
-                showToast('✅ Kuchliroq Zarba sotib olindi!', 'var(--neon-green)');
-            } else if (type === 'turbo' && state.coins >= state.costTurbo) {
-                state.coins -= state.costTurbo;
-                state.power += 5;
-                state.costTurbo = Math.floor(state.costTurbo * 1.7);
-                showToast('🚀 Turbo Kvant faollashtirildi!', 'var(--neon-green)');
-            } else if (type === 'auto' && state.coins >= state.costAuto) {
-                state.coins -= state.costAuto;
-                state.autoRate += 2;
-                state.costAuto = Math.floor(state.costAuto * 1.65);
-                showToast('🤖 Kiber Drone ishga tushdi!', 'var(--neon-gold)');
-            } else {
-                showToast('❌ Coinlar yetarli emas!', 'var(--neon-pink)');
-                return;
-            }
-            saveState();
-            updateUI();
-        }
-        // 1-o'yin: Cyber Miner
-        function mineCoin() {
-            state.coins += state.power;
-            state.totalCoins += state.power;
-            addXP(5);
-            saveState();
-            updateUI();
-        }
+    function stopSleepTimer() {
+      if (sleepInterval) {
+        clearInterval(sleepInterval);
+        sleepInterval = null;
+      }
+      document.getElementById('sleepCountdown').textContent = 'Faol emas';
+    }
 
-        // Avto-miner (har soniyada)
-        setInterval(() => {
-            if (state.autoRate > 0) {
-                state.coins += state.autoRate;
-                state.totalCoins += state.autoRate;
-                saveState();
-                updateUI();
-            }
-        }, 1000);
+    // Tungi qaydlar
+    let notes = JSON.parse(localStorage.getItem('omega7_notes') || '[]');
+    function renderNotes() {
+      const list = document.getElementById('notesList');
+      list.innerHTML = '';
+      notes.forEach((n, idx) => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.innerHTML = `<span>${n.replace(/</g, '&lt;')}</span><button class="note-del" onclick="deleteNote(${idx})">✕</button>`;
+        list.appendChild(div);
+      });
+    }
 
-        // 2-o'yin: Neon Slot
-        const symbols = ['⚡', '💎', '🔥', '👑', '🎮'];
-        function spinSlot() {
-            if (state.coins < 25) {
-                showToast('❌ Slot uchun kamida 25 coin kerak!', 'var(--neon-pink)');
-                return;
-            }
-            state.coins -= 25;
-            const r1 = symbols[Math.floor(Math.random() * symbols.length)];
-            const r2 = symbols[Math.floor(Math.random() * symbols.length)];
-            const r3 = symbols[Math.floor(Math.random() * symbols.length)];
-            document.getElementById('reel-1').textContent = r1;
-            document.getElementById('reel-2').textContent = r2;
-            document.getElementById('reel-3').textContent = r3;
+    function addNote() {
+      const inp = document.getElementById('noteInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      notes.unshift(txt);
+      localStorage.setItem('omega7_notes', JSON.stringify(notes));
+      inp.value = '';
+      renderNotes();
+    }
 
-            const res = document.getElementById('slot-result');
-            if (r1 === r2 && r2 === r3) {
-                state.coins += 300;
-                state.totalCoins += 300;
-                addXP(40);
-                res.innerHTML = '<span style="color:var(--neon-gold)">🎉 JACKPOT! +300 coin!</span>';
-            } else if (r1 === r2 || r2 === r3 || r1 === r3) {
-                state.coins += 50;
-                state.totalCoins += 50;
-                addXP(15);
-                res.innerHTML = '<span style="color:var(--neon-green)">🔥 2 ta mos keldi! +50 coin!</span>';
-            } else {
-                res.innerHTML = '<span style="color:var(--neon-pink)">Omad kelmadi, yana urining!</span>';
-            }
-            saveState();
-            updateUI();
-        }
+    function deleteNote(idx) {
+      notes.splice(idx, 1);
+      localStorage.setItem('omega7_notes', JSON.stringify(notes));
+      renderNotes();
+    }
 
-        // 3-o'yin: Reflex Arena
-        let reflexActive = false;
-        let reflexTimer = null;
-        let reflexScore = 0;
-        let activeCell = -1;
-
-        function buildReflexGrid() {
-            const grid = document.getElementById('reflex-grid');
-            grid.innerHTML = '';
-            for (let i = 0; i < 9; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'react-cell';
-                cell.onclick = () => hitCell(i);
-                grid.appendChild(cell);
-            }
-        }
-
-        function hitCell(i) {
-            if (!reflexActive) return;
-            if (i === activeCell) {
-                reflexScore++;
-                state.coins += 15;
-                state.totalCoins += 15;
-                addXP(10);
-                document.getElementById('reflex-score').innerHTML = `Ball: <strong>${reflexScore}</strong>`;
-                nextReflexTarget();
-                saveState();
-                updateUI();
-            }
-        }
-
-        function nextReflexTarget() {
-            const cells = document.querySelectorAll('.react-cell');
-            cells.forEach(c => c.classList.remove('target'));
-            activeCell = Math.floor(Math.random() * 9);
-            cells[activeCell].classList.add('target');
-        }
-
-        function toggleReflex() {
-            const btn = document.getElementById('btn-start-reflex');
-            if (!reflexActive) {
-                reflexActive = true;
-                reflexScore = 0;
-                btn.textContent = 'To\'xtatish';
-                nextReflexTarget();
-                reflexTimer = setInterval(nextReflexTarget, 1100);
-            } else {
-                reflexActive = false;
-                clearInterval(reflexTimer);
-                document.querySelectorAll('.react-cell').forEach(c => c.classList.remove('target'));
-                btn.textContent = 'O\'yinni Boshlash';
-            }
-        }
-
-        // Bonuslar va Promokod
-        function claimBonus() {
-            const now = Date.now();
-            if (now - state.lastBonus < 60000) {
-                const wait = Math.ceil((60000 - (now - state.lastBonus)) / 1000);
-                showToast(`⏳ Yana ${wait} soniya kuting!`, 'var(--neon-gold)');
-                return;
-            }
-            state.lastBonus = now;
-            state.coins += 100;
-            state.totalCoins += 100;
-            saveState();
-            updateUI();
-            showToast('🎁 +100 coin bonus berildi!', 'var(--neon-green)');
-        }
-
-        function usePromo() {
-            const val = document.getElementById('promo-input').value.trim().toUpperCase();
-            if (state.promoUsed) {
-                showToast('Bu promokod allaqachon ishlatilgan!', 'var(--neon-pink)');
-                return;
-            }
-            if (val === 'CYBER2026') {
-                state.promoUsed = true;
-                state.coins += 500;
-                state.totalCoins += 500;
-                saveState();
-                updateUI();
-                showToast('🎉 Promokod qabul qilindi! +500 coin!', 'var(--neon-gold)');
-            } else {
-                showToast('❌ Noto\'g\'ri promokod!', 'var(--neon-pink)');
-            }
-        }
-
-        function resetGame() {
-            if (confirm('Barcha coinlar va darajalarni o\'chirishni xohlaysizmi?')) {
-                localStorage.removeItem('cyberArenaState');
-                location.reload();
-            }
-        }
-
-        // Ishga tushirish
-        buildReflexGrid();
-        updateUI();
-    </script>
+    renderNotes();
+  </script>
 </body>
 </html>
