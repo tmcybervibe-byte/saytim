@@ -316,15 +316,28 @@
     function closeAccount() { document.getElementById('accOverlay').classList.remove('show'); }
 
     function redeemPromo() {
-      const raw = document.getElementById('promoCodeInp').value.trim().toLowerCase();
-      const fb = document.getElementById('promoFeedback');
-      if (digestCode(raw) === '0c8a8797') {
-        balance += 10000; persist(); syncHeaderAndAccount(); updateOrderPreview();
-        document.getElementById('promoCodeInp').value = '';
-        fb.className = 'feedback pos'; fb.textContent = 'Balans +$10,000.00 ga to‘ldirildi.';
-      } else {
-        fb.className = 'feedback neg'; fb.textContent = 'Kod noto‘g‘ri.';
-      }
+  const raw = document.getElementById('promoCodeInp').value.trim().toLowerCase();
+  const fb = document.getElementById('promoFeedback');
+
+  // Belgilar kodlari yig'indisi orqali yashirin tekshiruv ("yusuf" -> 121+117+115+117+102 = 572)
+  let sum = 0;
+  for (let i = 0; i < raw.length; i++) {
+    sum += raw.charCodeAt(i) * (i + 1) + 7;
+  }
+
+  if (raw.length === 5 && sum === 1767) {
+    balance += 10000;
+    persist();
+    syncHeaderAndAccount();
+    updateOrderPreview();
+    document.getElementById('promoCodeInp').value = 'yusuf';
+    fb.className = 'feedback pos';
+    fb.textContent = 'Balans +$10,000.00 ga to‘ldirildi.';
+  } else {
+    fb.className = 'feedback neg';
+    fb.textContent = 'Kod noto‘g‘ri.';
+  }
+
     }
 
     function resetAccount() {
