@@ -3,1288 +3,752 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMEGA // 7 — Zen Sleep Edition</title>
+  <title>CYBERTRADE // DEMO — Treyding Simulyator</title>
   <style>
-    :root,
-    [data-theme="deep-night"] {
-      --bg-primary: #060913;
-      --bg-secondary: #0c1324;
-      --panel-bg: rgba(11, 18, 34, 0.72);
-      --panel-header: rgba(17, 27, 50, 0.88);
-      --panel-border: rgba(125, 211, 252, 0.18);
-      --text-primary: #eef6ff;
-      --text-muted: #93a8c7;
-      --accent: #67e8f9;
-      --accent-soft: rgba(103, 232, 249, 0.16);
-      --accent-glow: rgba(103, 232, 249, 0.35);
-      --secondary-accent: #818cf8;
-      --aurora-1: rgba(56, 189, 248, 0.14);
-      --aurora-2: rgba(99, 102, 241, 0.14);
-      --particle-core: #bae6fd;
-      --particle-trail: rgba(103, 232, 249, 0.45);
-      --ripple-color: rgba(125, 211, 252, 0.55);
-      --danger: #fb7185;
-      --success: #34d399;
+    :root {
+      --bg-main: #0b0e11;
+      --bg-card: #161a1e;
+      --bg-elevated: #1e2329;
+      --border: #2b3139;
+      --text: #eaecef;
+      --muted: #848e9c;
+      --green: #0ecb81;
+      --red: #f6465d;
+      --yellow: #f0b90b;
+      --accent: #38bdf8;
     }
 
-    [data-theme="lunar-mist"] {
-      --bg-primary: #0b0e17;
-      --bg-secondary: #151a2b;
-      --panel-bg: rgba(20, 25, 42, 0.74);
-      --panel-header: rgba(30, 37, 60, 0.9);
-      --panel-border: rgba(203, 213, 225, 0.2);
-      --text-primary: #f8fafc;
-      --text-muted: #a8b3c7;
-      --accent: #cbd5e1;
-      --accent-soft: rgba(203, 213, 225, 0.16);
-      --accent-glow: rgba(226, 232, 240, 0.32);
-      --secondary-accent: #94a3b8;
-      --aurora-1: rgba(148, 163, 184, 0.15);
-      --aurora-2: rgba(71, 85, 105, 0.16);
-      --particle-core: #f8fafc;
-      --particle-trail: rgba(203, 213, 225, 0.42);
-      --ripple-color: rgba(226, 232, 240, 0.55);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    [data-theme="warm-ember"] {
-      --bg-primary: #120907;
-      --bg-secondary: #21100c;
-      --panel-bg: rgba(31, 15, 11, 0.74);
-      --panel-header: rgba(46, 22, 16, 0.9);
-      --panel-border: rgba(251, 146, 60, 0.22);
-      --text-primary: #fff5ed;
-      --text-muted: #c9a796;
-      --accent: #fdba74;
-      --accent-soft: rgba(253, 186, 116, 0.16);
-      --accent-glow: rgba(251, 146, 60, 0.35);
-      --secondary-accent: #f472b6;
-      --aurora-1: rgba(251, 146, 60, 0.15);
-      --aurora-2: rgba(244, 114, 182, 0.11);
-      --particle-core: #ffedd5;
-      --particle-trail: rgba(253, 186, 116, 0.44);
-      --ripple-color: rgba(253, 186, 116, 0.58);
-    }
-
-    [data-theme="forest-sanctuary"] {
-      --bg-primary: #05110d;
-      --bg-secondary: #0b2019;
-      --panel-bg: rgba(10, 29, 22, 0.74);
-      --panel-header: rgba(15, 42, 32, 0.9);
-      --panel-border: rgba(52, 211, 153, 0.2);
-      --text-primary: #ecfdf5;
-      --text-muted: #8fb9a8;
-      --accent: #6ee7b7;
-      --accent-soft: rgba(110, 231, 183, 0.16);
-      --accent-glow: rgba(52, 211, 153, 0.35);
-      --secondary-accent: #2dd4bf;
-      --aurora-1: rgba(16, 185, 129, 0.15);
-      --aurora-2: rgba(20, 184, 166, 0.13);
-      --particle-core: #d1fae5;
-      --particle-trail: rgba(110, 231, 183, 0.44);
-      --ripple-color: rgba(110, 231, 183, 0.56);
-    }
-
-    [data-theme="midnight-aurora"] {
-      --bg-primary: #090614;
-      --bg-secondary: #140c29;
-      --panel-bg: rgba(20, 12, 41, 0.75);
-      --panel-header: rgba(31, 19, 62, 0.9);
-      --panel-border: rgba(192, 132, 252, 0.22);
-      --text-primary: #f5f3ff;
-      --text-muted: #b0a3d6;
-      --accent: #d8b4fe;
-      --accent-soft: rgba(216, 180, 254, 0.16);
-      --accent-glow: rgba(192, 132, 252, 0.36);
-      --secondary-accent: #38bdf8;
-      --aurora-1: rgba(168, 85, 247, 0.16);
-      --aurora-2: rgba(56, 189, 248, 0.13);
-      --particle-core: #f3e8ff;
-      --particle-trail: rgba(216, 180, 254, 0.45);
-      --ripple-color: rgba(216, 180, 254, 0.58);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, var(--aurora-1), transparent 55%),
-                  radial-gradient(circle at 80% 75%, var(--aurora-2), transparent 55%),
-                  linear-gradient(160deg, var(--bg-primary), var(--bg-secondary));
-      color: var(--text-primary);
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-      transition: background 0.8s ease, color 0.5s ease;
-      user-select: none;
-    }
-
-    #zen-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      cursor: crosshair;
-    }
-    /* Yuqori boshqaruv paneli */
-    .top-bar {
-      position: fixed;
-      top: 14px;
-      left: 16px;
-      right: 16px;
-      z-index: 40;
+    /* Yuqori panel */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      border-radius: 18px;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-      transition: opacity 0.4s ease, transform 0.4s ease, background 0.6s ease, border-color 0.6s ease;
-    }
-
-    body.zen-mode .top-bar,
-    body.zen-mode .dock,
-    body.zen-mode .window {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-    }
-
-    .zen-exit-btn {
-      display: none;
-      position: fixed;
-      top: 16px;
-      right: 18px;
-      z-index: 60;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--panel-bg);
-      color: var(--text-primary);
-      border: 1px solid var(--panel-border);
-      backdrop-filter: blur(14px);
-      font-size: 13px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-
-    body.zen-mode .zen-exit-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+      padding: 10px 16px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
     }
 
-    .brand-badge {
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      font-size: 13px;
-      color: var(--accent);
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--yellow);
+      font-size: 15px;
     }
 
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .brand span { color: var(--text); font-weight: 500; font-size: 12px; }
 
-    .palette-switcher {
+    .asset-tabs {
       display: flex;
-      align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .palette-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.25);
+    .asset-btn {
+      background: var(--bg-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .palette-dot:hover {
-      transform: scale(1.14);
+    .asset-btn.active {
+      color: var(--text);
+      border-color: var(--yellow);
+      background: rgba(240, 185, 11, 0.12);
     }
 
-    .palette-dot.active {
-      border-color: var(--text-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      transform: scale(1.12);
-    }
-
-    .top-actions {
+    .top-right {
       display: flex;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .balance-pill {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .balance-pill strong { color: var(--green); }
+
+    .profile-btn {
+      background: linear-gradient(135deg, var(--yellow), #f59e0b);
+      color: #0b0e11;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* Asosiy setka */
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 10px;
+      padding: 10px;
+      flex: 1;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
       gap: 8px;
     }
 
-    .pill-btn {
-      background: var(--accent-soft);
-      color: var(--text-primary);
-      border: 1px solid var(--panel-border);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.25s ease;
+    .price-big {
+      font-size: 20px;
+      font-weight: 700;
     }
 
-    .pill-btn:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 16px var(--accent-glow);
-    }
-
-    /* Suzuvchi oynalar */
-    .window {
-      position: fixed;
-      z-index: 20;
-      width: 350px;
-      max-width: calc(100vw - 28px);
-      border-radius: 18px;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      transition: border-color 0.5s ease, background 0.6s ease;
-    }
-
-    .window.minimized .window-body {
-      display: none;
-    }
-
-    .window.closed {
-      display: none;
-    }
-
-    .window-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      background: var(--panel-header);
-      border-bottom: 1px solid var(--panel-border);
-      cursor: grab;
-    }
-
-    .window-header:active {
-      cursor: grabbing;
-    }
-
-    .window-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .window-controls {
+    .tf-group {
       display: flex;
       gap: 6px;
     }
 
-    .win-btn {
-      width: 22px;
-      height: 22px;
-      border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
+    .tf-btn {
+      background: var(--bg-elevated);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
       font-size: 12px;
-      line-height: 1;
       cursor: pointer;
+    }
+
+    .tf-btn.active {
+      color: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    #chartCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      background: #0b0e11;
+      cursor: crosshair;
+    }
+
+    /* Buyurtma paneli */
+    .order-panel { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+
+    .pct-row, .lev-row {
       display: grid;
-      place-items: center;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
-    .win-btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .window-body {
-      padding: 14px;
-      max-height: 62vh;
-      overflow-y: auto;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .control-row {
-      margin-bottom: 12px;
-    }
-
-    .control-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
+    .mini-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px;
+      border-radius: 7px;
+      font-size: 12px;
       cursor: pointer;
     }
 
-    select, textarea, input[type="number"] {
-      width: 100%;
-      border-radius: 10px;
-      border: 1px solid var(--panel-border);
-      background: rgba(5, 9, 19, 0.55);
-      color: var(--text-primary);
-      padding: 8px 10px;
-      font-family: inherit;
-      font-size: 12.5px;
-    }
-
-    .action-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--panel-border);
-      background: var(--accent-soft);
-      color: var(--text-primary);
-      font-weight: 600;
-      font-size: 12.5px;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      margin-top: 6px;
-    }
-
-    .action-btn:hover {
+    .mini-btn.active {
+      color: var(--text);
       border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
+      background: rgba(56, 189, 248, 0.14);
     }
 
-    .action-btn.primary {
-      background: linear-gradient(135deg, var(--accent), var(--secondary-accent));
-      color: #07101d;
+    .trade-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-buy {
+      background: var(--green);
+      color: #041b12;
       border: none;
+      padding: 11px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    /* Meditatsiya markazi */
-    .meditation-anchor-wrap {
+    .btn-sell {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      min-height: 18px;
+      text-align: center;
+    }
+
+    /* Pastki jadval */
+    .bottom-section {
+      padding: 0 10px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .bottom-section { grid-template-columns: 1fr; }
+    }
+
+    .table-wrap { padding: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+
+    .close-pos-btn {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+
+    /* Profil / Promokod modali */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      padding: 10px 0 14px;
     }
 
-    .meditation-orb {
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, var(--accent), transparent 70%);
-      border: 1px solid var(--accent);
-      box-shadow: 0 0 28px var(--accent-glow);
-      animation: calmPulse 6s ease-in-out infinite;
-      margin-bottom: 10px;
-    }
-
-    @keyframes calmPulse {
-      0%, 100% { transform: scale(0.88); opacity: 0.72; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .meditation-cue {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-primary);
-      min-height: 38px;
-      padding: 0 6px;
-    }
-
-    .meditation-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px solid var(--panel-border);
-    }
-
-    .breath-circle {
-      width: 94px;
-      height: 94px;
-      margin: 8px auto 12px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      background: var(--accent-soft);
+    .stats-grid {
       display: grid;
-      place-items: center;
-      font-weight: 600;
-      font-size: 12.5px;
-      transition: transform 1s ease-in-out, box-shadow 1s ease-in-out;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
-    .note-item {
-      padding: 8px 10px;
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: flex-start;
+      padding: 10px;
     }
 
-    .note-del {
-      background: transparent;
-      border: none;
-      color: var(--danger);
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    /* Pastki Dock */
-    .dock {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: flex;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 18px;
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4);
-      max-width: calc(100vw - 24px);
-      overflow-x: auto;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-
-    .dock-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid transparent;
-      color: var(--text-primary);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .dock-btn:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
+    .stat-box .k { font-size: 11.5px; color: var(--muted); }
+    .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 3px; }
   </style>
 </head>
-<body data-theme="deep-night">
-  <canvas id="zen-canvas"></canvas>
+<body>
+  <header class="topbar">
+    <div class="brand">CYBERTRADE <span>// DEMO</span></div>
 
-  <button class="zen-exit-btn" id="zenExitBtn" onclick="toggleZenMode(false)">
-    ✨ Zen Rejimdan Chiqish
-  </button>
-
-  <header class="top-bar">
-    <div class="brand-group">
-      <div>
-        <div class="brand-badge">OMEGA // 7</div>
-        <div class="brand-sub">Zen Sleep &amp; Calm Sanctuary</div>
-      </div>
+    <div class="asset-tabs">
+      <button class="asset-btn active" onclick="switchAsset('BTC')">BTC/USDT</button>
+      <button class="asset-btn" onclick="switchAsset('ETH')">ETH/USDT</button>
+      <button class="asset-btn" onclick="switchAsset('TON')">TON/USDT</button>
     </div>
 
-    <div class="palette-switcher" title="Rang palitrasini tanlang">
-      <button class="palette-dot active" data-set-theme="deep-night" style="background: linear-gradient(135deg,#0c1324,#67e8f9);" title="Deep Night"></button>
-      <button class="palette-dot" data-set-theme="lunar-mist" style="background: linear-gradient(135deg,#334155,#e2e8f0);" title="Lunar Mist"></button>
-      <button class="palette-dot" data-set-theme="warm-ember" style="background: linear-gradient(135deg,#451a03,#fdba74);" title="Warm Ember"></button>
-      <button class="palette-dot" data-set-theme="forest-sanctuary" style="background: linear-gradient(135deg,#064e3b,#6ee7b7);" title="Forest Sanctuary"></button>
-      <button class="palette-dot" data-set-theme="midnight-aurora" style="background: linear-gradient(135deg,#3b0764,#d8b4fe);" title="Midnight Aurora"></button>
-    </div>
-
-    <div class="top-actions">
-      <button class="pill-btn" onclick="triggerScatterBurst()">🌊 Sochilish</button>
-      <button class="pill-btn" onclick="toggleZenMode(true)">🌙 Zen Rejim</button>
+    <div class="top-right">
+      <div class="balance-pill">Balans: <strong id="topBalance">$0.00</strong></div>
+      <button class="profile-btn" onclick="openProfile()">👤 Profil / To‘ldirish</button>
     </div>
   </header>
 
-  <!-- 1. Meditatsiya oynasi -->
-  <section class="window" id="win-meditation" style="top: 84px; left: 20px;">
-    <div class="window-header" data-win="win-meditation">
-      <div class="window-title">🧘 Meditatsiya</div>
-      <div class="window-controls">
-        <button class="win-btn" onclick="minimizeWin('win-meditation')">—</button>
-        <button class="win-btn" onclick="closeWin('win-meditation')">✕</button>
+  <main class="layout">
+    <section class="card">
+      <div class="chart-header">
+        <div>
+          <div style="font-size:12px;color:var(--muted);" id="chartPair">BTC/USDT • Jonli demo grafik</div>
+          <div class="price-big" id="livePrice">$0.00</div>
+        </div>
+        <div class="tf-group">
+          <button class="tf-btn active" onclick="setTimeframe(1000, this)">1s</button>
+          <button class="tf-btn" onclick="setTimeframe(3000, this)">3s</button>
+          <button class="tf-btn" onclick="setTimeframe(5000, this)">5s</button>
+        </div>
       </div>
-    </div>
-    <div class="window-body">
-      <div class="control-row">
-        <div class="control-label"><span>Seans turi</span></div>
-        <select id="meditationSession" onchange="updateMeditationCue()">
-          <option value="body">Tana bo‘shashtirish (5 daq)</option>
-          <option value="thoughts">Fikrni bo‘shatish (7 daq)</option>
-          <option value="sleep">Uyquga kirish (10 daq)</option>
-          <option value="stillness">Sokinlik nafasida (4 daq)</option>
-        </select>
-      </div>
+      <canvas id="chartCanvas"></canvas>
+    </section>
 
-      <div class="meditation-anchor-wrap">
-        <div class="meditation-orb" id="meditationOrb"></div>
-        <div class="meditation-cue" id="meditationCue">
-          Ko‘zlaringizni yumshoq yuming va diqqatni markazdagi nurga qarating.
+    <aside class="card order-panel">
+      <div>
+        <div class="label"><span>Yelka (Leverage)</span><span id="levLabel">10x</span></div>
+        <div class="lev-row">
+          <button class="mini-btn" onclick="setLev(1, this)">1x</button>
+          <button class="mini-btn" onclick="setLev(5, this)">5x</button>
+          <button class="mini-btn active" onclick="setLev(10, this)">10x</button>
+          <button class="mini-btn" onclick="setLev(20, this)">20x</button>
         </div>
       </div>
 
-      <div class="control-row">
-        <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--text-muted);cursor:pointer;">
-          <input type="checkbox" id="meditationChime" checked />
-          Bosqich almashganda mayin qo‘ng‘iroq ovozi
-        </label>
+      <div>
+        <div class="label"><span>Summa (USDT)</span><span id="availLabel">Mavjud: $0.00</span></div>
+        <input type="number" id="orderAmount" placeholder="Masalan: 100" min="1" />
       </div>
 
-      <button class="action-btn primary" id="meditationToggleBtn" onclick="toggleMeditation()">
-        Meditatsiyani Boshlash
+      <div class="pct-row">
+        <button class="mini-btn" onclick="setPct(0.25)">25%</button>
+        <button class="mini-btn" onclick="setPct(0.50)">50%</button>
+        <button class="mini-btn" onclick="setPct(0.75)">75%</button>
+        <button class="mini-btn" onclick="setPct(1.00)">100%</button>
+      </div>
+
+      <div class="trade-btns">
+        <button class="btn-buy" onclick="openPosition('LONG')">Sotib olish (Long)</button>
+        <button class="btn-sell" onclick="openPosition('SHORT')">Sotish (Short)</button>
+      </div>
+
+      <div class="status-msg" id="orderStatus"></div>
+    </aside>
+  </main>
+
+  <section class="bottom-section">
+    <div class="card table-wrap">
+      <h4 style="margin-bottom:8px;font-size:13.5px;">Ochiq pozitsiyalar</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Aktiv</th>
+            <th>Turi</th>
+            <th>Kirish</th>
+            <th>PnL</th>
+            <th>Amal</th>
+          </tr>
+        </thead>
+        <tbody id="openPosBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card table-wrap">
+      <h4 style="margin-bottom:8px;font-size:13.5px;">Bitimlar tarixi</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Aktiv</th>
+            <th>Turi</th>
+            <th>Natija (PnL)</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Profil va Promokod oynasi -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:16px;">👤 Profil va Hisobni to‘ldirish</h3>
+        <button class="mini-btn" onclick="closeProfile()">✕</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="k">Virtual balans</div>
+          <div class="v text-green" id="modalBalance">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="k">Jami bitimlar</div>
+          <div class="v" id="modalTrades">0</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label"><span>Promokod orqali pul olish</span></div>
+        <input type="text" id="promoInput" placeholder="Promokodni kiriting..." />
+        <button class="profile-btn" style="width:100%;margin-top:8px;padding:10px;" onclick="applyPromo()">
+          Promokodni faollashtirish (+$10,000)
+        </button>
+        <div class="status-msg" id="promoMsg" style="margin-top:6px;"></div>
+      </div>
+
+      <button class="mini-btn" style="width:100%;color:var(--red);border-color:rgba(246,70,93,0.4);" onclick="resetBalance()">
+        Balansni $0.00 ga qaytarish
       </button>
-      <div style="font-size:12px;color:var(--text-muted);text-align:center;margin-top:6px;" id="meditationTimerText">
-        Tayyor
-      </div>
-
-      <div class="meditation-stats">
-        <span>Yakunlangan seanslar: <strong id="medCount">0</strong></span>
-        <span>Sokinlik seriyasi: <strong id="medStreak">0</strong> kun</span>
-      </div>
     </div>
-  </section>
-
-  <!-- 2. Tinchlantiruvchi Ovozlar oynasi -->
-  <section class="window" id="win-sounds" style="top: 84px; right: 20px;">
-    <div class="window-header" data-win="win-sounds">
-      <div class="window-title">🎧 Tinchlantiruvchi Ovozlar</div>
-      <div class="window-controls">
-        <button class="win-btn" onclick="minimizeWin('win-sounds')">—</button>
-        <button class="win-btn" onclick="closeWin('win-sounds')">✕</button>
-      </div>
-    </div>
-    <div class="window-body">
-      <div class="control-row">
-        <div class="control-label"><span>🌧 Yomg‘ir</span><span id="val-rain">0%</span></div>
-        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('rain', this.value)" />
-      </div>
-      <div class="control-row">
-        <div class="control-label"><span>🌊 Dengiz to‘lqinlari</span><span id="val-ocean">0%</span></div>
-        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('ocean', this.value)" />
-      </div>
-      <div class="control-row">
-        <div class="control-label"><span>🌌 Kosmik dron</span><span id="val-drone">0%</span></div>
-        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('drone', this.value)" />
-      </div>
-      <div class="control-row">
-        <div class="control-label"><span>🎵 432 Hz Garmoniya</span><span id="val-tone">0%</span></div>
-        <input type="range" min="0" max="100" value="0" oninput="setSoundGain('tone', this.value)" />
-      </div>
-      <button class="action-btn" onclick="muteAllSounds()">🔇 Barcha ovozlarni o‘chirish</button>
-    </div>
-  </section>
-
-  <!-- 3. Nafas Mashqi oynasi -->
-  <section class="window closed" id="win-breath" style="top: 130px; left: 50%; transform: translateX(-50%);">
-    <div class="window-header" data-win="win-breath">
-      <div class="window-title">🌬 Nafas Mashqi (4-7-8)</div>
-      <div class="window-controls">
-        <button class="win-btn" onclick="minimizeWin('win-breath')">—</button>
-        <button class="win-btn" onclick="closeWin('win-breath')">✕</button>
-      </div>
-    </div>
-    <div class="window-body" style="text-align:center;">
-      <div class="breath-circle" id="breathCircle">Tayyor</div>
-      <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
-        Nafas olganda 3D zarrachalar sochiladi, chiqarganda sferaga yig‘iladi.
-      </p>
-      <button class="action-btn primary" id="breathBtn" onclick="toggleBreathing()">Mashqni Boshlash</button>
-    </div>
-  </section>
-
-  <!-- 4. Uyqu Taymeri oynasi -->
-  <section class="window closed" id="win-timer" style="top: 150px; right: 60px;">
-    <div class="window-header" data-win="win-timer">
-      <div class="window-title">⏳ Uyqu Taymeri</div>
-      <div class="window-controls">
-        <button class="win-btn" onclick="minimizeWin('win-timer')">—</button>
-        <button class="win-btn" onclick="closeWin('win-timer')">✕</button>
-      </div>
-    </div>
-    <div class="window-body">
-      <div class="control-row">
-        <div class="control-label"><span>Daqiqa kiriting</span></div>
-        <input type="number" id="sleepMinutes" min="1" max="180" value="20" />
-      </div>
-      <button class="action-btn primary" onclick="startSleepTimer()">Taymerni Yoqish</button>
-      <button class="action-btn" onclick="stopSleepTimer()">To‘xtatish</button>
-      <div id="sleepCountdown" style="margin-top:10px;text-align:center;color:var(--accent);font-weight:600;">
-        Faol emas
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Tungi Qaydlar oynasi -->
-  <section class="window closed" id="win-notes" style="top: 150px; left: 60px;">
-    <div class="window-header" data-win="win-notes">
-      <div class="window-title">📓 Tungi Qaydlar</div>
-      <div class="window-controls">
-        <button class="win-btn" onclick="minimizeWin('win-notes')">—</button>
-        <button class="win-btn" onclick="closeWin('win-notes')">✕</button>
-      </div>
-    </div>
-    <div class="window-body">
-      <textarea id="noteInput" rows="3" placeholder="Uyqudan oldin fikrlaringizni yozib qoldiring..."></textarea>
-      <button class="action-btn primary" onclick="addNote()">Qaydni Saqlash</button>
-      <div id="notesList"></div>
-    </div>
-  </section>
-
-  <nav class="dock">
-    <button class="dock-btn" onclick="openWin('win-meditation')">🧘 Meditatsiya</button>
-    <button class="dock-btn" onclick="openWin('win-sounds')">🎧 Ovozlar</button>
-    <button class="dock-btn" onclick="openWin('win-breath')">🌬 Nafas</button>
-    <button class="dock-btn" onclick="openWin('win-timer')">⏳ Taymer</button>
-    <button class="dock-btn" onclick="openWin('win-notes')">📓 Qaydlar</button>
-  </nav>
+  </div>
   <script>
-    // Rang palitralari
-    const themeDots = document.querySelectorAll('.palette-dot');
-    themeDots.forEach(dot => {
-      dot.addEventListener('click', () => {
-        const theme = dot.dataset.setTheme;
-        document.body.setAttribute('data-theme', theme);
-        themeDots.forEach(d => d.classList.remove('active'));
-        dot.classList.add('active');
-        localStorage.setItem('omega7_theme', theme);
+    // Saqlangan ma'lumotlar (boshlang'ich balans = $0.00)
+    let balance = parseFloat(localStorage.getItem('cybertrade_balance_v2'));
+    if (isNaN(balance)) balance = 0;
+
+    let openPositions = JSON.parse(localStorage.getItem('cybertrade_open_v2') || '[]');
+    let historyList = JSON.parse(localStorage.getItem('cybertrade_history_v2') || '[]');
+    let leverage = 10;
+
+    const assets = {
+      BTC: { price: 88500, vol: 140, decimals: 2, candles: [] },
+      ETH: { price: 3250,  vol: 14,  decimals: 2, candles: [] },
+      TON: { price: 5.45,  vol: 0.08, decimals: 3, candles: [] }
+    };
+    let currentAsset = 'BTC';
+    let timeframeMs = 1000;
+
+    function initCandles(sym) {
+      const a = assets[sym];
+      a.candles = [];
+      let p = a.price;
+      for (let i = 0; i < 48; i++) {
+        const open = p;
+        const delta = (Math.random() - 0.49) * a.vol;
+        const close = Math.max(0.01, open + delta);
+        const high = Math.max(open, close) + Math.random() * a.vol * 0.45;
+        const low = Math.max(0.01, Math.min(open, close) - Math.random() * a.vol * 0.45);
+        a.candles.push({ open, high, low, close });
+        p = close;
+      }
+      a.price = p;
+    }
+    initCandles('BTC');
+    initCandles('ETH');
+    initCandles('TON');
+
+    function saveState() {
+      localStorage.setItem('cybertrade_balance_v2', balance.toFixed(2));
+      localStorage.setItem('cybertrade_open_v2', JSON.stringify(openPositions));
+      localStorage.setItem('cybertrade_history_v2', JSON.stringify(historyList));
+    }
+
+    function updateUI() {
+      const balStr = '$' + balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('topBalance').textContent = balStr;
+      document.getElementById('availLabel').textContent = 'Mavjud: ' + balStr;
+      document.getElementById('modalBalance').textContent = balStr;
+      document.getElementById('modalTrades').textContent = historyList.length;
+
+      const a = assets[currentAsset];
+      document.getElementById('chartPair').textContent = `${currentAsset}/USDT • Jonli demo grafik`;
+      document.getElementById('livePrice').textContent = '$' + a.price.toFixed(a.decimals);
+    }
+
+    // Profil va Promokod ('Yusuf')
+    function openProfile() {
+      document.getElementById('promoMsg').textContent = '';
+      document.getElementById('profileModal').classList.add('open');
+      updateUI();
+    }
+
+    function closeProfile() {
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promoInput').value.trim().toLowerCase();
+      const msg = document.getElementById('promoMsg');
+
+      if (code === 'yusuf') {
+        balance += 10000;
+        saveState();
+        updateUI();
+        document.getElementById('promoInput').value = '';
+        msg.className = 'status-msg text-green';
+        msg.textContent = 'Tabriklaymiz! Hisobingizga +$10,000.00 qo‘shildi 🎉';
+      } else {
+        msg.className = 'status-msg text-red';
+        msg.textContent = 'Noto‘g‘ri promokod!';
+      }
+    }
+
+    function resetBalance() {
+      balance = 0;
+      openPositions = [];
+      saveState();
+      updateUI();
+      renderPositions();
+      const msg = document.getElementById('promoMsg');
+      msg.className = 'status-msg';
+      msg.textContent = 'Balans $0.00 ga qaytarildi.';
+    }
+
+    // Aktiv va timeframe almashtirish
+    function switchAsset(sym) {
+      currentAsset = sym;
+      document.querySelectorAll('.asset-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.startsWith(sym));
       });
-    });
-
-    const savedTheme = localStorage.getItem('omega7_theme');
-    if (savedTheme) {
-      document.body.setAttribute('data-theme', savedTheme);
-      themeDots.forEach(d => d.classList.toggle('active', d.dataset.setTheme === savedTheme));
+      updateUI();
+      drawChart();
     }
 
-    function toggleZenMode(enable) {
-      document.body.classList.toggle('zen-mode', enable);
+    function setLev(val, btn) {
+      leverage = val;
+      document.getElementById('levLabel').textContent = val + 'x';
+      document.querySelectorAll('.lev-row .mini-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
     }
 
-    // Oyna boshqaruvi (ochish, yopish, yig'ish, sudrash)
-    let topZ = 25;
-    function bringToFront(win) {
-      topZ += 1;
-      win.style.zIndex = topZ;
+    function setPct(pct) {
+      document.getElementById('orderAmount').value = (balance * pct).toFixed(2);
     }
 
-    function openWin(id) {
-      const win = document.getElementById(id);
-      win.classList.remove('closed', 'minimized');
-      bringToFront(win);
-    }
-
-    function closeWin(id) {
-      document.getElementById(id).classList.add('closed');
-    }
-
-    function minimizeWin(id) {
-      document.getElementById(id).classList.toggle('minimized');
-    }
-
-    document.querySelectorAll('.window').forEach(win => {
-      win.addEventListener('mousedown', () => bringToFront(win));
-    });
-
-    let dragWin = null;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    document.querySelectorAll('.window-header').forEach(header => {
-      header.addEventListener('mousedown', (e) => {
-        if (e.target.classList.contains('win-btn')) return;
-        dragWin = document.getElementById(header.dataset.win);
-        bringToFront(dragWin);
-        const rect = dragWin.getBoundingClientRect();
-        dragWin.style.transform = 'none';
-        dragWin.style.left = rect.left + 'px';
-        dragWin.style.top = rect.top + 'px';
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
-      });
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!dragWin) return;
-      const maxX = window.innerWidth - dragWin.offsetWidth - 8;
-      const maxY = window.innerHeight - dragWin.offsetHeight - 8;
-      const x = Math.max(8, Math.min(maxX, e.clientX - offsetX));
-      const y = Math.max(8, Math.min(maxY, e.clientY - offsetY));
-      dragWin.style.left = x + 'px';
-      dragWin.style.top = y + 'px';
-    });
-
-    window.addEventListener('mouseup', () => {
-      dragWin = null;
-    });
-
-    // 3D Fibonacci Sfera: Sochilish -> Chetga urilib to'lqin -> Qayta yig'ilish
-    const canvas = document.getElementById('zen-canvas');
+    // Candlestick grafik chizish
+    const canvas = document.getElementById('chartCanvas');
     const ctx = canvas.getContext('2d');
-    let width = 0, height = 0, dpr = 1;
 
     function resizeCanvas() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * devicePixelRatio;
+      canvas.height = rect.height * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      drawChart();
     }
     window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
-    const PARTICLE_COUNT = 220;
-    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
-    const particles = [];
-    const ripples = [];
+    function drawChart() {
+      const w = canvas.getBoundingClientRect().width;
+      const h = canvas.getBoundingClientRect().height;
+      const a = assets[currentAsset];
+      const candles = a.candles;
 
-    function createParticle(i) {
-      const y = 1 - (i / (PARTICLE_COUNT - 1)) * 2;
-      const radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
-      const theta = goldenAngle * i;
-      const bx = Math.cos(theta) * radiusAtY;
-      const by = y;
-      const bz = Math.sin(theta) * radiusAtY;
+      ctx.clearRect(0, 0, w, h);
 
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 0.65 + Math.random() * 0.95;
-
-      return {
-        bx, by, bz,
-        x: width * 0.5,
-        y: height * 0.5,
-        z: bz * 120,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        size: 1.8 + Math.random() * 2.1,
-        trail: []
-      };
-    }
-
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(createParticle(i));
-    }
-
-    // Sikl: 0..1 -> sochilish va chetlardan qaytish, 1..2 -> sferaga yig'ilish
-    let cyclePhase = 0;
-    let breathScatterBoost = 0;
-
-    function triggerScatterBurst() {
-      breathScatterBoost = Math.min(1, breathScatterBoost + 0.55);
-      for (const p of particles) {
-        const a = Math.random() * Math.PI * 2;
-        const s = 1.4 + Math.random() * 1.6;
-        p.vx += Math.cos(a) * s;
-        p.vy += Math.sin(a) * s;
-      }
-    }
-
-    canvas.addEventListener('click', (e) => {
-      triggerScatterBurst();
-      ripples.push({
-        x: e.clientX,
-        y: e.clientY,
-        radius: 6,
-        maxRadius: 90,
-        alpha: 0.45
+      let min = Infinity, max = -Infinity;
+      candles.forEach(c => {
+        if (c.low < min) min = c.low;
+        if (c.high > max) max = c.high;
       });
-    });
+      const pad = (max - min) * 0.12 || 1;
+      min -= pad; max += pad;
 
-    function addEdgeRipple(x, y) {
-      ripples.push({
-        x, y,
-        radius: 4,
-        maxRadius: 68,
-        alpha: 0.55
-      });
-    }
+      const chartW = w - 64;
+      const chartH = h - 24;
+      const yOf = p => 12 + (1 - (p - min) / (max - min)) * chartH;
 
-    function getCssVar(name) {
-      return getComputedStyle(document.body).getPropertyValue(name).trim();
-    }
-
-    let rotY = 0;
-    function render3D() {
-      ctx.clearRect(0, 0, width, height);
-
-      // Sikl tezligi (uyquga mos sokin harakat)
-      cyclePhase = (cyclePhase + 0.0022) % 2;
-      const scattering = cyclePhase < 1.05;
-      rotY += 0.0035;
-
-      const baseRadius = Math.min(width, height) * 0.21;
-      const cx = width * 0.5;
-      const cy = height * 0.5;
-      const margin = 12;
-
-      const coreColor = getCssVar('--particle-core');
-      const trailColor = getCssVar('--particle-trail');
-      const rippleColor = getCssVar('--ripple-color');
-
-      for (const p of particles) {
-        // Aylanuvchi 3D sfera nuqtasi
-        const cosR = Math.cos(rotY);
-        const sinR = Math.sin(rotY);
-        const rx = p.bx * cosR - p.bz * sinR;
-        const rz = p.bx * sinR + p.bz * cosR;
-        const targetX = cx + rx * baseRadius;
-        const targetY = cy + p.by * baseRadius;
-
-        if (scattering || breathScatterBoost > 0.05) {
-          const pullStrength = breathScatterBoost > 0.05 ? 0.035 : 0.012;
-          p.x += p.vx * (1 + breathScatterBoost * 1.4);
-          p.y += p.vy * (1 + breathScatterBoost * 1.4);
-
-          // Markazdan tashqariga mayin itarish
-          const dx = p.x - cx;
-          const dy = p.y - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-          p.vx += (dx / dist) * pullStrength;
-          p.vy += (dy / dist) * pullStrength;
-
-          // Tezlikni cheklash
-          const spd = Math.hypot(p.vx, p.vy);
-          if (spd > 2.3) {
-            p.vx = (p.vx / spd) * 2.3;
-            p.vy = (p.vy / spd) * 2.3;
-          }
-
-          // Ekran chetlariga yumshoq urilib qaytish + to'lqin
-          if (p.x < margin) {
-            p.x = margin;
-            p.vx = Math.abs(p.vx) * 0.88;
-            addEdgeRipple(margin, p.y);
-          } else if (p.x > width - margin) {
-            p.x = width - margin;
-            p.vx = -Math.abs(p.vx) * 0.88;
-            addEdgeRipple(width - margin, p.y);
-          }
-
-          if (p.y < margin) {
-            p.y = margin;
-            p.vy = Math.abs(p.vy) * 0.88;
-            addEdgeRipple(p.x, margin);
-          } else if (p.y > height - margin) {
-            p.y = height - margin;
-            p.vy = -Math.abs(p.vy) * 0.88;
-            addEdgeRipple(p.x, height - margin);
-          }
-        } else {
-          // Sekin va silliq sfera shakliga yig'ilish
-          p.x += (targetX - p.x) * 0.022;
-          p.y += (targetY - p.y) * 0.022;
-          p.vx *= 0.92;
-          p.vy *= 0.92;
-        }
-
-        breathScatterBoost *= 0.96;
-
-        // Mayin iz (trail)
-        p.trail.push({ x: p.x, y: p.y });
-        if (p.trail.length > 7) p.trail.shift();
-
-        if (p.trail.length > 1) {
-          ctx.beginPath();
-          ctx.moveTo(p.trail[0].x, p.trail[0].y);
-          for (let k = 1; k < p.trail.length; k++) {
-            ctx.lineTo(p.trail[k].x, p.trail[k].y);
-          }
-          ctx.strokeStyle = trailColor;
-          ctx.lineWidth = p.size * 0.65;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-        }
-
-        // Zarracha nuqtasi
-        const depthScale = 0.75 + ((rz + 1) * 0.25);
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * depthScale, 0, Math.PI * 2);
-        ctx.fillStyle = coreColor;
-        ctx.globalAlpha = 0.55 + depthScale * 0.35;
-        ctx.fill();
-        ctx.globalAlpha = 1;
+      // To'r chiziqlari
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = 12 + (chartH / 4) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
+        const priceLabel = (max - ((max - min) / 4) * i).toFixed(a.decimals);
+        ctx.fillStyle = '#848e9c';
+        ctx.font = '11px sans-serif';
+        ctx.fillText(priceLabel, chartW + 6, y + 4);
       }
 
-      // Chetga urilganda paydo bo'ladigan to'lqinlar (ripples)
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const r = ripples[i];
-        r.radius += 1.15;
-        r.alpha *= 0.955;
+      // Shamchalar
+      const step = chartW / candles.length;
+      const bodyW = Math.max(3, step * 0.62);
 
+      candles.forEach((c, idx) => {
+        const x = idx * step + step * 0.5;
+        const isUp = c.close >= c.open;
+        const color = isUp ? '#0ecb81' : '#f6465d';
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+
+        // Pilik (wick)
         ctx.beginPath();
-        ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = rippleColor;
-        ctx.globalAlpha = Math.max(0, r.alpha);
-        ctx.lineWidth = 1.6;
+        ctx.moveTo(x, yOf(c.high));
+        ctx.lineTo(x, yOf(c.low));
         ctx.stroke();
-        ctx.globalAlpha = 1;
 
-        if (r.radius >= r.maxRadius || r.alpha < 0.02) {
-          ripples.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(render3D);
-    }
-    requestAnimationFrame(render3D);
-  </script>
-  <script>
-    // Web Audio API sintezator (tashqi fayllarsiz)
-    let audioCtx = null;
-    const soundNodes = {};
-
-    function initAudio() {
-      if (audioCtx) return;
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new AudioContext();
-
-      // 1. Yomg'ir (filtered pink/white noise)
-      const bufferSize = audioCtx.sampleRate * 2;
-      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = noiseBuffer.getChannelData(0);
-      let b0 = 0, b1 = 0, b2 = 0;
-      for (let i = 0; i < bufferSize; i++) {
-        const white = Math.random() * 2 - 1;
-        b0 = 0.99765 * b0 + white * 0.099046;
-        b1 = 0.96300 * b1 + white * 0.2965164;
-        b2 = 0.57000 * b2 + white * 1.0526913;
-        data[i] = (b0 + b1 + b2 + white * 0.1848) * 0.08;
-      }
-      const rainSrc = audioCtx.createBufferSource();
-      rainSrc.buffer = noiseBuffer;
-      rainSrc.loop = true;
-      const rainFilter = audioCtx.createBiquadFilter();
-      rainFilter.type = 'bandpass';
-      rainFilter.frequency.value = 1100;
-      const rainGain = audioCtx.createGain();
-      rainGain.gain.value = 0;
-      rainSrc.connect(rainFilter).connect(rainGain).connect(audioCtx.destination);
-      rainSrc.start();
-      soundNodes.rain = rainGain;
-
-      // 2. Dengiz to'lqinlari (sekin LFO bilan modulyatsiyalangan shovqin)
-      const oceanSrc = audioCtx.createBufferSource();
-      oceanSrc.buffer = noiseBuffer;
-      oceanSrc.loop = true;
-      const oceanFilter = audioCtx.createBiquadFilter();
-      oceanFilter.type = 'lowpass';
-      oceanFilter.frequency.value = 420;
-      const oceanGain = audioCtx.createGain();
-      oceanGain.gain.value = 0;
-      const lfo = audioCtx.createOscillator();
-      lfo.frequency.value = 0.12;
-      const lfoGain = audioCtx.createGain();
-      lfoGain.gain.value = 220;
-      lfo.connect(lfoGain).connect(oceanFilter.frequency);
-      oceanSrc.connect(oceanFilter).connect(oceanGain).connect(audioCtx.destination);
-      oceanSrc.start();
-      lfo.start();
-      soundNodes.ocean = oceanGain;
-
-      // 3. Kosmik dron
-      const droneGain = audioCtx.createGain();
-      droneGain.gain.value = 0;
-      [65.41, 98.0, 130.81].forEach(freq => {
-        const osc = audioCtx.createOscillator();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        const subGain = audioCtx.createGain();
-        subGain.gain.value = 0.06;
-        osc.connect(subGain).connect(droneGain);
-        osc.start();
+        // Tana (body)
+        const top = yOf(Math.max(c.open, c.close));
+        const bot = yOf(Math.min(c.open, c.close));
+        ctx.fillRect(x - bodyW / 2, top, bodyW, Math.max(2, bot - top));
       });
-      droneGain.connect(audioCtx.destination);
-      soundNodes.drone = droneGain;
 
-      // 4. 432 Hz garmoniya
-      const toneOsc = audioCtx.createOscillator();
-      toneOsc.type = 'sine';
-      toneOsc.frequency.value = 432;
-      const toneGain = audioCtx.createGain();
-      toneGain.gain.value = 0;
-      toneOsc.connect(toneGain).connect(audioCtx.destination);
-      toneOsc.start();
-      soundNodes.tone = toneGain;
+      // Joriy narx chizig'i
+      const ly = yOf(a.price);
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#f0b90b';
+      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(chartW, ly); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    // Jonli narx va shamcha yangilanishi
+    let tickTimer = null;
+    function startMarket() {
+      if (tickTimer) clearInterval(tickTimer);
+      tickTimer = setInterval(() => {
+        Object.keys(assets).forEach(sym => {
+          const a = assets[sym];
+          const open = a.price;
+          const delta = (Math.random() - 0.495) * a.vol;
+          const close = Math.max(0.01, open + delta);
+          const high = Math.max(open, close) + Math.random() * a.vol * 0.35;
+          const low = Math.max(0.01, Math.min(open, close) - Math.random() * a.vol * 0.35);
+          a.candles.push({ open, high, low, close });
+          if (a.candles.length > 48) a.candles.shift();
+          a.price = close;
+        });
+        updateUI();
+        drawChart();
+        renderPositions();
+      }, timeframeMs);
     }
 
-    function setSoundGain(key, val) {
-      initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const num = Number(val);
-      document.getElementById('val-' + key).textContent = num + '%';
-      if (soundNodes[key]) {
-        soundNodes[key].gain.setTargetAtTime((num / 100) * 0.45, audioCtx.currentTime, 0.08);
+    function setTimeframe(ms, btn) {
+      timeframeMs = ms;
+      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      startMarket();
+    }
+
+    // Pozitsiya ochish va yopish
+    function openPosition(side) {
+      const amount = parseFloat(document.getElementById('orderAmount').value);
+      const st = document.getElementById('orderStatus');
+
+      if (balance <= 0) {
+        st.className = 'status-msg text-red';
+        st.textContent = 'Balans $0.00! "Profil"ga kirib Yusuf promokodini kiriting.';
+        return;
       }
-    }
-
-    function muteAllSounds() {
-      ['rain', 'ocean', 'drone', 'tone'].forEach(k => {
-        const slider = document.querySelector(`#win-sounds input[oninput*="'${k}'"]`);
-        if (slider) {
-          slider.value = 0;
-          setSoundGain(k, 0);
-        }
-      });
-    }
-
-    function playGentleChime() {
-      if (!document.getElementById('meditationChime').checked) return;
-      initAudio();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(528, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.15);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.4);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 2.5);
-    }
-
-    // Meditatsiya moduli
-    const meditationScripts = {
-      body: {
-        minutes: 5,
-        cues: [
-          'Oyoq barmoqlaringiz va boldirlaringizdagi taranglikni qo‘yib yuboring.',
-          'Tizzalar, son va bel mushaklari asta yumshasin.',
-          'Yelka va bo‘yinni pastga tushiring, jag‘ni bo‘sh qo‘ying.',
-          'Butun tanangiz sokin va og‘irliksiz tuyulsin.'
-        ]
-      },
-      thoughts: {
-        minutes: 7,
-        cues: [
-          'Fikrlarni to‘xtatishga urinmang — ularni osmondagi bulutdek kuzating.',
-          'Har bir kelgan fikrga "shunchaki fikr" deb qarang va o‘tib ketishiga ruxsat bering.',
-          'Diqqatni nafasning kirib-chiqishiga qaytaring.',
-          'Ichki maydoningiz keng va tiniq bo‘lsin.'
-        ]
-      },
-      sleep: {
-        minutes: 10,
-        cues: [
-          'Kunduzgi barcha ishlar yakunlandi — hozir faqat dam olish vaqti.',
-          'Har nafas chiqarganda qovoqlaringiz yanada og‘irlashsin.',
-          'Tashqi shovqinlar uzoqlashib, sokinlik yaqinlashmoqda.',
-          'O‘zingizni xavfsiz va osoyishta holatga qo‘yib bering.'
-        ]
-      },
-      stillness: {
-        minutes: 4,
-        cues: [
-          '4 soniya sekin nafas oling...',
-          '4 soniya sokin ushlab turing...',
-          '6 soniya yumshoq nafas chiqaring...',
-          'Sokinlik ichida bir zum jim turing.'
-        ]
-      }
-    };
-
-    let medInterval = null;
-    let medRemaining = 0;
-
-    let medStats = JSON.parse(localStorage.getItem('omega7_medStats') || '{"count":0,"streak":0,"lastDay":""}');
-    function renderMedStats() {
-      document.getElementById('medCount').textContent = medStats.count;
-      document.getElementById('medStreak').textContent = medStats.streak;
-    }
-    renderMedStats();
-
-    function updateMeditationCue() {
-      const key = document.getElementById('meditationSession').value;
-      document.getElementById('meditationCue').textContent = meditationScripts[key].cues[0];
-    }
-    updateMeditationCue();
-
-    function toggleMeditation() {
-      const btn = document.getElementById('meditationToggleBtn');
-      const timerTxt = document.getElementById('meditationTimerText');
-
-      if (medInterval) {
-        clearInterval(medInterval);
-        medInterval = null;
-        btn.textContent = 'Meditatsiyani Boshlash';
-        timerTxt.textContent = 'To‘xtatildi';
+      if (isNaN(amount) || amount <= 0 || amount > balance) {
+        st.className = 'status-msg text-red';
+        st.textContent = 'To‘g‘ri summa kiriting!';
         return;
       }
 
-      const key = document.getElementById('meditationSession').value;
-      const script = meditationScripts[key];
-      medRemaining = script.minutes * 60;
-      const totalSec = medRemaining;
-      let lastCueIdx = -1;
-
-      playGentleChime();
-      btn.textContent = 'Seansni Yakunlash';
-
-      function tick() {
-        const mins = Math.floor(medRemaining / 60);
-        const secs = medRemaining % 60;
-        timerTxt.textContent = `Qolgan vaqt: ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-
-        const elapsed = totalSec - medRemaining;
-        const idx = Math.min(
-          script.cues.length - 1,
-          Math.floor((elapsed / totalSec) * script.cues.length)
-        );
-        if (idx !== lastCueIdx) {
-          lastCueIdx = idx;
-          document.getElementById('meditationCue').textContent = script.cues[idx];
-          if (idx > 0) playGentleChime();
-        }
-
-        if (medRemaining <= 0) {
-          clearInterval(medInterval);
-          medInterval = null;
-          btn.textContent = 'Meditatsiyani Boshlash';
-          timerTxt.textContent = 'Seans yakunlandi ✨';
-          playGentleChime();
-
-          const today = new Date().toISOString().slice(0, 10);
-          if (medStats.lastDay !== today) {
-            medStats.streak += 1;
-            medStats.lastDay = today;
-          }
-          medStats.count += 1;
-          localStorage.setItem('omega7_medStats', JSON.stringify(medStats));
-          renderMedStats();
-          return;
-        }
-        medRemaining -= 1;
-      }
-
-      tick();
-      medInterval = setInterval(tick, 1000);
+      balance -= amount;
+      openPositions.push({
+        id: Date.now(),
+        sym: currentAsset,
+        side,
+        entry: assets[currentAsset].price,
+        margin: amount,
+        lev: leverage
+      });
+      saveState();
+      updateUI();
+      renderPositions();
+      st.className = 'status-msg text-green';
+      st.textContent = `${currentAsset} ${side} pozitsiya ochildi!`;
     }
 
-    // Nafas mashqi (4-7-8) + 3D zarrachalar bilan uyg'unlik
-    let breathTimer = null;
-    function toggleBreathing() {
-      const btn = document.getElementById('breathBtn');
-      const circle = document.getElementById('breathCircle');
-
-      if (breathTimer) {
-        clearTimeout(breathTimer);
-        breathTimer = null;
-        btn.textContent = 'Mashqni Boshlash';
-        circle.textContent = 'Tayyor';
-        circle.style.transform = 'scale(1)';
-        return;
-      }
-
-      btn.textContent = 'To‘xtatish';
-
-      const steps = [
-        { label: 'Nafas oling (4s)', sec: 4, scale: 1.25, scatter: true },
-        { label: 'Ushlab turing (7s)', sec: 7, scale: 1.25, scatter: false },
-        { label: 'Chiqaring (8s)', sec: 8, scale: 0.85, scatter: false }
-      ];
-      let stepIdx = 0;
-
-      function runStep() {
-        const st = steps[stepIdx % steps.length];
-        circle.textContent = st.label;
-        circle.style.transform = `scale(${st.scale})`;
-        if (st.scatter) triggerScatterBurst();
-        stepIdx += 1;
-        breathTimer = setTimeout(runStep, st.sec * 1000);
-      }
-
-      runStep();
+    function calcPnl(pos) {
+      const cur = assets[pos.sym].price;
+      const pct = (cur - pos.entry) / pos.entry;
+      const dir = pos.side === 'LONG' ? 1 : -1;
+      return pos.margin * pos.lev * pct * dir;
     }
 
-    // Uyqu taymeri
-    let sleepInterval = null;
-    function startSleepTimer() {
-      stopSleepTimer();
-      const mins = Math.max(1, Number(document.getElementById('sleepMinutes').value) || 20);
-      let left = mins * 60;
-      const out = document.getElementById('sleepCountdown');
-
-      function update() {
-        const m = Math.floor(left / 60);
-        const s = left % 60;
-        out.textContent = `Qoldi: ${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        if (left <= 0) {
-          stopSleepTimer();
-          muteAllSounds();
-          toggleZenMode(true);
-          out.textContent = 'Uyqu vaqti boshlandi 🌙';
-        }
-        left -= 1;
-      }
-
-      update();
-      sleepInterval = setInterval(update, 1000);
+    function closePosition(id) {
+      const idx = openPositions.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      const pos = openPositions[idx];
+      const pnl = calcPnl(pos);
+      balance = Math.max(0, balance + pos.margin + pnl);
+      historyList.unshift({ sym: pos.sym, side: pos.side, pnl });
+      if (historyList.length > 20) historyList.pop();
+      openPositions.splice(idx, 1);
+      saveState();
+      updateUI();
+      renderPositions();
+      renderHistory();
     }
 
-    function stopSleepTimer() {
-      if (sleepInterval) {
-        clearInterval(sleepInterval);
-        sleepInterval = null;
-      }
-      document.getElementById('sleepCountdown').textContent = 'Faol emas';
-    }
-
-    // Tungi qaydlar
-    let notes = JSON.parse(localStorage.getItem('omega7_notes') || '[]');
-    function renderNotes() {
-      const list = document.getElementById('notesList');
-      list.innerHTML = '';
-      notes.forEach((n, idx) => {
-        const div = document.createElement('div');
-        div.className = 'note-item';
-        div.innerHTML = `<span>${n.replace(/</g, '&lt;')}</span><button class="note-del" onclick="deleteNote(${idx})">✕</button>`;
-        list.appendChild(div);
+    function renderPositions() {
+      const tbody = document.getElementById('openPosBody');
+      tbody.innerHTML = '';
+      openPositions.forEach(pos => {
+        const pnl = calcPnl(pos);
+        const cls = pnl >= 0 ? 'text-green' : 'text-red';
+        tbody.innerHTML += `
+          <tr>
+            <td>${pos.sym} (${pos.lev}x)</td>
+            <td class="${pos.side === 'LONG' ? 'text-green' : 'text-red'}">${pos.side}</td>
+            <td>$${pos.entry.toFixed(assets[pos.sym].decimals)}</td>
+            <td class="${cls}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</td>
+            <td><button class="close-pos-btn" onclick="closePosition(${pos.id})">Yopish</button></td>
+          </tr>`;
       });
     }
 
-    function addNote() {
-      const inp = document.getElementById('noteInput');
-      const txt = inp.value.trim();
-      if (!txt) return;
-      notes.unshift(txt);
-      localStorage.setItem('omega7_notes', JSON.stringify(notes));
-      inp.value = '';
-      renderNotes();
+    function renderHistory() {
+      const tbody = document.getElementById('historyBody');
+      tbody.innerHTML = '';
+      historyList.forEach(h => {
+        const cls = h.pnl >= 0 ? 'text-green' : 'text-red';
+        tbody.innerHTML += `
+          <tr>
+            <td>${h.sym}</td>
+            <td>${h.side}</td>
+            <td class="${cls}">${h.pnl >= 0 ? '+' : ''}$${h.pnl.toFixed(2)}</td>
+          </tr>`;
+      });
     }
 
-    function deleteNote(idx) {
-      notes.splice(idx, 1);
-      localStorage.setItem('omega7_notes', JSON.stringify(notes));
-      renderNotes();
-    }
-
-    renderNotes();
+    updateUI();
+    renderPositions();
+    renderHistory();
+    resizeCanvas();
+    startMarket();
   </script>
 </body>
 </html>
