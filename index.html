@@ -3,752 +3,1240 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBERTRADE // DEMO — Treyding Simulyator</title>
+  <title>CYBERTRADE // PRO — Futures & Spot Terminal</title>
   <style>
     :root {
-      --bg-main: #0b0e11;
-      --bg-card: #161a1e;
-      --bg-elevated: #1e2329;
-      --border: #2b3139;
-      --text: #eaecef;
-      --muted: #848e9c;
-      --green: #0ecb81;
-      --red: #f6465d;
-      --yellow: #f0b90b;
-      --accent: #38bdf8;
+      --bg-base: #0b0e11;
+      --bg-panel: #14181d;
+      --bg-card: #1a1f26;
+      --bg-hover: #232a34;
+      --line: #272e38;
+      --txt: #e6ebf1;
+      --muted: #7c8796;
+      --up: #0ecb81;
+      --down: #f6465d;
+      --gold: #f0b90b;
+      --cyan: #22d3ee;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--bg-main);
-      color: var(--text);
+      background: var(--bg-base);
+      color: var(--txt);
       font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      user-select: none;
     }
 
-    /* Yuqori panel */
+    /* Yuqori menyu va bozor paneli */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 10px 16px;
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--yellow);
-      font-size: 15px;
-    }
-
-    .brand span { color: var(--text); font-weight: 500; font-size: 12px; }
-
-    .asset-tabs {
+    .brand-box {
       display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+
+    .badge-perp {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(240, 185, 11, 0.14);
+      color: var(--gold);
+      border: 1px solid rgba(240, 185, 11, 0.3);
+    }
+
+    .pair-bar {
+      display: flex;
+      align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .asset-btn {
-      background: var(--bg-elevated);
+    .pair-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .pair-btn:hover { background: var(--bg-hover); color: var(--txt); }
+    .pair-btn.active {
+      color: var(--txt);
+      border-color: var(--gold);
+      background: rgba(240, 185, 11, 0.12);
+    }
+
+    .ticker-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item .lbl { font-size: 10.5px; color: var(--muted); display: block; }
+    .stat-item .val { font-size: 12.5px; font-weight: 700; }
+
+    .right-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wallet-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      padding: 6px 11px;
       border-radius: 8px;
       font-size: 12.5px;
+    }
+
+    .wallet-chip b { color: var(--up); }
+
+    .btn-acc {
+      background: var(--gold);
+      color: #0b0e11;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Asosiy terminal gridi */
+    .terminal-grid {
+      display: grid;
+      grid-template-columns: 1fr 250px 300px;
+      gap: 6px;
+      padding: 6px;
+      flex: 1;
+    }
+
+    @media (max-width: 1100px) {
+      .terminal-grid { grid-template-columns: 1fr 260px; }
+      .orderbook-col { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    }
+
+    @media (max-width: 760px) {
+      .terminal-grid { grid-template-columns: 1fr; }
+      .orderbook-col { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.015);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Grafik qismi */
+    .chart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tf-pills { display: flex; gap: 4px; }
+
+    .tf-pill {
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .asset-btn.active {
-      color: var(--text);
-      border-color: var(--yellow);
-      background: rgba(240, 185, 11, 0.12);
+    .tf-pill.active {
+      color: var(--gold);
+      border-color: rgba(240, 185, 11, 0.4);
+      background: rgba(240, 185, 11, 0.1);
     }
 
-    .top-right {
+    .ma-legend {
       display: flex;
-      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .balance-pill {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .balance-pill strong { color: var(--green); }
-
-    .profile-btn {
-      background: linear-gradient(135deg, var(--yellow), #f59e0b);
-      color: #0b0e11;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-
-    /* Asosiy setka */
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 10px;
-      padding: 10px;
-      flex: 1;
-    }
-
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .chart-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .price-big {
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .tf-group {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tf-btn {
-      background: var(--bg-elevated);
+      font-size: 11px;
       color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
     }
 
-    .tf-btn.active {
-      color: var(--yellow);
-      border-color: var(--yellow);
-    }
-
-    #chartCanvas {
+    #mainChart {
       width: 100%;
-      height: 360px;
+      height: 350px;
       display: block;
-      background: #0b0e11;
+      background: var(--bg-base);
       cursor: crosshair;
     }
 
+    /* Order Book va Trades */
+    .orderbook-col { display: flex; flex-direction: column; gap: 6px; }
+
+    .ob-list { padding: 6px 10px; font-family: monospace; font-size: 11.5px; }
+    .ob-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 2.5px 4px;
+      border-radius: 3px;
+      position: relative;
+    }
+    .ob-ask { color: var(--down); }
+    .ob-bid { color: var(--up); }
+    .ob-mid {
+      text-align: center;
+      padding: 6px;
+      margin: 4px 0;
+      border-top: 1px dashed var(--line);
+      border-bottom: 1px dashed var(--line);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
     /* Buyurtma paneli */
-    .order-panel { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-    .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .trade-box { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
 
-    input[type="number"], input[type="text"] {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
-      font-size: 13.5px;
-    }
-
-    .pct-row, .lev-row {
+    .mode-switch {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-card);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
     }
 
-    .mini-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
+    .mode-btn {
+      background: transparent;
+      border: none;
       color: var(--muted);
       padding: 6px;
-      border-radius: 7px;
+      border-radius: 6px;
       font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
     }
 
-    .mini-btn.active {
-      color: var(--text);
-      border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
+    .mode-btn.active { background: var(--bg-hover); color: var(--txt); }
+
+    .field-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
-    .trade-btns {
+    .inp {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--txt);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .inp:focus { outline: none; border-color: var(--gold); }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .chip-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 5px 0;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .tpsl-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .btn-buy {
-      background: var(--green);
-      color: #041b12;
-      border: none;
-      padding: 11px;
-      border-radius: 9px;
-      font-weight: 800;
-      cursor: pointer;
+    .info-summary {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11.5px;
     }
 
-    .btn-sell {
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 11px;
-      border-radius: 9px;
-      font-weight: 800;
-      cursor: pointer;
-    }
+    .info-line { display: flex; justify-content: space-between; color: var(--muted); }
+    .info-line span:last-child { color: var(--txt); font-weight: 600; }
 
-    .status-msg {
-      font-size: 12px;
-      min-height: 18px;
-      text-align: center;
-    }
-
-    /* Pastki jadval */
-    .bottom-section {
-      padding: 0 10px 14px;
+    .action-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
+      margin-top: 2px;
     }
 
-    @media (max-width: 900px) {
-      .bottom-section { grid-template-columns: 1fr; }
-    }
-
-    .table-wrap { padding: 12px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; }
-
-    .close-pos-btn {
-      background: var(--bg-elevated);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
+    .btn-long {
+      background: var(--up);
+      color: #051b12;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .text-green { color: var(--green); }
-    .text-red { color: var(--red); }
+    .btn-short {
+      background: var(--down);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-    /* Profil / Promokod modali */
-    .modal-backdrop {
+    .feedback { font-size: 11.5px; min-height: 16px; text-align: center; }
+
+    /* Pastki pozitsiyalar va tarix paneli */
+    .bottom-dock { padding: 0 6px 8px; }
+
+    .dock-tabs {
+      display: flex;
+      gap: 14px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dock-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding-bottom: 4px;
+    }
+
+    .dock-tab.active {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .tbl-box { padding: 8px 12px 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 6px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-size: 11px; }
+
+    .btn-close {
+      background: var(--bg-card);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .pos { color: var(--up); }
+    .neg { color: var(--down); }
+
+    /* Profil modal oynasi */
+    .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       align-items: center;
       justify-content: center;
-      z-index: 100;
-      padding: 16px;
+      z-index: 200;
+      padding: 14px;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .overlay.show { display: flex; }
 
-    .modal {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; }
 
-    .stats-grid {
+    .metric-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
-    .stat-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+    .metric {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 9px;
       padding: 10px;
     }
 
-    .stat-box .k { font-size: 11.5px; color: var(--muted); }
-    .stat-box .v { font-size: 15px; font-weight: 700; margin-top: 3px; }
+    .metric .t { font-size: 11px; color: var(--muted); }
+    .metric .n { font-size: 14.5px; font-weight: 700; margin-top: 3px; }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">CYBERTRADE <span>// DEMO</span></div>
-
-    <div class="asset-tabs">
-      <button class="asset-btn active" onclick="switchAsset('BTC')">BTC/USDT</button>
-      <button class="asset-btn" onclick="switchAsset('ETH')">ETH/USDT</button>
-      <button class="asset-btn" onclick="switchAsset('TON')">TON/USDT</button>
+    <div class="brand-box">
+      <div class="logo">CYBERTRADE // PRO</div>
+      <span class="badge-perp">FUTURES</span>
     </div>
 
-    <div class="top-right">
-      <div class="balance-pill">Balans: <strong id="topBalance">$0.00</strong></div>
-      <button class="profile-btn" onclick="openProfile()">👤 Profil / To‘ldirish</button>
+    <div class="pair-bar">
+      <button class="pair-btn active" onclick="selectPair('BTC', this)">BTC/USDT</button>
+      <button class="pair-btn" onclick="selectPair('ETH', this)">ETH/USDT</button>
+      <button class="pair-btn" onclick="selectPair('TON', this)">TON/USDT</button>
+      <button class="pair-btn" onclick="selectPair('SOL', this)">SOL/USDT</button>
+    </div>
+
+    <div class="ticker-stats">
+      <div class="stat-item">
+        <span class="lbl">Mark Narxi</span>
+        <span class="val" id="markPrice">$0.00</span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">24s O‘zgarish</span>
+        <span class="val pos" id="change24h">+0.00%</span>
+      </div>
+      <div class="stat-item">
+        <span class="lbl">24s Hajm</span>
+        <span class="val" id="vol24h">142.8M</span>
+      </div>
+    </div>
+
+    <div class="right-actions">
+      <div class="wallet-chip">Balans: <b id="topBal">$0.00</b></div>
+      <button class="btn-acc" onclick="openAccount()">Profil</button>
     </div>
   </header>
 
-  <main class="layout">
-    <section class="card">
-      <div class="chart-header">
-        <div>
-          <div style="font-size:12px;color:var(--muted);" id="chartPair">BTC/USDT • Jonli demo grafik</div>
-          <div class="price-big" id="livePrice">$0.00</div>
+  <main class="terminal-grid">
+    <!-- Markaziy grafik -->
+    <section class="panel">
+      <div class="chart-toolbar">
+        <div class="tf-pills">
+          <button class="tf-pill active" onclick="setTf(1000, this)">1s</button>
+          <button class="tf-pill" onclick="setTf(3000, this)">3s</button>
+          <button class="tf-pill" onclick="setTf(5000, this)">5s</button>
         </div>
-        <div class="tf-group">
-          <button class="tf-btn active" onclick="setTimeframe(1000, this)">1s</button>
-          <button class="tf-btn" onclick="setTimeframe(3000, this)">3s</button>
-          <button class="tf-btn" onclick="setTimeframe(5000, this)">5s</button>
+        <div class="ma-legend">
+          <span style="color:#f0b90b;">● MA(7)</span>
+          <span style="color:#22d3ee;">● MA(25)</span>
+          <span style="color:#7c8796;">▮ Vol</span>
         </div>
       </div>
-      <canvas id="chartCanvas"></canvas>
+      <canvas id="mainChart"></canvas>
     </section>
 
-    <aside class="card order-panel">
-      <div>
-        <div class="label"><span>Yelka (Leverage)</span><span id="levLabel">10x</span></div>
-        <div class="lev-row">
-          <button class="mini-btn" onclick="setLev(1, this)">1x</button>
-          <button class="mini-btn" onclick="setLev(5, this)">5x</button>
-          <button class="mini-btn active" onclick="setLev(10, this)">10x</button>
-          <button class="mini-btn" onclick="setLev(20, this)">20x</button>
+    <!-- Order Book -->
+    <section class="orderbook-col">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Order Book</span>
+          <span style="color:var(--muted);font-size:11px;">USDT</span>
         </div>
+        <div class="ob-list" id="asksBox"></div>
+        <div class="ob-mid" id="midSpread">$0.00</div>
+        <div class="ob-list" id="bidsBox"></div>
+      </div>
+    </section>
+
+    <!-- Buyurtma oynasi -->
+    <aside class="panel">
+      <div class="panel-head">
+        <span>Buyurtma</span>
+        <span id="pairBadge" style="color:var(--gold);">BTC/USDT</span>
       </div>
 
-      <div>
-        <div class="label"><span>Summa (USDT)</span><span id="availLabel">Mavjud: $0.00</span></div>
-        <input type="number" id="orderAmount" placeholder="Masalan: 100" min="1" />
-      </div>
+      <div class="trade-box">
+        <div class="mode-switch">
+          <button class="mode-btn active" id="modeMarket" onclick="setOrderMode('MARKET')">Market</button>
+          <button class="mode-btn" id="modeLimit" onclick="setOrderMode('LIMIT')">Limit</button>
+        </div>
 
-      <div class="pct-row">
-        <button class="mini-btn" onclick="setPct(0.25)">25%</button>
-        <button class="mini-btn" onclick="setPct(0.50)">50%</button>
-        <button class="mini-btn" onclick="setPct(0.75)">75%</button>
-        <button class="mini-btn" onclick="setPct(1.00)">100%</button>
-      </div>
+        <div id="limitPriceWrap" style="display:none;">
+          <div class="field-lbl"><span>Limit narxi (USDT)</span></div>
+          <input type="number" class="inp" id="limitPriceInput" step="any" placeholder="Kirish narxi" />
+        </div>
 
-      <div class="trade-btns">
-        <button class="btn-buy" onclick="openPosition('LONG')">Sotib olish (Long)</button>
-        <button class="btn-sell" onclick="openPosition('SHORT')">Sotish (Short)</button>
-      </div>
+        <div>
+          <div class="field-lbl">
+            <span>Yelka</span>
+            <span id="levText" style="color:var(--gold);">10x</span>
+          </div>
+          <div class="grid-4" id="levGroup">
+            <button class="chip-btn" onclick="setLeverage(1, this)">1x</button>
+            <button class="chip-btn" onclick="setLeverage(5, this)">5x</button>
+            <button class="chip-btn active" onclick="setLeverage(10, this)">10x</button>
+            <button class="chip-btn" onclick="setLeverage(20, this)">20x</button>
+          </div>
+        </div>
 
-      <div class="status-msg" id="orderStatus"></div>
+        <div>
+          <div class="field-lbl">
+            <span>Marja (USDT)</span>
+            <span id="availBalText">Mavjud: $0.00</span>
+          </div>
+          <input type="number" class="inp" id="marginInput" placeholder="0.00" min="0" step="any" oninput="updateOrderPreview()" />
+        </div>
+
+        <div class="grid-4">
+          <button class="chip-btn" onclick="applyPct(0.25)">25%</button>
+          <button class="chip-btn" onclick="applyPct(0.50)">50%</button>
+          <button class="chip-btn" onclick="applyPct(0.75)">75%</button>
+          <button class="chip-btn" onclick="applyPct(1.00)">100%</button>
+        </div>
+
+        <div class="tpsl-row">
+          <div>
+            <div class="field-lbl"><span>Take Profit ($)</span></div>
+            <input type="number" class="inp" id="tpInput" placeholder="Ixtiyoriy" step="any" />
+          </div>
+          <div>
+            <div class="field-lbl"><span>Stop Loss ($)</span></div>
+            <input type="number" class="inp" id="slInput" placeholder="Ixtiyoriy" step="any" />
+          </div>
+        </div>
+
+        <div class="info-summary">
+          <div class="info-line"><span>Hajm (Pozitsiya)</span><span id="estSize">$0.00</span></div>
+          <div class="info-line"><span>Taxminiy Liq.</span><span id="estLiq">—</span></div>
+        </div>
+
+        <div class="action-pair">
+          <button class="btn-long" onclick="submitOrder('LONG')">Long / Buy</button>
+          <button class="btn-short" onclick="submitOrder('SHORT')">Short / Sell</button>
+        </div>
+
+        <div class="feedback" id="tradeFeedback"></div>
+      </div>
     </aside>
   </main>
 
-  <section class="bottom-section">
-    <div class="card table-wrap">
-      <h4 style="margin-bottom:8px;font-size:13.5px;">Ochiq pozitsiyalar</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Aktiv</th>
-            <th>Turi</th>
-            <th>Kirish</th>
-            <th>PnL</th>
-            <th>Amal</th>
-          </tr>
-        </thead>
-        <tbody id="openPosBody"></tbody>
-      </table>
-    </div>
+  <section class="bottom-dock">
+    <div class="panel">
+      <div class="dock-tabs">
+        <button class="dock-tab active" onclick="switchDock('positions', this)">Ochiq pozitsiyalar</button>
+        <button class="dock-tab" onclick="switchDock('history', this)">Buyurtmalar tarixi</button>
+        <button class="dock-tab" onclick="switchDock('markets', this)">Bozor juftliklari</button>
+      </div>
 
-    <div class="card table-wrap">
-      <h4 style="margin-bottom:8px;font-size:13.5px;">Bitimlar tarixi</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Aktiv</th>
-            <th>Turi</th>
-            <th>Natija (PnL)</th>
-          </tr>
-        </thead>
-        <tbody id="historyBody"></tbody>
-      </table>
+      <div class="tbl-box" id="dockPositions">
+        <table>
+          <thead>
+            <tr>
+              <th>Juftlik</th>
+              <th>Yo‘nalish</th>
+              <th>Marja</th>
+              <th>Kirish</th>
+              <th>TP / SL</th>
+              <th>Unrealized PnL</th>
+              <th>Amal</th>
+            </tr>
+          </thead>
+          <tbody id="posTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="tbl-box" id="dockHistory" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Juftlik</th>
+              <th>Yo‘nalish</th>
+              <th>Kirish</th>
+              <th>Chiqish</th>
+              <th>Realized PnL</th>
+            </tr>
+          </thead>
+          <tbody id="histTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="tbl-box" id="dockMarkets" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Juftlik</th>
+              <th>Oxirgi narx</th>
+              <th>24s O‘zgarish</th>
+              <th>24s Hajm</th>
+            </tr>
+          </thead>
+          <tbody id="mktTbody"></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
   <!-- Profil va Promokod oynasi -->
-  <div class="modal-backdrop" id="profileModal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 style="font-size:16px;">👤 Profil va Hisobni to‘ldirish</h3>
-        <button class="mini-btn" onclick="closeProfile()">✕</button>
+  <div class="overlay" id="accOverlay">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 style="font-size:15px;">Hisob va Balans</h3>
+        <button class="chip-btn" style="padding:4px 9px;" onclick="closeAccount()">✕</button>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-box">
-          <div class="k">Virtual balans</div>
-          <div class="v text-green" id="modalBalance">$0.00</div>
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="t">Joriy balans</div>
+          <div class="n pos" id="accBal">$0.00</div>
         </div>
-        <div class="stat-box">
-          <div class="k">Jami bitimlar</div>
-          <div class="v" id="modalTrades">0</div>
+        <div class="metric">
+          <div class="t">Yopilgan bitimlar</div>
+          <div class="n" id="accCount">0</div>
         </div>
       </div>
 
       <div>
-        <div class="label"><span>Promokod orqali pul olish</span></div>
-        <input type="text" id="promoInput" placeholder="Promokodni kiriting..." />
-        <button class="profile-btn" style="width:100%;margin-top:8px;padding:10px;" onclick="applyPromo()">
-          Promokodni faollashtirish (+$10,000)
+        <div class="field-lbl"><span>Promokod</span></div>
+        <input type="text" class="inp" id="promoCodeInp" placeholder="Kodni kiriting" />
+        <button class="btn-acc" style="width:100%;margin-top:8px;padding:9px;" onclick="redeemPromo()">
+          Faollashtirish
         </button>
-        <div class="status-msg" id="promoMsg" style="margin-top:6px;"></div>
+        <div class="feedback" id="promoFeedback" style="margin-top:6px;"></div>
       </div>
 
-      <button class="mini-btn" style="width:100%;color:var(--red);border-color:rgba(246,70,93,0.4);" onclick="resetBalance()">
-        Balansni $0.00 ga qaytarish
+      <button class="chip-btn" style="width:100%;padding:8px;color:var(--down);border-color:rgba(246,70,93,0.35);" onclick="resetAccount()">
+        Balansni nolga tushirish
       </button>
     </div>
   </div>
   <script>
-    // Saqlangan ma'lumotlar (boshlang'ich balans = $0.00)
-    let balance = parseFloat(localStorage.getItem('cybertrade_balance_v2'));
+    let balance = parseFloat(localStorage.getItem('ct_pro_bal_v1'));
     if (isNaN(balance)) balance = 0;
 
-    let openPositions = JSON.parse(localStorage.getItem('cybertrade_open_v2') || '[]');
-    let historyList = JSON.parse(localStorage.getItem('cybertrade_history_v2') || '[]');
+    let positions = JSON.parse(localStorage.getItem('ct_pro_pos_v1') || '[]');
+    let historyLog = JSON.parse(localStorage.getItem('ct_pro_hist_v1') || '[]');
+
+    let activePair = 'BTC';
     let leverage = 10;
+    let orderMode = 'MARKET';
+    let tfMs = 1000;
+    let hoverPos = null;
 
-    const assets = {
-      BTC: { price: 88500, vol: 140, decimals: 2, candles: [] },
-      ETH: { price: 3250,  vol: 14,  decimals: 2, candles: [] },
-      TON: { price: 5.45,  vol: 0.08, decimals: 3, candles: [] }
+    const marketData = {
+      BTC: { price: 89240.50, chg: 2.84, vol: '1.42B', step: 155, dec: 2, candles: [] },
+      ETH: { price: 3310.20,  chg: 1.62, vol: '684M',  step: 14,  dec: 2, candles: [] },
+      TON: { price: 5.640,   chg: 4.15, vol: '192M',  step: 0.08,dec: 3, candles: [] },
+      SOL: { price: 194.80,  chg: -0.94,vol: '518M',  step: 1.9, dec: 2, candles: [] }
     };
-    let currentAsset = 'BTC';
-    let timeframeMs = 1000;
 
-    function initCandles(sym) {
-      const a = assets[sym];
-      a.candles = [];
-      let p = a.price;
-      for (let i = 0; i < 48; i++) {
+    function seedSeries(sym) {
+      const m = marketData[sym];
+      m.candles = [];
+      let p = m.price;
+      for (let i = 0; i < 56; i++) {
         const open = p;
-        const delta = (Math.random() - 0.49) * a.vol;
-        const close = Math.max(0.01, open + delta);
-        const high = Math.max(open, close) + Math.random() * a.vol * 0.45;
-        const low = Math.max(0.01, Math.min(open, close) - Math.random() * a.vol * 0.45);
-        a.candles.push({ open, high, low, close });
+        const move = (Math.random() - 0.49) * m.step;
+        const close = Math.max(0.01, open + move);
+        const high = Math.max(open, close) + Math.random() * m.step * 0.45;
+        const low = Math.max(0.01, Math.min(open, close) - Math.random() * m.step * 0.45);
+        const volume = Math.round(120 + Math.random() * 880);
+        m.candles.push({ open, high, low, close, volume });
         p = close;
       }
-      a.price = p;
-    }
-    initCandles('BTC');
-    initCandles('ETH');
-    initCandles('TON');
-
-    function saveState() {
-      localStorage.setItem('cybertrade_balance_v2', balance.toFixed(2));
-      localStorage.setItem('cybertrade_open_v2', JSON.stringify(openPositions));
-      localStorage.setItem('cybertrade_history_v2', JSON.stringify(historyList));
+      m.price = p;
     }
 
-    function updateUI() {
-      const balStr = '$' + balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('topBalance').textContent = balStr;
-      document.getElementById('availLabel').textContent = 'Mavjud: ' + balStr;
-      document.getElementById('modalBalance').textContent = balStr;
-      document.getElementById('modalTrades').textContent = historyList.length;
+    Object.keys(marketData).forEach(seedSeries);
 
-      const a = assets[currentAsset];
-      document.getElementById('chartPair').textContent = `${currentAsset}/USDT • Jonli demo grafik`;
-      document.getElementById('livePrice').textContent = '$' + a.price.toFixed(a.decimals);
+    function persist() {
+      localStorage.setItem('ct_pro_bal_v1', balance.toFixed(2));
+      localStorage.setItem('ct_pro_pos_v1', JSON.stringify(positions));
+      localStorage.setItem('ct_pro_hist_v1', JSON.stringify(historyLog));
     }
 
-    // Profil va Promokod ('Yusuf')
-    function openProfile() {
-      document.getElementById('promoMsg').textContent = '';
-      document.getElementById('profileModal').classList.add('open');
-      updateUI();
+    function fmtMoney(v) {
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function closeProfile() {
-      document.getElementById('profileModal').classList.remove('open');
+    // Promokodni ochiq matnsiz tekshirish (DJB2 hash)
+    function digestCode(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = ((h << 5) + h) + str.charCodeAt(i);
+        h = h & 0xffffffff;
+      }
+      return (h >>> 0).toString(16);
     }
 
-    function applyPromo() {
-      const code = document.getElementById('promoInput').value.trim().toLowerCase();
-      const msg = document.getElementById('promoMsg');
+    function openAccount() {
+      document.getElementById('promoFeedback').textContent = '';
+      document.getElementById('accOverlay').classList.add('show');
+      syncHeaderAndAccount();
+    }
 
-      if (code === 'yusuf') {
+    function closeAccount() {
+      document.getElementById('accOverlay').classList.remove('show');
+    }
+
+    function redeemPromo() {
+      const raw = document.getElementById('promoCodeInp').value.trim().toLowerCase();
+      const fb = document.getElementById('promoFeedback');
+      const expected = '0c8a8797';
+
+      if (digestCode(raw) === expected) {
         balance += 10000;
-        saveState();
-        updateUI();
-        document.getElementById('promoInput').value = '';
-        msg.className = 'status-msg text-green';
-        msg.textContent = 'Tabriklaymiz! Hisobingizga +$10,000.00 qo‘shildi 🎉';
+        persist();
+        syncHeaderAndAccount();
+        updateOrderPreview();
+        document.getElementById('promoCodeInp').value = '';
+        fb.className = 'feedback pos';
+        fb.textContent = 'Balans +$10,000.00 ga to‘ldirildi.';
       } else {
-        msg.className = 'status-msg text-red';
-        msg.textContent = 'Noto‘g‘ri promokod!';
+        fb.className = 'feedback neg';
+        fb.textContent = 'Kod noto‘g‘ri.';
       }
     }
 
-    function resetBalance() {
+    function resetAccount() {
       balance = 0;
-      openPositions = [];
-      saveState();
-      updateUI();
+      positions = [];
+      persist();
+      syncHeaderAndAccount();
+      updateOrderPreview();
       renderPositions();
-      const msg = document.getElementById('promoMsg');
-      msg.className = 'status-msg';
-      msg.textContent = 'Balans $0.00 ga qaytarildi.';
+      const fb = document.getElementById('promoFeedback');
+      fb.className = 'feedback';
+      fb.textContent = 'Balans $0.00 qilib tiklandi.';
     }
 
-    // Aktiv va timeframe almashtirish
-    function switchAsset(sym) {
-      currentAsset = sym;
-      document.querySelectorAll('.asset-btn').forEach(b => {
-        b.classList.toggle('active', b.textContent.startsWith(sym));
-      });
-      updateUI();
-      drawChart();
+    function syncHeaderAndAccount() {
+      const m = marketData[activePair];
+      const balText = fmtMoney(balance);
+
+      document.getElementById('topBal').textContent = balText;
+      document.getElementById('availBalText').textContent = 'Mavjud: ' + balText;
+      document.getElementById('accBal').textContent = balText;
+      document.getElementById('accCount').textContent = historyLog.length;
+
+      document.getElementById('pairBadge').textContent = activePair + '/USDT';
+      document.getElementById('markPrice').textContent = '$' + m.price.toFixed(m.dec);
+      document.getElementById('markPrice').className = 'val ' + (m.chg >= 0 ? 'pos' : 'neg');
+
+      const chgEl = document.getElementById('change24h');
+      chgEl.textContent = (m.chg >= 0 ? '+' : '') + m.chg.toFixed(2) + '%';
+      chgEl.className = 'val ' + (m.chg >= 0 ? 'pos' : 'neg');
+
+      document.getElementById('vol24h').textContent = m.vol;
     }
 
-    function setLev(val, btn) {
-      leverage = val;
-      document.getElementById('levLabel').textContent = val + 'x';
-      document.querySelectorAll('.lev-row .mini-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-    }
+    // Order Book yangilash
+    function renderOrderBook() {
+      const m = marketData[activePair];
+      const asksEl = document.getElementById('asksBox');
+      const bidsEl = document.getElementById('bidsBox');
+      const midEl = document.getElementById('midSpread');
 
-    function setPct(pct) {
-      document.getElementById('orderAmount').value = (balance * pct).toFixed(2);
-    }
+      let asksHtml = '';
+      let bidsHtml = '';
+      const step = m.step * 0.08;
 
-    // Candlestick grafik chizish
-    const canvas = document.getElementById('chartCanvas');
-    const ctx = canvas.getContext('2d');
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * devicePixelRatio;
-      canvas.height = rect.height * devicePixelRatio;
-      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-      drawChart();
-    }
-    window.addEventListener('resize', resizeCanvas);
-
-    function drawChart() {
-      const w = canvas.getBoundingClientRect().width;
-      const h = canvas.getBoundingClientRect().height;
-      const a = assets[currentAsset];
-      const candles = a.candles;
-
-      ctx.clearRect(0, 0, w, h);
-
-      let min = Infinity, max = -Infinity;
-      candles.forEach(c => {
-        if (c.low < min) min = c.low;
-        if (c.high > max) max = c.high;
-      });
-      const pad = (max - min) * 0.12 || 1;
-      min -= pad; max += pad;
-
-      const chartW = w - 64;
-      const chartH = h - 24;
-      const yOf = p => 12 + (1 - (p - min) / (max - min)) * chartH;
-
-      // To'r chiziqlari
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 1;
-      for (let i = 0; i <= 4; i++) {
-        const y = 12 + (chartH / 4) * i;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(chartW, y); ctx.stroke();
-        const priceLabel = (max - ((max - min) / 4) * i).toFixed(a.decimals);
-        ctx.fillStyle = '#848e9c';
-        ctx.font = '11px sans-serif';
-        ctx.fillText(priceLabel, chartW + 6, y + 4);
+      for (let i = 6; i >= 1; i--) {
+        const p = (m.price + i * step).toFixed(m.dec);
+        const sz = (Math.random() * 4.5 + 0.1).toFixed(2);
+        asksHtml += `<div class="ob-row ob-ask"><span>${p}</span><span>${sz}</span></div>`;
       }
+
+      for (let i = 1; i <= 6; i++) {
+        const p = Math.max(0.001, m.price - i * step).toFixed(m.dec);
+        const sz = (Math.random() * 4.5 + 0.1).toFixed(2);
+        bidsHtml += `<div class="ob-row ob-bid"><span>${p}</span><span>${sz}</span></div>`;
+      }
+
+      asksEl.innerHTML = asksHtml;
+      bidsEl.innerHTML = bidsHtml;
+      midEl.textContent = '$' + m.price.toFixed(m.dec);
+      midEl.className = 'ob-mid ' + (m.chg >= 0 ? 'pos' : 'neg');
+    }
+
+    // MA hisoblash
+    function calcMA(candles, period) {
+      return candles.map((_, idx) => {
+        if (idx + 1 < period) return null;
+        let sum = 0;
+        for (let j = idx - period + 1; j <= idx; j++) sum += candles[j].close;
+        return sum / period;
+      });
+    }
+
+    // Asosiy grafik + Hajm + MA + Crosshair
+    const chartCanvas = document.getElementById('mainChart');
+    const cctx = chartCanvas.getContext('2d');
+
+    function fitChart() {
+      const r = chartCanvas.getBoundingClientRect();
+      chartCanvas.width = r.width * devicePixelRatio;
+      chartCanvas.height = r.height * devicePixelRatio;
+      cctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+      drawTerminalChart();
+    }
+
+    window.addEventListener('resize', fitChart);
+
+    chartCanvas.addEventListener('mousemove', e => {
+      const r = chartCanvas.getBoundingClientRect();
+      hoverPos = { x: e.clientX - r.left, y: e.clientY - r.top };
+      drawTerminalChart();
+    });
+
+    chartCanvas.addEventListener('mouseleave', () => {
+      hoverPos = null;
+      drawTerminalChart();
+    });
+
+    function drawTerminalChart() {
+      const w = chartCanvas.getBoundingClientRect().width;
+      const h = chartCanvas.getBoundingClientRect().height;
+      const m = marketData[activePair];
+      const candles = m.candles;
+
+      cctx.clearRect(0, 0, w, h);
+
+      let lo = Infinity, hi = -Infinity, maxVol = 1;
+      candles.forEach(c => {
+        if (c.low < lo) lo = c.low;
+        if (c.high > hi) hi = c.high;
+        if (c.volume > maxVol) maxVol = c.volume;
+      });
+      const pad = (hi - lo) * 0.14 || 1;
+      lo -= pad;
+      hi += pad;
+
+      const rightAxisW = 68;
+      const plotW = w - rightAxisW;
+      const volH = 54;
+      const priceH = h - volH - 18;
+
+      const yPrice = v => 10 + (1 - (v - lo) / (hi - lo)) * priceH;
+
+      // Gorizontal grid va narx shkalasi
+      cctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      cctx.lineWidth = 1;
+      cctx.font = '11px monospace';
+      for (let i = 0; i <= 4; i++) {
+        const y = 10 + (priceH / 4) * i;
+        cctx.beginPath(); cctx.moveTo(0, y); cctx.lineTo(plotW, y); cctx.stroke();
+        const val = (hi - ((hi - lo) / 4) * i).toFixed(m.dec);
+        cctx.fillStyle = '#7c8796';
+        cctx.fillText(val, plotW + 6, y + 4);
+      }
+
+      const slot = plotW / candles.length;
+      const candleW = Math.max(3, slot * 0.62);
+
+      // Volume ustunchalari
+      candles.forEach((c, idx) => {
+        const x = idx * slot + (slot - candleW) / 2;
+        const barH = (c.volume / maxVol) * (volH - 6);
+        const up = c.close >= c.open;
+        cctx.fillStyle = up ? 'rgba(14,203,129,0.22)' : 'rgba(246,70,93,0.22)';
+        cctx.fillRect(x, priceH + volH - barH + 10, candleW, barH);
+      });
 
       // Shamchalar
-      const step = chartW / candles.length;
-      const bodyW = Math.max(3, step * 0.62);
-
       candles.forEach((c, idx) => {
-        const x = idx * step + step * 0.5;
-        const isUp = c.close >= c.open;
-        const color = isUp ? '#0ecb81' : '#f6465d';
+        const cx = idx * slot + slot / 2;
+        const up = c.close >= c.open;
+        const col = up ? '#0ecb81' : '#f6465d';
+        cctx.strokeStyle = col;
+        cctx.fillStyle = col;
 
-        ctx.strokeStyle = color;
-        ctx.fillStyle = color;
+        cctx.beginPath();
+        cctx.moveTo(cx, yPrice(c.high));
+        cctx.lineTo(cx, yPrice(c.low));
+        cctx.stroke();
 
-        // Pilik (wick)
-        ctx.beginPath();
-        ctx.moveTo(x, yOf(c.high));
-        ctx.lineTo(x, yOf(c.low));
-        ctx.stroke();
-
-        // Tana (body)
-        const top = yOf(Math.max(c.open, c.close));
-        const bot = yOf(Math.min(c.open, c.close));
-        ctx.fillRect(x - bodyW / 2, top, bodyW, Math.max(2, bot - top));
+        const topY = yPrice(Math.max(c.open, c.close));
+        const botY = yPrice(Math.min(c.open, c.close));
+        cctx.fillRect(cx - candleW / 2, topY, candleW, Math.max(2, botY - topY));
       });
+
+      // MA(7) va MA(25) chiziqlari
+      function drawLine(arr, color) {
+        cctx.strokeStyle = color;
+        cctx.lineWidth = 1.4;
+        cctx.beginPath();
+        let started = false;
+        arr.forEach((val, idx) => {
+          if (val === null) return;
+          const x = idx * slot + slot / 2;
+          const y = yPrice(val);
+          if (!started) { cctx.moveTo(x, y); started = true; }
+          else cctx.lineTo(x, y);
+        });
+        cctx.stroke();
+      }
+
+      drawLine(calcMA(candles, 7), '#f0b90b');
+      drawLine(calcMA(candles, 25), '#22d3ee');
 
       // Joriy narx chizig'i
-      const ly = yOf(a.price);
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = '#f0b90b';
-      ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(chartW, ly); ctx.stroke();
-      ctx.setLineDash([]);
+      const curY = yPrice(m.price);
+      cctx.setLineDash([4, 3]);
+      cctx.strokeStyle = '#f0b90b';
+      cctx.beginPath(); cctx.moveTo(0, curY); cctx.lineTo(plotW, curY); cctx.stroke();
+      cctx.setLineDash([]);
+
+      cctx.fillStyle = '#f0b90b';
+      cctx.fillRect(plotW, curY - 9, rightAxisW, 18);
+      cctx.fillStyle = '#0b0e11';
+      cctx.font = 'bold 10.5px monospace';
+      cctx.fillText(m.price.toFixed(m.dec), plotW + 5, curY + 3.5);
+
+      // Crosshair
+      if (hoverPos && hoverPos.x < plotW && hoverPos.y < priceH + 10) {
+        cctx.setLineDash([3, 3]);
+        cctx.strokeStyle = 'rgba(230,235,241,0.35)';
+        cctx.beginPath();
+        cctx.moveTo(hoverPos.x, 0); cctx.lineTo(hoverPos.x, priceH + volH + 10);
+        cctx.moveTo(0, hoverPos.y); cctx.lineTo(plotW, hoverPos.y);
+        cctx.stroke();
+        cctx.setLineDash([]);
+
+        const hoverPrice = (hi - ((hoverPos.y - 10) / priceH) * (hi - lo)).toFixed(m.dec);
+        cctx.fillStyle = '#232a34';
+        cctx.fillRect(plotW, hoverPos.y - 9, rightAxisW, 18);
+        cctx.fillStyle = '#e6ebf1';
+        cctx.font = '10.5px monospace';
+        cctx.fillText(hoverPrice, plotW + 5, hoverPos.y + 3.5);
+      }
     }
-    // Jonli narx va shamcha yangilanishi
-    let tickTimer = null;
-    function startMarket() {
-      if (tickTimer) clearInterval(tickTimer);
-      tickTimer = setInterval(() => {
-        Object.keys(assets).forEach(sym => {
-          const a = assets[sym];
-          const open = a.price;
-          const delta = (Math.random() - 0.495) * a.vol;
-          const close = Math.max(0.01, open + delta);
-          const high = Math.max(open, close) + Math.random() * a.vol * 0.35;
-          const low = Math.max(0.01, Math.min(open, close) - Math.random() * a.vol * 0.35);
-          a.candles.push({ open, high, low, close });
-          if (a.candles.length > 48) a.candles.shift();
-          a.price = close;
-        });
-        updateUI();
-        drawChart();
-        renderPositions();
-      }, timeframeMs);
+  </script>
+    function selectPair(sym, btn) {
+      activePair = sym;
+      document.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      syncHeaderAndAccount();
+      renderOrderBook();
+      drawTerminalChart();
+      updateOrderPreview();
     }
 
-    function setTimeframe(ms, btn) {
-      timeframeMs = ms;
-      document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      startMarket();
+    function setTf(ms, btn) {
+      tfMs = ms;
+      document.querySelectorAll('.tf-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      startFeed();
     }
 
-    // Pozitsiya ochish va yopish
-    function openPosition(side) {
-      const amount = parseFloat(document.getElementById('orderAmount').value);
-      const st = document.getElementById('orderStatus');
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.getElementById('modeMarket').classList.toggle('active', mode === 'MARKET');
+      document.getElementById('modeLimit').classList.toggle('active', mode === 'LIMIT');
+      document.getElementById('limitPriceWrap').style.display = mode === 'LIMIT' ? 'block' : 'none';
+      if (mode === 'LIMIT') {
+        document.getElementById('limitPriceInput').value = marketData[activePair].price.toFixed(marketData[activePair].dec);
+      }
+      updateOrderPreview();
+    }
+
+    function setLeverage(lev, btn) {
+      leverage = lev;
+      document.getElementById('levText').textContent = lev + 'x';
+      document.querySelectorAll('#levGroup .chip-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateOrderPreview();
+    }
+
+    function applyPct(pct) {
+      document.getElementById('marginInput').value = (balance * pct).toFixed(2);
+      updateOrderPreview();
+    }
+
+    function updateOrderPreview() {
+      const margin = parseFloat(document.getElementById('marginInput').value) || 0;
+      const entry = orderMode === 'LIMIT'
+        ? (parseFloat(document.getElementById('limitPriceInput').value) || marketData[activePair].price)
+        : marketData[activePair].price;
+
+      const size = margin * leverage;
+      document.getElementById('estSize').textContent = fmtMoney(size);
+
+      if (margin > 0 && entry > 0) {
+        // Taxminiy likvidatsiya narxi (soddalashtirilgan formula)
+        const moveRatio = 0.85 / leverage;
+        document.getElementById('estLiq').textContent = '$' + Math.max(0.001, entry * (1 - moveRatio)).toFixed(marketData[activePair].dec);
+      } else {
+        document.getElementById('estLiq').textContent = '—';
+      }
+    }
+
+    function submitOrder(side) {
+      const fb = document.getElementById('tradeFeedback');
+      const margin = parseFloat(document.getElementById('marginInput').value);
+      const tp = parseFloat(document.getElementById('tpInput').value);
+      const sl = parseFloat(document.getElementById('slInput').value);
+      const m = marketData[activePair];
 
       if (balance <= 0) {
-        st.className = 'status-msg text-red';
-        st.textContent = 'Balans $0.00! "Profil"ga kirib Yusuf promokodini kiriting.';
-        return;
-      }
-      if (isNaN(amount) || amount <= 0 || amount > balance) {
-        st.className = 'status-msg text-red';
-        st.textContent = 'To‘g‘ri summa kiriting!';
+        fb.className = 'feedback neg';
+        fb.textContent = 'Balans $0.00. "Profil" orqali balansni to‘ldiring.';
         return;
       }
 
-      balance -= amount;
-      openPositions.push({
-        id: Date.now(),
-        sym: currentAsset,
+      if (isNaN(margin) || margin <= 0 || margin > balance) {
+        fb.className = 'feedback neg';
+        fb.textContent = 'Marja miqdorini to‘g‘ri kiriting.';
+        return;
+      }
+
+      let entryPrice = m.price;
+      if (orderMode === 'LIMIT') {
+        const lim = parseFloat(document.getElementById('limitPriceInput').value);
+        if (isNaN(lim) || lim <= 0) {
+          fb.className = 'feedback neg';
+          fb.textContent = 'Limit narxini kiriting.';
+          return;
+        }
+        entryPrice = lim;
+      }
+
+      balance -= margin;
+      positions.push({
+        id: Date.now() + Math.random(),
+        pair: activePair,
         side,
-        entry: assets[currentAsset].price,
-        margin: amount,
-        lev: leverage
+        margin,
+        leverage,
+        entry: entryPrice,
+        tp: isNaN(tp) || tp <= 0 ? null : tp,
+        sl: isNaN(sl) || sl <= 0 ? null : sl
       });
-      saveState();
-      updateUI();
+
+      document.getElementById('tpInput').value = '';
+      document.getElementById('slInput').value = '';
+
+      persist();
+      syncHeaderAndAccount();
+      updateOrderPreview();
       renderPositions();
-      st.className = 'status-msg text-green';
-      st.textContent = `${currentAsset} ${side} pozitsiya ochildi!`;
+
+      fb.className = 'feedback pos';
+      fb.textContent = `${activePair}/USDT ${side} (${leverage}x) ochildi.`;
     }
 
-    function calcPnl(pos) {
-      const cur = assets[pos.sym].price;
-      const pct = (cur - pos.entry) / pos.entry;
-      const dir = pos.side === 'LONG' ? 1 : -1;
-      return pos.margin * pos.lev * pct * dir;
+    function calcUnrealizedPnl(pos) {
+      const cur = marketData[pos.pair].price;
+      const diffPct = (cur - pos.entry) / pos.entry;
+      const sign = pos.side === 'LONG' ? 1 : -1;
+      return pos.margin * pos.leverage * diffPct * sign;
     }
 
-    function closePosition(id) {
-      const idx = openPositions.findIndex(p => p.id === id);
+    function closePosById(id, reasonPrice) {
+      const idx = positions.findIndex(p => p.id === id);
       if (idx === -1) return;
-      const pos = openPositions[idx];
-      const pnl = calcPnl(pos);
-      balance = Math.max(0, balance + pos.margin + pnl);
-      historyList.unshift({ sym: pos.sym, side: pos.side, pnl });
-      if (historyList.length > 20) historyList.pop();
-      openPositions.splice(idx, 1);
-      saveState();
-      updateUI();
+      const pos = positions[idx];
+      const exitPrice = reasonPrice || marketData[pos.pair].price;
+      const diffPct = (exitPrice - pos.entry) / pos.entry;
+      const sign = pos.side === 'LONG' ? 1 : -1;
+      const realized = Math.max(-pos.margin, pos.margin * pos.leverage * diffPct * sign);
+
+      balance = Math.max(0, balance + pos.margin + realized);
+      historyLog.unshift({
+        pair: pos.pair,
+        side: pos.side,
+        entry: pos.entry,
+        exit: exitPrice,
+        pnl: realized
+      });
+      if (historyLog.length > 40) historyLog.pop();
+
+      positions.splice(idx, 1);
+      persist();
+      syncHeaderAndAccount();
+      updateOrderPreview();
       renderPositions();
       renderHistory();
     }
 
-    function renderPositions() {
-      const tbody = document.getElementById('openPosBody');
-      tbody.innerHTML = '';
-      openPositions.forEach(pos => {
-        const pnl = calcPnl(pos);
-        const cls = pnl >= 0 ? 'text-green' : 'text-red';
-        tbody.innerHTML += `
-          <tr>
-            <td>${pos.sym} (${pos.lev}x)</td>
-            <td class="${pos.side === 'LONG' ? 'text-green' : 'text-red'}">${pos.side}</td>
-            <td>$${pos.entry.toFixed(assets[pos.sym].decimals)}</td>
-            <td class="${cls}">${pnl >= 0 ? '+' : ''}$${pnl.toFixed(2)}</td>
-            <td><button class="close-pos-btn" onclick="closePosition(${pos.id})">Yopish</button></td>
-          </tr>`;
+    function checkTpSl() {
+      // Nusxa olib tekshiramiz
+      const snapshot = [...positions];
+      snapshot.forEach(pos => {
+        const cur = marketData[pos.pair].price;
+        if (pos.side === 'LONG') {
+          if (pos.tp !== null && cur >= pos.tp) closePosById(pos.id, pos.tp);
+          else if (pos.sl !== null && cur <= pos.sl) closePosById(pos.id, pos.sl);
+        } else {
+          if (pos.tp !== null && cur <= pos.tp) closePosById(pos.id, pos.tp);
+          else if (pos.sl !== null && cur >= pos.sl) closePosById(pos.id, pos.sl);
+        }
       });
+    }
+
+    function renderPositions() {
+      const tbody = document.getElementById('posTbody');
+      if (!positions.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);text-align:center;">Faol pozitsiyalar yo‘q</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = positions.map(pos => {
+        const m = marketData[pos.pair];
+        const pnl = calcUnrealizedPnl(pos);
+        const cls = pnl >= 0 ? 'pos' : 'neg';
+        const tpsl = `${pos.tp ? '$' + pos.tp : '—'} / ${pos.sl ? '$' + pos.sl : '—'}`;
+        return `
+          <tr>
+            <td><b>${pos.pair}/USDT</b> (${pos.leverage}x)</td>
+            <td class="${pos.side === 'LONG' ? 'pos' : 'neg'}">${pos.side}</td>
+            <td>${fmtMoney(pos.margin)}</td>
+            <td>$${pos.entry.toFixed(m.dec)}</td>
+            <td>${tpsl}</td>
+            <td class="${cls}"><b>${pnl >= 0 ? '+' : ''}${fmtMoney(pnl)}</b></td>
+            <td><button class="btn-close" onclick="closePosById(${pos.id})">Yopish</button></td>
+          </tr>`;
+      }).join('');
     }
 
     function renderHistory() {
-      const tbody = document.getElementById('historyBody');
-      tbody.innerHTML = '';
-      historyList.forEach(h => {
-        const cls = h.pnl >= 0 ? 'text-green' : 'text-red';
-        tbody.innerHTML += `
+      const tbody = document.getElementById('histTbody');
+      if (!historyLog.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">Tarix bo‘sh</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = historyLog.map(h => {
+        const m = marketData[h.pair];
+        const cls = h.pnl >= 0 ? 'pos' : 'neg';
+        return `
           <tr>
-            <td>${h.sym}</td>
-            <td>${h.side}</td>
-            <td class="${cls}">${h.pnl >= 0 ? '+' : ''}$${h.pnl.toFixed(2)}</td>
+            <td><b>${h.pair}/USDT</b></td>
+            <td class="${h.side === 'LONG' ? 'pos' : 'neg'}">${h.side}</td>
+            <td>$${h.entry.toFixed(m.dec)}</td>
+            <td>$${h.exit.toFixed(m.dec)}</td>
+            <td class="${cls}"><b>${h.pnl >= 0 ? '+' : ''}${fmtMoney(h.pnl)}</b></td>
           </tr>`;
-      });
+      }).join('');
     }
 
-    updateUI();
+    function renderMarkets() {
+      const tbody = document.getElementById('mktTbody');
+      tbody.innerHTML = Object.keys(marketData).map(sym => {
+        const m = marketData[sym];
+        const cls = m.chg >= 0 ? 'pos' : 'neg';
+        return `
+          <tr style="cursor:pointer;" onclick="selectPair('${sym}')">
+            <td><b>${sym}/USDT</b></td>
+            <td>$${m.price.toFixed(m.dec)}</td>
+            <td class="${cls}">${m.chg >= 0 ? '+' : ''}${m.chg.toFixed(2)}%</td>
+            <td>${m.vol}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function switchDock(tab, btn) {
+      document.querySelectorAll('.dock-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('dockPositions').style.display = tab === 'positions' ? 'block' : 'none';
+      document.getElementById('dockHistory').style.display = tab === 'history' ? 'block' : 'none';
+      document.getElementById('dockMarkets').style.display = tab === 'markets' ? 'block' : 'none';
+    }
+
+    let feedInterval = null;
+    function startFeed() {
+      if (feedInterval) clearInterval(feedInterval);
+      feedInterval = setInterval(() => {
+        Object.keys(marketData).forEach(sym => {
+          const m = marketData[sym];
+          const open = m.price;
+          const delta = (Math.random() - 0.495) * m.step;
+          const close = Math.max(0.001, open + delta);
+          const high = Math.max(open, close) + Math.random() * m.step * 0.35;
+          const low = Math.max(0.001, Math.min(open, close) - Math.random() * m.step * 0.35);
+          const volume = Math.round(140 + Math.random() * 920);
+          m.candles.push({ open, high, low, close, volume });
+          if (m.candles.length > 56) m.candles.shift();
+          m.price = close;
+          m.chg = +(m.chg + (Math.random() - 0.5) * 0.08).toFixed(2);
+        });
+
+        checkTpSl();
+        syncHeaderAndAccount();
+        renderOrderBook();
+        drawTerminalChart();
+        renderPositions();
+        renderMarkets();
+      }, tfMs);
+    }
+
+    syncHeaderAndAccount();
+    updateOrderPreview();
+    renderOrderBook();
     renderPositions();
     renderHistory();
-    resizeCanvas();
-    startMarket();
+    renderMarkets();
+    fitChart();
+    startFeed();
   </script>
 </body>
 </html>
