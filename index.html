@@ -728,3 +728,369 @@ function newMore(){
  addCoins(1);
 }
   </script>
+ <script>
+
+// 8. TETRIS NEON
+
+function startTetris(){
+ content.innerHTML=`
+ <h3>🧩 Tetris Neon</h3>
+ <p>Ball: <b id="tetrisScore">0</b></p>
+ <canvas id="tetrisCanvas" width="240" height="400"
+ style="width:240px;height:400px;max-width:100%"></canvas>
+ <div class="options">
+  <button class="secondary" onclick="moveT(-1)">⬅️</button>
+  <button class="secondary" onclick="rotateT()">🔄</button>
+  <button class="secondary" onclick="moveT(1)">➡️</button>
+  <button class="secondary" onclick="dropT()">⬇️</button>
+ </div>
+ <button class="game-btn" onclick="startTetris()">Qayta boshlash</button>
+ `;
+
+ const c=$("tetrisCanvas"),ctx=c.getContext("2d");
+ const W=10,H=20,S=20;
+ const colors=["#00f5c8","#a855f7","#ff3d81","#00a8ff","#ffe16b"];
+ const shapes=[
+ [[1,1,1,1]],
+ [[1,0,0],[1,1,1]],
+ [[0,0,1],[1,1,1]],
+ [[1,1],[1,1]],
+ [[0,1,1],[1,1,0]],
+ [[0,1,0],[1,1,1]],
+ [[1,1,0],[0,1,1]]
+ ];
+
+ let board=Array.from({length:H},()=>Array(W).fill(0));
+ let score=0,over=false;
+
+ function piece(){
+  let shape=shapes[Math.floor(Math.random()*shapes.length)];
+  return {
+   shape:shape.map(r=>[...r]),
+   x:3,y:0,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  };
+ }
+
+ let p=piece();
+
+ function collision(x,y,shape){
+  return shape.some((row,dy)=>row.some((v,dx)=>{
+   if(!v)return false;
+   let nx=x+dx,ny=y+dy;
+   return nx<0||nx>=W||ny>=H||
+    (ny>=0&&board[ny][nx]);
+  }));
+ }
+
+ function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.strokeStyle="#18283a";
+  for(let y=0;y<H;y++){
+   for(let x=0;x<W;x++){
+    if(board[y][x]){
+     ctx.fillStyle=board[y][x];
+     ctx.fillRect(x*S,y*S,S-1,S-1);
+    }
+   }
+  }
+
+  p.shape.forEach((row,y)=>row.forEach((v,x)=>{
+   if(v){
+    ctx.fillStyle=p.color;
+    ctx.fillRect((p.x+x)*S,(p.y+y)*S,S-1,S-1);
+   }
+  }));
+ }
+
+ function lock(){
+  p.shape.forEach((row,y)=>row.forEach((v,x)=>{
+   if(v&&p.y+y>=0)board[p.y+y][p.x+x]=p.color;
+  }));
+
+  for(let y=H-1;y>=0;y--){
+   if(board[y].every(Boolean)){
+    board.splice(y,1);
+    board.unshift(Array(W).fill(0));
+    score+=100;
+    y++;
+   }
+  }
+
+  $("tetrisScore").textContent=score;
+  p=piece();
+
+  if(collision(p.x,p.y,p.shape)){
+   over=true;
+   ctx.fillStyle="white";
+   ctx.font="bold 22px Arial";
+   ctx.fillText("GAME OVER",45,200);
+   addCoins(score>0?5:0);
+  }
+ }
+
+ function tick(){
+  if(over)return;
+  if(!collision(p.x,p.y+1,p.shape))p.y++;
+  else lock();
+  draw();
+ }
+
+ function moveT(dx){
+  if(over)return;
+  if(!collision(p.x+dx,p.y,p.shape))p.x+=dx;
+  draw();
+ }
+
+ function dropT(){
+  if(over)return;
+  while(!collision(p.x,p.y+1,p.shape))p.y++;
+  lock();draw();
+ }
+
+ function rotateT(){
+  if(over)return;
+  let rotated=p.shape[0].map((_,i)=>
+   p.shape.map(row=>row[i]).reverse()
+  );
+  if(!collision(p.x,p.y,rotated))p.shape=rotated;
+  draw();
+ }
+
+ gameData.keyHandler=e=>{
+  if(currentGame!=="tetris")return;
+  if(["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].includes(e.key))
+   e.preventDefault();
+  if(e.key==="ArrowLeft")moveT(-1);
+  if(e.key==="ArrowRight")moveT(1);
+  if(e.key==="ArrowDown")tick();
+  if(e.key==="ArrowUp")rotateT();
+ };
+ document.addEventListener("keydown",gameData.keyHandler);
+
+ draw();
+ interval(tick,600);
+ window.moveT=moveT;
+ window.rotateT=rotateT;
+ window.dropT=dropT;
+}
+
+// 9. SAPYOR
+
+function startMines(){
+ content.innerHTML=`
+ <h3>💣 Sapyor</h3>
+ <p>Kataklarni oching, minalardan qoching!</p>
+ <p id="mineInfo">🚩 Bayroq rejimi: o‘chirilgan</p>
+ <button class="secondary" onclick="toggleFlag()">🚩 Bayroq rejimi</button>
+ <div id="mineBoard" style="
+ display:grid;
+ grid-template-columns:repeat(8,1fr);
+ gap:4px;margin:15px auto;max-width:350px">
+ </div>
+ <p id="mineStatus">Omad! 🍀</p>
+ <button class="game-btn" onclick="startMines()">Yangi o‘yin</button>
+ `;
+
+ const size=8,total=64,mineCount=10;
+ let mines=new Set();
+ while(mines.size<mineCount){
+  mines.add(Math.floor(Math.random()*total));
+ }
+
+ let opened=new Set(),flags=new Set();
+ let flagMode=false,ended=false;
+ const board=$("mineBoard");
+
+ window.toggleFlag=function(){
+  if(ended)return;
+  flagMode=!flagMode;
+  $("mineInfo").textContent=
+   "🚩 Bayroq rejimi: "+(flagMode?"yoqilgan":"o‘chirilgan");
+ };
+
+ function neighbors(i){
+  let x=i%size,y=Math.floor(i/size),out=[];
+  for(let dy=-1;dy<=1;dy++){
+   for(let dx=-1;dx<=1;dx++){
+    if(!dx&&!dy)continue;
+    let nx=x+dx,ny=y+dy;
+    if(nx>=0&&nx<size&&ny>=0&&ny<size)
+     out.push(ny*size+nx);
+   }
+  }
+  return out;
+ }
+
+ function drawBoard(){
+  board.innerHTML="";
+  for(let i=0;i<total;i++){
+   let b=document.createElement("button");
+   b.style.cssText=`
+    aspect-ratio:1;border-radius:6px;
+    border:1px solid #46516b;
+    background:${opened.has(i)?"#28374a":"#19243a"};
+    color:white;font-size:18px;
+   `;
+
+   if(opened.has(i)){
+    if(mines.has(i))b.textContent="💣";
+    else{
+     let n=neighbors(i).filter(x=>mines.has(x)).length;
+     b.textContent=n||"";
+     b.style.color="#00f5c8";
+    }
+   }else if(flags.has(i))b.textContent="🚩";
+
+   b.onclick=()=>clickCell(i);
+   board.appendChild(b);
+  }
+ }
+
+ function reveal(i){
+  if(opened.has(i)||flags.has(i)||ended)return;
+  opened.add(i);
+  if(mines.has(i)){
+   ended=true;
+   mines.forEach(x=>opened.add(x));
+   $("mineStatus").textContent="💥 Mina! Siz yutqazdingiz!";
+   drawBoard();
+   return;
+  }
+
+  let count=neighbors(i).filter(x=>mines.has(x)).length;
+  if(count===0){
+   neighbors(i).forEach(x=>{
+    if(!mines.has(x))reveal(x);
+   });
+  }
+
+  if(opened.size===total-mineCount){
+   ended=true;
+   $("mineStatus").textContent="🏆 G‘ALABA! Barcha xavfsiz kataklar ochildi!";
+   addCoins(10);
+  }
+ }
+
+ function clickCell(i){
+  if(ended)return;
+  if(flagMode){
+   if(opened.has(i))return;
+   if(flags.has(i))flags.delete(i);
+   else if(flags.size<mineCount)flags.add(i);
+   drawBoard();
+  }else{
+   reveal(i);
+   drawBoard();
+  }
+ }
+
+ gameData.mineClick=clickCell;
+ drawBoard();
+}
+
+// 10. BLACKJACK — 21
+
+function blackjack(){
+ content.innerHTML=`
+ <h3>🃏 Krupierga qarshi 21</h3>
+ <div class="mini-card" style="margin:10px">
+  <b>Krupier</b>
+  <div id="dealerCards" class="cards">?</div>
+  <p>Ball: <span id="dealerScore">?</span></p>
+ </div>
+ <div class="mini-card" style="margin:10px">
+  <b>Siz</b>
+  <div id="playerCards" class="cards"></div>
+  <p>Ball: <span id="playerScore">0</span></p>
+ </div>
+ <div id="bjStatus" class="big-result">O‘yin boshlanmoqda</div>
+ <div class="options">
+  <button class="game-btn" id="hitBtn" onclick="hitBJ()">Hit</button>
+  <button class="secondary" id="standBtn" onclick="standBJ()">Stand</button>
+  <button class="game-btn" onclick="blackjack()">Yangi raund</button>
+ </div>
+ `;
+
+ const deck=[];
+ const suits=["♠","♥","♦","♣"];
+ const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+ for(let s of suits){
+  for(let v of values)deck.push({v,s});
+ }
+ let shuffled=shuffle(deck);
+ let player=[shuffled.pop(),shuffled.pop()];
+ let dealer=[shuffled.pop(),shuffled.pop()];
+ let finished=false;
+
+ function points(cards){
+  let total=0,aces=0;
+  cards.forEach(c=>{
+   if(c.v==="A"){total+=11;aces++}
+   else if(["K","Q","J"].includes(c.v))total+=10;
+   else total+=+c.v;
+  });
+  while(total>21&&aces){
+   total-=10;aces--;
+  }
+  return total;
+ }
+
+ function show(hide=true){
+  $("playerCards").textContent=player.map(c=>c.v+c.s).join("  ");
+  $("playerScore").textContent=points(player);
+
+  $("dealerCards").textContent=hide
+   ?dealer[0].v+dealer[0].s+"  ❔"
+   :dealer.map(c=>c.v+c.s).join("  ");
+
+  $("dealerScore").textContent=hide
+   ?"?"
+   :points(dealer);
+ }
+
+ function end(message){
+  finished=true;
+  show(false);
+  $("bjStatus").textContent=message;
+  $("hitBtn").disabled=true;
+  $("standBtn").disabled=true;
+  $("hitBtn").style.opacity=".4";
+  $("standBtn").style.opacity=".4";
+ }
+
+ window.hitBJ=function(){
+  if(finished)return;
+  player.push(shuffled.pop());
+  show();
+  if(points(player)>21)end("💥 Bust! Siz yutqazdingiz.");
+  else if(points(player)===21)standBJ();
+ };
+
+ window.standBJ=function(){
+  if(finished)return;
+  while(points(dealer)<17&&shuffled.length)dealer.push(shuffled.pop());
+
+  let p=points(player),d=points(dealer);
+
+  if(d>21)end("🏆 Krupier Bust! Siz yutdingiz!");
+  else if(p>d)end("🏆 G‘ALABA!");
+  else if(p===d)end("🤝 Durrang!");
+  else end("😢 Krupier yutdi!");
+  if(p<=21&&(d>21||p>d))addCoins(5);
+ };
+
+ show();
+
+ if(points(player)===21)standBJ();
+ else if(points(dealer)===21){
+  if(points(player)===21)end("🤝 Durrang!");
+  else end("😢 Krupierda Blackjack!");
+ }
+}
+
+</script>
+
+</body>
+</html>
