@@ -3,366 +3,451 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GAME BAR UZ — 10 ta Muhim O‘yin</title>
+<title>Party Hub — Do'stlar bilan o'yinlar</title>
 <style>
-:root{
-  --bg:#070a14;--card:#111729;--card2:#19223b;--border:rgba(148,163,184,0.18);
-  --text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#a855f7;--pink:#ec4899;--amber:#f59e0b;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 40px}
-.wrap{max-width:1040px;margin:0 auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border)}
-.title{margin:0;font-size:1.3rem;font-weight:800;color:var(--cyan)}
-.sub{margin:2px 0 0;font-size:0.84rem;color:var(--muted)}
-.badge{padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-weight:700;font-size:0.84rem;color:var(--amber)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.card h3{margin:8px 0 4px;font-size:1.05rem}
-.card p{margin:0;font-size:0.84rem;color:var(--muted);line-height:1.4}
-.ico{font-size:1.8rem}
-.btn{border:none;border-radius:12px;padding:10px 14px;font-weight:700;font-size:0.9rem;cursor:pointer;color:#fff;background:var(--card2);border:1px solid var(--border)}
-.btn:active{transform:scale(0.97)}
-.btn-cyan{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#041019;border:none}
-.btn-pink{background:linear-gradient(135deg,var(--violet),var(--pink));border:none}
-.btn-sm{padding:7px 11px;font-size:0.82rem;border-radius:10px}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,5,12,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px}
-.modal.open{display:flex}
-.box{width:100%;max-width:680px;max-height:90vh;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:18px}
-.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.mhead h3{margin:0;font-size:1.15rem}
-.stage{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
-.info-box{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;text-align:left}
-.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
-input{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:0.92rem}
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --danger: #ef4444;
+    --success: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+  
+  header {
+    padding: 18px 20px; background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; z-index: 10;
+  }
+  header h1 { font-size: 1.3rem; background: linear-gradient(90deg, #818cf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .back-btn { background: var(--card); border: 1px solid rgba(255,255,255,0.1); color: var(--text); padding: 8px 14px; border-radius: 10px; font-size: 0.9rem; cursor: pointer; display: none; }
+  
+  .container { padding: 20px; max-width: 500px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
+  
+  /* Menyu kartochkalari */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+  .game-card {
+    background: var(--card); border: 1px solid rgba(255,255,255,0.06); border-radius: 18px;
+    padding: 20px 15px; text-align: center; cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+  }
+  .game-card:active { transform: scale(0.95); border-color: var(--accent); }
+  .game-icon { font-size: 2.5rem; margin-bottom: 10px; display: block; }
+  .game-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 4px; }
+  .game-desc { font-size: 0.78rem; color: var(--muted); }
+
+  /* O'yin oynalari */
+  .screen { display: none; flex-direction: column; flex: 1; animation: fadeIn 0.25s ease; }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .box { background: var(--card); padding: 20px; border-radius: 18px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.06); }
+  label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+  input[type="number"], input[type="text"] {
+    width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+    background: #0f172a; color: white; font-size: 1rem; margin-bottom: 12px; outline: none;
+  }
+  .btn {
+    width: 100%; padding: 14px; border-radius: 14px; border: none; background: var(--accent);
+    color: white; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.2s; margin-top: 6px;
+  }
+  .btn:active { transform: scale(0.97); background: var(--accent-hover); }
+  .btn-secondary { background: #334155; }
+  .btn-danger { background: var(--danger); }
+
+  /* Karta ochish (Mafiya / Bunker / Josus) */
+  .role-card {
+    background: linear-gradient(135deg, #1e293b, #0f172a); border: 2px solid var(--accent);
+    border-radius: 22px; padding: 30px 20px; text-align: center; margin: 15px 0; min-height: 240px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .role-title { font-size: 1.6rem; font-weight: 800; color: #818cf8; margin-bottom: 12px; }
+  .role-info { font-size: 0.95rem; line-height: 1.5; color: #e2e8f0; text-align: left; width: 100%; }
+  .role-info p { margin-bottom: 8px; background: rgba(255,255,255,0.04); padding: 8px 12px; border-radius: 8px; }
+
+  /* Barmoq ruletkasi */
+  #finger-zone {
+    flex: 1; background: #020617; border-radius: 22px; border: 2px dashed rgba(255,255,255,0.15);
+    position: relative; overflow: hidden; touch-action: none; min-height: 380px;
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  }
+  .finger-dot {
+    position: absolute; width: 85px; height: 85px; border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none;
+    box-shadow: 0 0 25px currentColor; transition: transform 0.1s;
+    display: flex; align-items: center; justify-content: center; font-weight: bold; color: #000;
+  }
+  .finger-winner { transform: translate(-50%, -50%) scale(1.4) !important; z-index: 5; border: 4px solid white; }
+
+  /* Random Harf */
+  .big-letter {
+    font-size: 6rem; font-weight: 900; text-align: center; margin: 20px 0;
+    background: linear-gradient(135deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <h1 class="title">🎮 GAME BAR UZ</h1>
-      <p class="sub">Mafia, Barmoq ruletkasi, Random harf, Bunker va 10 ta o‘yin</p>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-      <div class="badge">🪙 Tangalar: <span id="coinsEl">100</span></div>
-      <button type="button" class="btn btn-sm btn-cyan" id="randomLaunchBtn">🎲 Tasodifiy</button>
-    </div>
-  </div>
-  <div class="grid" id="gamesGrid"></div>
-</div>
 
-<div class="modal" id="modal">
-  <div class="box">
-    <div class="mhead">
-      <h3 id="modalTitle">O‘yin</h3>
-      <button type="button" class="btn btn-sm" id="closeModalBtn">✕</button>
+<header>
+  <h1 id="header-title">🎮 Party Hub</h1>
+  <button class="back-btn" id="back-btn" onclick="goHome()">← Menyu</button>
+</header>
+
+<div class="container">
+
+  <!-- ASOSIY MENYU -->
+  <div id="screen-home" class="screen active">
+    <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 10px;">Do'stlar davrasida o'ynash uchun o'yin tanlang:</p>
+    <div class="grid">
+      <div class="game-card" onclick="openGame('mafia', '🕵️ Mafiya')">
+        <span class="game-icon">🕵️</span>
+        <div class="game-title">Mafiya</div>
+        <div class="game-desc">Rollarni yashirin taqsimlash</div>
+      </div>
+      <div class="game-card" onclick="openGame('bunker', '☢️ Bunker')">
+        <span class="game-icon">☢️</span>
+        <div class="game-title">Bunker</div>
+        <div class="game-desc">Apokalipsisda tirik qolish</div>
+      </div>
+      <div class="game-card" onclick="openGame('finger', '👆 Barmoq Ruletka')">
+        <span class="game-icon">👆</span>
+        <div class="game-title">Barmoq Ruletka</div>
+        <div class="game-desc">Kim tanlanadi?</div>
+      </div>
+      <div class="game-card" onclick="openGame('letter', '🔤 Random Harf')">
+        <span class="game-icon">🔤</span>
+        <div class="game-title">Random Harf</div>
+        <div class="game-desc">So'z o'yinlari uchun</div>
+      </div>
+      <div class="game-card" onclick="openGame('spy', '🎭 Josus (Spy)')">
+        <span class="game-icon">🎭</span>
+        <div class="game-title">Josus (Spy)</div>
+        <div class="game-desc">Oradagi josusni toping</div>
+      </div>
+      <div class="game-card" onclick="openGame('truth', '🔥 Haqiqat / Jasorat')">
+        <span class="game-icon">🔥</span>
+        <div class="game-title">Haqiqat / Jasorat</div>
+        <div class="game-desc">Qiziqarli savol va shartlar</div>
+      </div>
     </div>
-    <div id="modalBody"></div>
   </div>
+
+  <!-- 1. MAFIYA O'YINI -->
+  <div id="screen-mafia" class="screen">
+    <div id="mafia-setup" class="box">
+      <label>O'yinchilar soni (4 - 16):</label>
+      <input type="number" id="mafia-players" value="6" min="4" max="16">
+      <label>Mafiyalar soni:</label>
+      <input type="number" id="mafia-count" value="2" min="1" max="5">
+      <button class="btn" onclick="startMafia()">Rollarni taqsimlash</button>
+    </div>
+    <div id="mafia-play" style="display:none;">
+      <div class="role-card">
+        <p style="color:var(--muted); margin-bottom:10px;" id="mafia-turn">1-o'yinchi</p>
+        <div id="mafia-secret" style="display:none;">
+          <div class="role-title" id="mafia-role-name"></div>
+          <div class="role-info" id="mafia-role-desc"></div>
+        </div>
+        <button class="btn" id="mafia-reveal-btn" onclick="revealMafia()">Rolni ko'rish</button>
+      </div>
+      <button class="btn btn-secondary" id="mafia-next-btn" style="display:none;" onclick="nextMafia()">Keyingi o'yinchi →</button>
+    </div>
+  </div>
+
+  <!-- 2. BUNKER O'YINI -->
+  <div id="screen-bunker" class="screen">
+    <div id="bunker-setup" class="box">
+      <div class="role-info" style="margin-bottom:15px;">
+        <p><strong>Falokat:</strong> <span id="bunker-disaster"></span></p>
+        <p><strong>Bunker sig'imi:</strong> O'yinchilarning yarmi</p>
+      </div>
+      <label>O'yinchilar soni (4 - 15):</label>
+      <input type="number" id="bunker-players" value="5" min="4" max="15">
+      <button class="btn" onclick="startBunker()">Bunkerni boshlash</button>
+    </div>
+    <div id="bunker-play" style="display:none;">
+      <div class="role-card">
+        <p style="color:var(--muted); margin-bottom:8px;" id="bunker-turn">1-o'yinchi kartasi</p>
+        <div id="bunker-secret" class="role-info" style="display:none;"></div>
+        <button class="btn" id="bunker-reveal-btn" onclick="revealBunker()">Kartani ochish</button>
+      </div>
+      <button class="btn btn-secondary" id="bunker-next-btn" style="display:none;" onclick="nextBunker()">Keyingi o'yinchi →</button>
+    </div>
+  </div>
+
+  <!-- 3. BARMOQ RULETKA -->
+  <div id="screen-finger" class="screen">
+    <p style="text-align:center; color:var(--muted); margin-bottom:10px;" id="finger-status">Hamma barmog'ini ekranga qo'ysin (2+ kishi)</p>
+    <div id="finger-zone">
+      <span style="color:var(--muted); pointer-events:none;">Barmoqlarni shu yerga bosing...</span>
+    </div>
+  </div>
+
+  <!-- 4. RANDOM HARF -->
+  <div id="screen-letter" class="screen">
+    <div class="box" style="text-align:center;">
+      <p style="color:var(--muted);">Tushgan harf:</p>
+      <div class="big-letter" id="letter-display">?</div>
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:15px;" id="used-letters">Ishlatilganlar: yo'q</p>
+      <button class="btn" onclick="generateLetter()">Yangi harf tanlash</button>
+      <button class="btn btn-secondary" onclick="resetLetters()">Qayta boshlash</button>
+    </div>
+  </div>
+
+  <!-- 5. JOSUS (SPY) -->
+  <div id="screen-spy" class="screen">
+    <div id="spy-setup" class="box">
+      <label>O'yinchilar soni (3 - 12):</label>
+      <input type="number" id="spy-players" value="5" min="3" max="12">
+      <button class="btn" onclick="startSpy()">O'yinni boshlash</button>
+    </div>
+    <div id="spy-play" style="display:none;">
+      <div class="role-card">
+        <p style="color:var(--muted); margin-bottom:10px;" id="spy-turn">1-o'yinchi</p>
+        <div id="spy-secret" style="display:none;">
+          <div class="role-title" id="spy-role-name"></div>
+          <p style="color:var(--muted); margin-top:8px;" id="spy-role-desc"></p>
+        </div>
+        <button class="btn" id="spy-reveal-btn" onclick="revealSpy()">Kartani ko'rish</button>
+      </div>
+      <button class="btn btn-secondary" id="spy-next-btn" style="display:none;" onclick="nextSpy()">Keyingi o'yinchi →</button>
+    </div>
+  </div>
+
+  <!-- 6. HAQIQAT YOKI JASORAT -->
+  <div id="screen-truth" class="screen">
+    <div class="role-card">
+      <div class="role-title" id="td-type">Tanlang 👇</div>
+      <p style="font-size:1.1rem; line-height:1.5;" id="td-text">Pastdagi tugmalardan birini bosing</p>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <button class="btn" onclick="getTD('truth')">😇 Haqiqat</button>
+      <button class="btn btn-danger" onclick="getTD('dare')">🔥 Jasorat</button>
+    </div>
+  </div>
+
 </div>
 <script>
-const STORAGE_KEY = "GAME_BAR_10_V1";
-let coins = Number(localStorage.getItem(STORAGE_KEY) || 100);
-let cleanupFn = null;
-
-function addCoins(n){
-  coins = Math.max(0, coins + n);
-  localStorage.setItem(STORAGE_KEY, String(coins));
-  document.getElementById("coinsEl").textContent = coins;
-}
-document.getElementById("coinsEl").textContent = coins;
-
-const modal = document.getElementById("modal");
-const modalTitle = document.getElementById("modalTitle");
-const modalBody = document.getElementById("modalBody");
-
-function openGameModal(title, html, onMount){
-  if(typeof cleanupFn === "function"){ cleanupFn(); cleanupFn = null; }
-  modalTitle.textContent = title;
-  modalBody.innerHTML = html;
-  modal.classList.add("open");
-  if(typeof onMount === "function") cleanupFn = onMount(modalBody) || null;
-}
-function closeGameModal(){
-  if(typeof cleanupFn === "function"){ cleanupFn(); cleanupFn = null; }
-  modal.classList.remove("open");
-  modalBody.innerHTML = "";
-}
-document.getElementById("closeModalBtn").addEventListener("click", closeGameModal);
-modal.addEventListener("click", e => { if(e.target === modal) closeGameModal(); });
-
-const GAMES = [
-  {id:"mafia",icon:"🕵️",name:"Mafia Yordamchisi",desc:"Rollarni yashirin ko‘rish va 60s taymer."},
-  {id:"finger",icon:"🖐️",name:"Barmoq ruletkasi",desc:"Tasodifiy bitta ishtirokchini tanlaydi."},
-  {id:"letter",icon:"🔤",name:"Random harf",desc:"Tasodifiy harf, mavzular va STOP taymeri."},
-  {id:"bunker",icon:"🛡️",name:"Bunker",desc:"Ssenariy, kasb, bagaj va fobiya kartalari."},
-  {id:"phone",icon:"📞",name:"Buzuq telefon",desc:"Gap yozing, ekranda rasm chizing va saqlang."},
-  {id:"truth",icon:"🔥",name:"Haqiqat yoki Jasorat",desc:"Davra uchun savollar va topshiriqlar."},
-  {id:"likely",icon:"👉",name:"Kim ko‘proq?",desc:"Kulgili davra savollari."},
-  {id:"tetris",icon:"🧱",name:"Tetris Neon",desc:"Bloklarni harakatlantirib qator to‘ldiring."},
-  {id:"mines",icon:"💣",name:"Sapyor",desc:"Minalarga tegmasdan kataklarni oching."},
-  {id:"bj21",icon:"🃏",name:"21 (Blackjack)",desc:"Krupierga qarshi 21 ga yaqinlashing."}
-];
-
-const RUNNERS = {
-  mafia(g){
-    const roles = ["Mafia","Komissar","Shifokor","Tinch aholi","Tinch aholi","Mafia","Tinch aholi","Tinch aholi"];
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
-          <label>O‘yinchilar: <input id="mfCount" type="number" min="4" max="8" value="6" style="width:68px"></label>
-          <button type="button" class="btn btn-sm btn-cyan" id="mfDeal">Aralashtir</button>
-          <button type="button" class="btn btn-sm btn-pink" id="mfTimerBtn">⏱️ 60s</button>
-        </div>
-        <div class="badge" id="mfClock" style="display:inline-block;margin-bottom:10px">Taymer: 60s</div>
-        <div id="mfList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
-      </div>
-    `,(root)=>{
-      let t = null;
-      function deal(){
-        const n = Math.max(4,Math.min(8,Number(root.querySelector("#mfCount").value)||6));
-        const deck = roles.slice(0,n).sort(()=>Math.random()-0.5);
-        root.querySelector("#mfList").innerHTML = deck.map((r,i)=>`
-          <div class="info-box" style="text-align:center">
-            <div style="font-weight:700;color:var(--muted)">#${i+1}-o‘yinchi</div>
-            <button type="button" class="btn btn-sm" style="margin-top:6px" onclick="this.textContent='${r}'">Ko‘rish</button>
-          </div>
-        `).join("");
-        addCoins(10);
-      }
-      root.querySelector("#mfDeal").addEventListener("click",deal);
-      root.querySelector("#mfTimerBtn").addEventListener("click",()=>{
-        clearInterval(t); let s=60;
-        root.querySelector("#mfClock").textContent=`Taymer: ${s}s`;
-        t=setInterval(()=>{ s--; root.querySelector("#mfClock").textContent=`Taymer: ${s}s`; if(s<=0){clearInterval(t);alert("Vaqt tugadi!");} },1000);
-      });
-      deal();
-      return ()=>clearInterval(t);
-    });
-  },
-  finger(g){
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div style="display:flex;gap:8px;justify-content:center;align-items:center">
-          <input id="fgCount" type="number" min="2" max="12" value="5" style="width:74px">
-          <button type="button" class="btn btn-cyan" id="fgSpin">🖐️ Tanlash</button>
-        </div>
-        <div id="fgResult" style="font-size:1.8rem;font-weight:800;color:var(--pink);margin-top:18px">?</div>
-      </div>
-    `,(root)=>{
-      root.querySelector("#fgSpin").addEventListener("click",()=>{
-        const n = Math.max(2,Math.min(12,Number(root.querySelector("#fgCount").value)||5));
-        root.querySelector("#fgResult").textContent = `👉 #${Math.floor(Math.random()*n)+1}-ishtirokchi!`;
-        addCoins(10);
-      });
-    });
-  },
-  letter(g){
-    const letters="ABDEFGHIKLMNOPQRSTUVXYZ", topics=["Ism","Shahar","Hayvon","Meva","Buyum","Kasb"];
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div id="ltChar" style="font-size:3.6rem;font-weight:800;color:var(--cyan)">?</div>
-        <div class="badge" id="ltSec" style="display:inline-block">⏱️ 45s</div>
-        <p style="color:var(--muted)">Mavzular: ${topics.join(" • ")}</p>
-        <div class="pad">
-          <button type="button" class="btn btn-cyan" id="ltStart">🎲 Yangi harf</button>
-          <button type="button" class="btn btn-pink" id="ltStop">🛑 STOP!</button>
-        </div>
-      </div>
-    `,(root)=>{
-      let iv=null;
-      root.querySelector("#ltStart").addEventListener("click",()=>{
-        clearInterval(iv);
-        root.querySelector("#ltChar").textContent=letters[Math.floor(Math.random()*letters.length)];
-        let s=45; root.querySelector("#ltSec").textContent=`⏱️ ${s}s`;
-        iv=setInterval(()=>{ s--; root.querySelector("#ltSec").textContent=`⏱️ ${s}s`; if(s<=0){clearInterval(iv);alert("STOP!");} },1000);
-        addCoins(10);
-      });
-      root.querySelector("#ltStop").addEventListener("click",()=>clearInterval(iv));
-      return ()=>clearInterval(iv);
-    });
-  },
-  bunker(g){
-    const sc=["Yadroviy qish: bunker 120 kun.","Epidemiya: tibbiyot muhim.","Elektr yo‘q: texnika kerak."];
-    const jobs=["Jarroh","Muhandis","Botanik","Oshpaz","Mexanik","Dasturchi"];
-    const bag=["10L suv","Aptechka","Quyosh paneli","Urug‘lar","Arqon"];
-    const phob=["Qorong‘ulik","Yopiq joy","Fobiyasi yo‘q","Balandlik"];
-    const pick=a=>a[Math.floor(Math.random()*a.length)];
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="info-box" id="bkSc"></div>
-        <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px">
-          <input id="bkNum" type="number" min="2" max="8" value="4" style="width:68px">
-          <button type="button" class="btn btn-sm btn-cyan" id="bkDeal">Tarqat</button>
-        </div>
-        <div id="bkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"></div>
-      </div>
-    `,(root)=>{
-      function deal(){
-        root.querySelector("#bkSc").textContent="🌍 "+pick(sc);
-        const n=Math.max(2,Math.min(8,Number(root.querySelector("#bkNum").value)||4));
-        let h=""; for(let i=1;i<=n;i++) h+=`<div class="info-box"><b>#${i}</b><br>Kasb: ${pick(jobs)}<br>Bagaj: ${pick(bag)}<br>Fobiya: ${pick(phob)}</div>`;
-        root.querySelector("#bkCards").innerHTML=h; addCoins(10);
-      }
-      root.querySelector("#bkDeal").addEventListener("click",deal); deal();
-    });
-  },
-  phone(g){
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
-          <input id="phInput" style="flex:1;min-width:180px" placeholder="Gap yozing...">
-          <button type="button" class="btn btn-sm btn-cyan" id="phRand">🎲 Gap</button>
-        </div>
-        <canvas id="phCv" width="440" height="200" style="width:100%;max-height:220px;background:#090d1a;border-radius:12px;border:1px solid var(--border);touch-action:none"></canvas>
-        <div class="pad">
-          <button type="button" class="btn btn-sm" id="phClear">🧹 Tozala</button>
-          <button type="button" class="btn btn-sm btn-pink" id="phSave">✅ Saqla</button>
-        </div>
-        <div id="phOut"></div>
-      </div>
-    `,(root)=>{
-      const cv=root.querySelector("#phCv"),ctx=cv.getContext("2d"); ctx.strokeStyle="#22d3ee"; ctx.lineWidth=4; ctx.lineCap="round";
-      let down=false;
-      const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)};};
-      const s=e=>{down=true;const p=pt(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
-      const m=e=>{if(!down)return;e.preventDefault();const p=pt(e);ctx.lineTo(p.x,p.y);ctx.stroke();};
-      const u=()=>{down=false;};
-      cv.addEventListener("mousedown",s);cv.addEventListener("mousemove",m);window.addEventListener("mouseup",u);
-      cv.addEventListener("touchstart",s,{passive:false});cv.addEventListener("touchmove",m,{passive:false});window.addEventListener("touchend",u);
-      root.querySelector("#phClear").addEventListener("click",()=>ctx.clearRect(0,0,cv.width,cv.height));
-      root.querySelector("#phRand").addEventListener("click",()=>{const a=["Mushuk oyga uchdi","Pingvin velosiped haydadi","Robot lag‘mon yedi"];root.querySelector("#phInput").value=a[Math.floor(Math.random()*a.length)];});
-      root.querySelector("#phSave").addEventListener("click",()=>{const txt=root.querySelector("#phInput").value.trim()||"Rasm";root.querySelector("#phOut").innerHTML=`<div class="info-box"><b>"${txt}"</b><br><img src="${cv.toDataURL()}" style="max-width:200px;margin-top:6px;border-radius:8px"></div>`;addCoins(15);});
-      return ()=>window.removeEventListener("mouseup",u);
-    });
-  },
-  truth(g){
-    const q=["Eng kulgili xatoligingiz?","Telefonni eng ko‘p kim ishlatadi?"];
-    const d=["30s hayvon ovozini chiqaring.","Do‘stingizga 3 ta maqtov ayting."];
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="info-box" id="tdText" style="text-align:center;font-weight:700">Tanlang</div>
-        <div class="pad">
-          <button type="button" class="btn btn-cyan" id="tdTruth">🤔 Haqiqat</button>
-          <button type="button" class="btn btn-pink" id="tdDare">🔥 Jasorat</button>
-        </div>
-      </div>
-    `,(root)=>{
-      root.querySelector("#tdTruth").addEventListener("click",()=>{root.querySelector("#tdText").textContent="🤔 "+q[Math.floor(Math.random()*q.length)];addCoins(10);});
-      root.querySelector("#tdDare").addEventListener("click",()=>{root.querySelector("#tdText").textContent="🔥 "+d[Math.floor(Math.random()*d.length)];addCoins(10);});
-    });
-  },
-  likely(g){
-    const list=["Kim birinchi uxlab qoladi?","Kim eng ko‘p ovqat yeydi?","Kim telefonini yo‘qotadi?"];
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="info-box" id="lkText" style="text-align:center;font-weight:700">${list[0]}</div>
-        <button type="button" class="btn btn-cyan" id="lkNext">👉 Keyingi</button>
-      </div>
-    `,(root)=>{
-      root.querySelector("#lkNext").addEventListener("click",()=>{root.querySelector("#lkText").textContent=list[Math.floor(Math.random()*list.length)];addCoins(10);});
-    });
-  },
-  tetris(g){
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="badge" id="tsScore" style="display:inline-block;margin-bottom:8px">Ball: 0</div><br>
-        <canvas id="tsCv" width="200" height="300" style="background:#050811;border-radius:10px;border:1px solid var(--border)"></canvas>
-        <div class="pad">
-          <button type="button" class="btn btn-sm" id="tsL">◀</button>
-          <button type="button" class="btn btn-sm" id="tsR">↻</button>
-          <button type="button" class="btn btn-sm" id="tsRi">▶</button>
-          <button type="button" class="btn btn-sm" id="tsD">▼</button>
-        </div>
-      </div>
-    `,(root)=>{
-      const cv=root.querySelector("#tsCv"),ctx=cv.getContext("2d"),C=10,R=15,S=20;
-      const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]]];
-      let board,piece,score,iv;
-      function col(nx,ny,sh){for(let r=0;r<sh.length;r++)for(let c=0;c<sh[r].length;c++)if(sh[r][c]){const x=nx+c,y=ny+r;if(x<0||x>=C||y>=R||(y>=0&&board[y][x]))return true;}return false;}
-      function spawn(){const sh=shapes[Math.floor(Math.random()*shapes.length)].map(r=>[...r]);piece={sh,x:3,y:0};if(col(piece.x,piece.y,piece.sh)){clearInterval(iv);addCoins(Math.max(5,Math.floor(score/20)));alert("Tugadi! Ball: "+score);}}
-      function draw(){ctx.clearRect(0,0,cv.width,cv.height);for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(board[r][c]){ctx.fillStyle="#22d3ee";ctx.fillRect(c*S+1,r*S+1,S-2,S-2);}if(piece){ctx.fillStyle="#ec4899";piece.sh.forEach((row,r)=>row.forEach((v,c)=>{if(v)ctx.fillRect((piece.x+c)*S+1,(piece.y+r)*S+1,S-2,S-2);}));}}
-      function merge(){piece.sh.forEach((row,r)=>row.forEach((v,c)=>{if(v&&piece.y+r>=0)board[piece.y+r][piece.x+c]=1;}));for(let r=R-1;r>=0;r--)if(board[r].every(Boolean)){board.splice(r,1);board.unshift(Array(C).fill(0));score+=100;r++;}root.querySelector("#tsScore").textContent="Ball: "+score;spawn();}
-      function move(dx,dy){if(!col(piece.x+dx,piece.y+dy,piece.sh)){piece.x+=dx;piece.y+=dy;draw();}else if(dy>0){merge();draw();}}
-      function rot(){const n=piece.sh[0].map((_,i)=>piece.sh.map(r=>r[i]).reverse());if(!col(piece.x,piece.y,n)){piece.sh=n;draw();}}
-      board=Array.from({length:R},()=>Array(C).fill(0));score=0;spawn();draw();
-      iv=setInterval(()=>move(0,1),500);
-      root.querySelector("#tsL").addEventListener("click",()=>move(-1,0));
-      root.querySelector("#tsRi").addEventListener("click",()=>move(1,0));
-      root.querySelector("#tsD").addEventListener("click",()=>move(0,1));
-      root.querySelector("#tsR").addEventListener("click",rot);
-      return ()=>clearInterval(iv);
-    });
-  },
-  mines(g){
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="pad" style="margin-bottom:10px">
-          <button type="button" class="btn btn-sm" id="mnMode">🔍 Ochish</button>
-          <button type="button" class="btn btn-sm btn-cyan" id="mnNew">Yangi</button>
-        </div>
-        <div id="mnGrid" style="display:grid;grid-template-columns:repeat(6,42px);gap:4px;justify-content:center"></div>
-      </div>
-    `,(root)=>{
-      const N=6,M=5; let mines,open,flag,flagMode=false,done=false;
-      function adj(r,c){let k=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<N&&nc>=0&&nc<N&&mines[nr][nc])k++;}return k;}
-      function draw(){
-        const wrap=root.querySelector("#mnGrid");wrap.innerHTML="";
-        for(let r=0;r<N;r++)for(let c=0;c<N;c++){
-          const b=document.createElement("button");b.type="button";
-          let txt="",bg="var(--card2)";
-          if(open[r][c]){bg="#060a14";txt=mines[r][c]?"💣":(adj(r,c)||"");}else if(flag[r][c])txt="🚩";
-          b.textContent=txt;b.style.cssText=`width:42px;height:42px;border-radius:8px;border:1px solid var(--border);background:${bg};color:#fff;font-weight:800;cursor:pointer`;
-          b.addEventListener("click",()=>{
-            if(done)return;
-            if(flagMode){if(!open[r][c]){flag[r][c]=!flag[r][c];draw();}return;}
-            if(flag[r][c])return; open[r][c]=true;
-            if(mines[r][c]){done=true;draw();alert("💥 Mina!");return;}
-            draw();
-            if(open.flat().filter(Boolean).length===N*N-M){done=true;addCoins(25);alert("🏆 Yutdingiz! +25"); }
-          });
-          wrap.appendChild(b);
-        }
-      }
-      function init(){mines=Array.from({length:N},()=>Array(N).fill(false));open=Array.from({length:N},()=>Array(N).fill(false));flag=Array.from({length:N},()=>Array(N).fill(false));done=false;let p=0;while(p<M){const r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);if(!mines[r][c]){mines[r][c]=true;p++;}}draw();}
-      root.querySelector("#mnMode").addEventListener("click",e=>{flagMode=!flagMode;e.target.textContent=flagMode?"🚩 Bayroq":"🔍 Ochish";});
-      root.querySelector("#mnNew").addEventListener("click",init); init();
-    });
-  },
-  bj21(g){
-    openGameModal(`${g.icon} ${g.name}`,`
-      <div class="stage">
-        <div class="info-box">Krupier: <span id="b2D">?</span></div>
-        <div class="info-box">Siz: <span id="b2P">0</span></div>
-        <div id="b2Msg" style="font-weight:700;color:var(--amber);margin:10px 0"></div>
-        <div class="pad">
-          <button type="button" class="btn btn-sm btn-cyan" id="b2Hit">➕ Hit</button>
-          <button type="button" class="btn btn-sm btn-pink" id="b2Stand">✋ Stand</button>
-          <button type="button" class="btn btn-sm" id="b2New">🔄 Yangi</button>
-        </div>
-      </div>
-    `,(root)=>{
-      const card=()=>Math.min(11,Math.floor(Math.random()*10)+2);
-      let p,d,end;
-      function render(showD){root.querySelector("#b2P").textContent=`${p.join(" + ")} = ${p.reduce((a,b)=>a+b,0)}`;root.querySelector("#b2D").textContent=showD?`${d.join(" + ")} = ${d.reduce((a,b)=>a+b,0)}`:`${d[0]} + ?`;}
-      function start(){p=[card(),card()];d=[card(),card()];end=false;root.querySelector("#b2Msg").textContent="Karta oling yoki to‘xtang.";render(false);}
-      root.querySelector("#b2Hit").addEventListener("click",()=>{if(end)return;p.push(card());render(false);if(p.reduce((a,b)=>a+b,0)>21){end=true;render(true);root.querySelector("#b2Msg").textContent="💥 21 dan oshdi!";}});
-      root.querySelector("#b2Stand").addEventListener("click",()=>{if(end)return;end=true;while(d.reduce((a,b)=>a+b,0)<17)d.push(card());const ps=p.reduce((a,b)=>a+b,0),ds=d.reduce((a,b)=>a+b,0);render(true);if(ds>21||ps>ds){addCoins(20);root.querySelector("#b2Msg").textContent="🏆 Yutdingiz! (+20)";}else if(ps===ds)root.querySelector("#b2Msg").textContent="🤝 Durang!";else root.querySelector("#b2Msg").textContent="🤖 Krupier yutdi!";});
-      root.querySelector("#b2New").addEventListener("click",start); start();
-    });
+  // Navigatsiya
+  function openGame(id, title) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-' + id).classList.add('active');
+    document.getElementById('header-title').innerText = title;
+    document.getElementById('back-btn').style.display = 'block';
+    if(id === 'bunker') initBunkerDisaster();
   }
-};
 
-const grid = document.getElementById("gamesGrid");
-grid.innerHTML = GAMES.map(g=>`
-  <div class="card">
-    <div><div class="ico">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p></div>
-    <button type="button" class="btn btn-cyan btn-sm" data-gid="${g.id}">O‘ynash ▶</button>
-  </div>
-`).join("");
-grid.querySelectorAll("[data-gid]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.getAttribute("data-gid"),g=GAMES.find(x=>x.id===id);if(g&&RUNNERS[id])RUNNERS[id](g);}));
-document.getElementById("randomLaunchBtn").addEventListener("click",()=>{const g=GAMES[Math.floor(Math.random()*GAMES.length)];if(g&&RUNNERS[g.id])RUNNERS[g.id](g);});
-</script>
-</body>
-</html>
+  function goHome() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen-home').classList.add('active');
+    document.getElementById('header-title').innerText = '🎮 Party Hub';
+    document.getElementById('back-btn').style.display = 'none';
+  }
+
+  function shuffle(arr) {
+    return arr.sort(() => Math.random() - 0.5);
+  }
+
+  // --- 1. MAFIYA ---
+  let mafiaRoles = [], mafiaIdx = 0;
+  function startMafia() {
+    let total = parseInt(document.getElementById('mafia-players').value);
+    let mafias = parseInt(document.getElementById('mafia-count').value);
+    if (mafias >= total / 2) return alert("Mafiyalar soni o'yinchilar yarmidan kam bo'lishi kerak!");
+    
+    mafiaRoles = [];
+    for (let i = 0; i < mafias; i++) mafiaRoles.push({ name: "🔪 Mafiya", desc: "Kechasi tinch aholini yo'q qiling. Kunduzi o'zingizni oddiy fuqaro qilib ko'rsating." });
+    mafiaRoles.push({ name: "🩺 Shifokor", desc: "Har kecha bir kishini (o'zingizni ham) mafiya o'qidan saqlab qolishingiz mumkin." });
+    mafiaRoles.push({ name: "🕵️ Komissar", desc: "Har kecha bir o'yinchini tekshirib, uning mafiya yoki tinch aholi ekanini bilib olasiz." });
+    while (mafiaRoles.length < total) {
+      mafiaRoles.push({ name: "👨‍🌾 Tinch aholi", desc: "Kunduzgi muhokamada mafiyalarni aniqlab, ovoz berish orqali ularni chiqarib yuboring." });
+    }
+    mafiaRoles = shuffle(mafiaRoles);
+    mafiaIdx = 0;
+    document.getElementById('mafia-setup').style.display = 'none';
+    document.getElementById('mafia-play').style.display = 'block';
+    updateMafiaUI();
+  }
+  function updateMafiaUI() {
+    document.getElementById('mafia-turn').innerText = `${mafiaIdx + 1}-o'yinchi (Telefonni oling)`;
+    document.getElementById('mafia-secret').style.display = 'none';
+    document.getElementById('mafia-reveal-btn').style.display = 'block';
+    document.getElementById('mafia-next-btn').style.display = 'none';
+  }
+  function revealMafia() {
+    document.getElementById('mafia-role-name').innerText = mafiaRoles[mafiaIdx].name;
+    document.getElementById('mafia-role-desc').innerHTML = `<p>${mafiaRoles[mafiaIdx].desc}</p>`;
+    document.getElementById('mafia-secret').style.display = 'block';
+    document.getElementById('mafia-reveal-btn').style.display = 'none';
+    document.getElementById('mafia-next-btn').style.display = 'block';
+  }
+  function nextMafia() {
+    mafiaIdx++;
+    if (mafiaIdx >= mafiaRoles.length) {
+      alert("Barcha rollar taqsimlandi! O'yinni boshlang.");
+      document.getElementById('mafia-setup').style.display = 'block';
+      document.getElementById('mafia-play').style.display = 'none';
+    } else updateMafiaUI();
+  }
+
+  // --- 2. BUNKER ---
+  const disasters = [
+    "Yadroviy urush: Yer yuzida radiatsiya darajasi o'ta yuqori.",
+    "Zombi virusi: Havo orqali yuqadigan noma'lum virus tarqaldi.",
+    "Global muzlik: Harorat -60°C gacha tushib ketdi.",
+    "Asteroid zarbasi: Quyosh nuri chang bulutlari ortida qoldi."
+  ];
+  const jobs = ["Jarroh", "Quruvchi muhandis", "Dasturchi", "Fermer", "Harbiy", "Oshpaz", "Psixolog", "Kimyogar", "Mexanik", "O'qituvchi"];
+  const healths = ["To'liq sog'lom", "Astma kasalligi bor", "Ko'zi xira (-4)", "Allergiyasi kuchli", "Yuqumli gripp", "Sog'lom, lekin yuragi zaif"];
+  const hobbies = ["Ovchilik", "Birinchi yordam", "Shaxmat", "Gitara chalish", "Mexanika", "O'simlikshunoslik", "Pazandachilik"];
+  const items = ["Dorilar qutisi", "Ov miltig'i", "Urug'lar to'plami", "Asbob-uskunalar", "Suv filtri", "Ratsiya", "Quyosh batareyasi"];
+  
+  let bunkerCards = [], bunkerIdx = 0;
+  function initBunkerDisaster() {
+    document.getElementById('bunker-disaster').innerText = disasters[Math.floor(Math.random() * disasters.length)];
+  }
+  function startBunker() {
+    let total = parseInt(document.getElementById('bunker-players').value);
+    bunkerCards = [];
+    for(let i=0; i<total; i++) {
+      bunkerCards.push({
+        job: jobs[Math.floor(Math.random()*jobs.length)],
+        health: healths[Math.floor(Math.random()*healths.length)],
+        hobby: hobbies[Math.floor(Math.random()*hobbies.length)],
+        item: items[Math.floor(Math.random()*items.length)],
+        age: Math.floor(Math.random()*45) + 19
+      });
+    }
+    bunkerIdx = 0;
+    document.getElementById('bunker-setup').style.display = 'none';
+    document.getElementById('bunker-play').style.display = 'block';
+    updateBunkerUI();
+  }
+  function updateBunkerUI() {
+    document.getElementById('bunker-turn').innerText = `${bunkerIdx + 1}-o'yinchi kartasi`;
+    document.getElementById('bunker-secret').style.display = 'none';
+    document.getElementById('bunker-reveal-btn').style.display = 'block';
+    document.getElementById('bunker-next-btn').style.display = 'none';
+  }
+  function revealBunker() {
+    let c = bunkerCards[bunkerIdx];
+    document.getElementById('bunker-secret').innerHTML = `
+      <p><strong>Kasbi:</strong> ${c.job} (${c.age} yosh)</p>
+      <p><strong>Salomatligi:</strong> ${c.health}</p>
+      <p><strong>Xobbisi:</strong> ${c.hobby}</p>
+      <p><strong>Bagaji:</strong> ${c.item}</p>
+    `;
+    document.getElementById('bunker-secret').style.display = 'block';
+    document.getElementById('bunker-reveal-btn').style.display = 'none';
+    document.getElementById('bunker-next-btn').style.display = 'block';
+  }
+  function nextBunker() {
+    bunkerIdx++;
+    if (bunkerIdx >= bunkerCards.length) {
+      alert("Hamma o'z kartasini ko'rdi! Muhokamani boshlang.");
+      document.getElementById('bunker-setup').style.display = 'block';
+      document.getElementById('bunker-play').style.display = 'none';
+    } else updateBunkerUI();
+  }
+
+  // --- 3. BARMOQ RULETKA ---
+  const zone = document.getElementById('finger-zone');
+  const statusTxt = document.getElementById('finger-status');
+  const colors = ['#f43f5e', '#38bdf8', '#22c55e', '#eab308', '#a855f7', '#ec4899', '#14b8a6'];
+  let fingerTimer = null, winnerChosen = false;
+
+  zone.addEventListener('touchstart', handleTouches, {passive: false});
+  zone.addEventListener('touchmove', handleTouches, {passive: false});
+  zone.addEventListener('touchend', handleTouches, {passive: false});
+
+  function handleTouches(e) {
+    e.preventDefault();
+    if (winnerChosen && e.touches.length === 0) {
+      winnerChosen = false;
+      zone.innerHTML = '<span style="color:var(--muted); pointer-events:none;">Barmoqlarni shu yerga bosing...</span>';
+      statusTxt.innerText = "Hamma barmog'ini ekranga qo'ysin (2+ kishi)";
+      return;
+    }
+    if (winnerChosen) return;
+
+    const rect = zone.getBoundingClientRect();
+    zone.innerHTML = '';
+    for (let i = 0; i < e.touches.length; i++) {
+      let t = e.touches[i];
+      let dot = document.createElement('div');
+      dot.className = 'finger-dot';
+      dot.style.left = (t.clientX - rect.left) + 'px';
+      dot.style.top = (t.clientY - rect.top) + 'px';
+      dot.style.backgroundColor = colors[i % colors.length];
+      dot.style.color = colors[i % colors.length];
+      dot.dataset.idx = i;
+      zone.appendChild(dot);
+    }
+
+    clearTimeout(fingerTimer);
+    if (e.touches.length >= 2) {
+      statusTxt.innerText = "Qimirlamang! Tanlanmoqda...";
+      fingerTimer = setTimeout(() => {
+        let dots = zone.querySelectorAll('.finger-dot');
+        if (dots.length >= 2) {
+          winnerChosen = true;
+          let winIdx = Math.floor(Math.random() * dots.length);
+          dots.forEach((d, idx) => {
+            if (idx === winIdx) {
+              d.classList.add('finger-winner');
+              d.innerText = "👑";
+            } else {
+              d.style.opacity = '0.2';
+            }
+          });
+          statusTxt.innerText = "🎉 G'olib aniqlandi!";
+        }
+      }, 2500);
+    } else {
+      statusTxt.innerText = "Kamida 2 ta barmoq kerak...";
+    }
+  }
+
+  // --- 4. RANDOM HARF ---
+  const alphabet = "ABDEFGHIJKLMNOPQRSTUVXYZ".split("");
+  let usedLetters = [];
+  function generateLetter() {
+    let available = alphabet.filter(l => !usedLetters.includes(l));
+    if (available.length === 0) return alert("Barcha harflar tugadi!");
+    let chosen = available[Math.floor(Math.random() * available.length)];
+    usedLetters.push(chosen);
+    document.getElementById('letter-display').innerText = chosen;
+    document.getElementById('used-letters').innerText = "Ishlatilganlar: " + usedLetters.join(", ");
+  }
+  function resetLetters() {
+    usedLetters = [];
+    document.getElementById('letter-display').innerText = "?";
+    document.getElementById('used-letters').innerText = "Ishlatilganlar: yo'q";
+  }
+
+  // --- 5. JOSUS (SPY) ---
+  const locations = ["Maktab", "Kasalxona", "Aeroport", "Sirk", "Restoran", "Bank", "Plyaj", "Kosmik stansiya", "Metro", "Supermarket"];
+  let spyList = [], spyIdx = 0;
+  function startSpy() {
+    let total = parseInt(document.getElementById('spy-players').value);
+    let loc = locations[Math.floor(Math.random() * locations.length)];
+    spyList = Array(total - 1).fill(loc);
+    spyList.push("JOSUS");
+    spyList = shuffle(spyList);
+    spyIdx = 0;
+    document.getElementById('spy-setup').style.display = 'none';
+    document.getElementById('spy-play').style.display = 'block';
+    updateSpyUI();
+  }
+  function updateSpyUI() {
+    document.getElementById('spy-turn').innerText = `${spyIdx + 1}-o'yinchi`;
+    document.getElementById('spy-secret').style.display = 'none';
+    document.getElementById('spy-reveal-btn').style.display = 'block';
+    document.getElementById('spy-next-btn').style.display = 'none';
+  }
+  function revealSpy() {
+    let val = spyList[spyIdx];
