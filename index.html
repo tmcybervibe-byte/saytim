@@ -1,577 +1,1570 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CYBERTRADE // PRO — Futures & Spot Terminal</title>
-  <style>
-    :root {
-      --bg-base: #0b0e11;
-      --bg-panel: #14181d;
-      --bg-card: #1a1f26;
-      --bg-hover: #232a34;
-      --line: #272e38;
-      --txt: #e6ebf1;
-      --muted: #7c8796;
-      --up: #0ecb81;
-      --down: #f6465d;
-      --gold: #f0b90b;
-      --cyan: #22d3ee;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>GAME BAR UZ PRO — 30+ O‘yinlar Portali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060811;
+  --bg-2:#0b0f1d;
+  --surface:rgba(16,22,40,0.78);
+  --surface-2:rgba(24,33,58,0.92);
+  --border:rgba(148,163,184,0.16);
+  --border-glow:rgba(34,211,238,0.45);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --cyan:#22d3ee;
+  --violet:#a855f7;
+  --pink:#ec4899;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --rose:#f43f5e;
+  --radius:20px;
+  --radius-sm:12px;
+  --shadow:0 20px 50px rgba(0,0,0,0.55);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;padding:0;min-height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+body.light-mode{
+  --bg:#eef2ff;
+  --bg-2:#e2e8f0;
+  --surface:rgba(255,255,255,0.82);
+  --surface-2:rgba(241,245,249,0.96);
+  --border:rgba(15,23,42,0.12);
+  --text:#0f172a;
+  --muted:#475569;
+  --shadow:0 16px 40px rgba(15,23,42,0.12);
+}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Ambient Mesh Background */
+.ambient-bg{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;
+  background:radial-gradient(circle at 15% 15%, rgba(168,85,247,0.18), transparent 42%),
+             radial-gradient(circle at 85% 20%, rgba(34,211,238,0.16), transparent 45%),
+             radial-gradient(circle at 50% 85%, rgba(236,72,153,0.12), transparent 50%),
+             var(--bg);
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(75px);opacity:0.45;
+  animation:floatOrb 14s ease-in-out infinite alternate;
+}
+.orb-1{width:340px;height:340px;background:var(--violet);top:-80px;left:-70px}
+.orb-2{width:380px;height:380px;background:var(--cyan);top:25%;right:-110px;animation-delay:-4s}
+.orb-3{width:300px;height:300px;background:var(--pink);bottom:-80px;left:28%;animation-delay:-8s}
+@keyframes floatOrb{
+  0%{transform:translate(0,0) scale(1)}
+  100%{transform:translate(28px,-24px) scale(1.12)}
+}
 
-    body {
-      background: var(--bg-base);
-      color: var(--txt);
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-      font-size: 13px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      user-select: none;
-    }
+/* Top Navbar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  backdrop-filter:blur(18px);
+  background:rgba(6,8,17,0.72);
+  border-bottom:1px solid var(--border);
+  padding:12px 18px;
+}
+body.light-mode .topbar{background:rgba(255,255,255,0.78)}
+.topbar-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.brand-badge{
+  width:44px;height:44px;border-radius:14px;
+  background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));
+  display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;
+  box-shadow:0 0 24px rgba(34,211,238,0.35);
+}
+.brand-title{
+  font-family:'Syne',sans-serif;font-size:1.18rem;font-weight:800;letter-spacing:0.5px;
+  background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+body.light-mode .brand-title{
+  background:linear-gradient(90deg,#0f172a,#0284c7,#7e22ce);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.brand-sub{font-size:0.74rem;color:var(--muted);margin-top:-2px}
 
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 8px 14px;
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--line);
-    }
+.hud-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700;
+  cursor:pointer;transition:0.2s;
+}
+.pill:hover{border-color:var(--border-glow);transform:translateY(-1px)}
+.pill.coins{color:var(--amber)}
+.pill.lvl{color:var(--cyan)}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  display:grid;place-items:center;cursor:pointer;font-size:1rem;transition:0.2s;
+}
+.icon-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
 
-    .brand-box { display: flex; align-items: center; gap: 10px; }
-    .logo { font-weight: 800; font-size: 15px; letter-spacing: 0.08em; color: var(--gold); }
-    .badge-perp { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: rgba(240, 185, 11, 0.14); color: var(--gold); border: 1px solid rgba(240, 185, 11, 0.3); }
+/* Container */
+.container{max-width:1280px;margin:0 auto;padding:18px 18px 96px}
 
-    .pair-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .pair-btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--muted); padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; }
-    .pair-btn:hover { background: var(--bg-hover); color: var(--txt); }
-    .pair-btn.active { color: var(--txt); border-color: var(--gold); background: rgba(240, 185, 11, 0.12); }
+/* Hero Banner */
+.hero{
+  position:relative;border-radius:26px;padding:24px;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(34,211,238,0.14),rgba(168,85,247,0.16),rgba(236,72,153,0.12));
+  border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.35fr 0.85fr;gap:18px;align-items:center}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:999px;font-size:0.76rem;font-weight:700;
+  background:rgba(34,211,238,0.16);color:var(--cyan);border:1px solid rgba(34,211,238,0.35);
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-size:clamp(1.6rem,4vw,2.5rem);
+  line-height:1.12;margin:10px 0;
+}
+.hero p{color:var(--muted);margin:0 0 16px;font-size:0.96rem;max-width:620px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+  border:none;border-radius:14px;padding:11px 16px;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:0.92rem;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:0.18s;color:#fff;
+}
+.btn:active{transform:scale(0.97)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#041019;
+  box-shadow:0 8px 24px rgba(34,211,238,0.3);
+}
+.btn-secondary{
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+}
+.btn-accent{
+  background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;
+  box-shadow:0 8px 24px rgba(168,85,247,0.28);
+}
+.btn-sm{padding:7px 12px;font-size:0.82rem;border-radius:10px}
 
-    .ticker-stats { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-    .stat-item .lbl { font-size: 10.5px; color: var(--muted); display: block; }
-    .stat-item .val { font-size: 12.5px; font-weight: 700; }
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;
+}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:800;color:var(--cyan)}
+.stat-lbl{font-size:0.78rem;color:var(--muted);margin-top:2px}
 
-    .right-actions { display: flex; align-items: center; gap: 8px; }
-    .wallet-chip { background: var(--bg-card); border: 1px solid var(--line); padding: 6px 11px; border-radius: 8px; font-size: 12.5px; }
-    .wallet-chip b { color: var(--up); }
-    .btn-acc { background: var(--gold); color: #0b0e11; border: none; padding: 7px 13px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer; }
+/* Search & Filter */
+.controls{
+  display:flex;flex-direction:column;gap:12px;margin-bottom:20px;
+}
+.search-wrap{position:relative}
+.search-input{
+  width:100%;padding:13px 16px 13px 42px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  font-family:'Outfit',sans-serif;font-size:0.95rem;outline:none;transition:0.2s;
+}
+.search-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.16)}
+.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:0.7}
 
-    .terminal-grid { display: grid; grid-template-columns: 1fr 250px 300px; gap: 6px; padding: 6px; flex: 1; }
-    @media (max-width: 1100px) {
-      .terminal-grid { grid-template-columns: 1fr 260px; }
-      .orderbook-col { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    }
-    @media (max-width: 760px) {
-      .terminal-grid { grid-template-columns: 1fr; }
-      .orderbook-col { grid-template-columns: 1fr; }
-    }
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{
+  white-space:nowrap;padding:8px 14px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  font-weight:700;font-size:0.84rem;cursor:pointer;transition:0.2s;
+}
+.cat-btn.active,.cat-btn:hover{
+  color:#041019;background:linear-gradient(135deg,var(--cyan),#67e8f9);
+  border-color:transparent;
+}
 
-    .panel { background: var(--bg-panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-    .panel-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.015); font-size: 12px; font-weight: 600; }
+/* Section Headers & Grid */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.sec-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin:0}
+.games-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;
+}
+.game-card{
+  position:relative;border-radius:var(--radius);padding:16px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  transition:0.22s;cursor:pointer;overflow:hidden;
+}
+.game-card:hover{
+  transform:translateY(-4px);border-color:var(--border-glow);
+  box-shadow:0 16px 36px rgba(0,0,0,0.38);
+}
+.game-card.is-new::after{
+  content:"YANGI";position:absolute;top:12px;right:12px;
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:800;
+  padding:3px 8px;border-radius:999px;
+  background:linear-gradient(90deg,var(--pink),var(--amber));color:#fff;
+}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.g-icon{
+  width:50px;height:50px;border-radius:15px;display:grid;place-items:center;
+  font-size:1.55rem;background:var(--surface-2);border:1px solid var(--border);flex-shrink:0;
+}
+.fav-btn{
+  background:transparent;border:none;font-size:1.2rem;cursor:pointer;
+  color:var(--muted);transition:0.18s;padding:2px;
+}
+.fav-btn.active{color:var(--pink);transform:scale(1.15)}
+.g-name{font-size:1.06rem;font-weight:800;margin:0}
+.g-cat{font-size:0.74rem;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.g-desc{font-size:0.84rem;color:var(--muted);margin:0;line-height:1.4}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border)}
+.g-best{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--amber)}
 
-    .chart-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--line); }
-    .tf-pills { display: flex; gap: 4px; }
-    .tf-pill { background: var(--bg-card); border: 1px solid transparent; color: var(--muted); padding: 3px 8px; border-radius: 5px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-    .tf-pill.active { color: var(--gold); border-color: rgba(240, 185, 11, 0.4); background: rgba(240, 185, 11, 0.1); }
-    .ma-legend { display: flex; gap: 10px; font-size: 11px; color: var(--muted); }
-    #mainChart { width: 100%; height: 350px; display: block; background: var(--bg-base); cursor: crosshair; }
+/* Mobile Bottom Bar */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:45;
+  backdrop-filter:blur(18px);background:rgba(6,8,17,0.88);
+  border-top:1px solid var(--border);padding:8px 12px;
+  justify-content:space-around;
+}
+body.light-mode .bottom-nav{background:rgba(255,255,255,0.9)}
+@media(max-width:768px){.bottom-nav{display:flex}}
+.bnav-btn{
+  background:none;border:none;color:var(--muted);font-size:0.72rem;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;
+}
+.bnav-btn.active{color:var(--cyan)}
+.bnav-btn span{font-size:1.15rem}
 
-    .orderbook-col { display: flex; flex-direction: column; gap: 6px; }
-    .ob-list { padding: 6px 10px; font-family: monospace; font-size: 11.5px; }
-    .ob-row { display: flex; justify-content: space-between; padding: 2.5px 4px; border-radius: 3px; }
-    .ob-ask { color: var(--down); }
-    .ob-bid { color: var(--up); }
-    .ob-mid { text-align: center; padding: 6px; margin: 4px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); font-weight: 700; font-size: 13px; }
+/* Modal Overlay */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:60;display:none;
+  background:rgba(3,5,12,0.82);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:12px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:860px;max-height:92vh;overflow-y:auto;
+  border-radius:24px;background:var(--bg-2);border:1px solid var(--border);
+  box-shadow:var(--shadow);padding:18px;position:relative;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px;
+}
+.modal-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin:0}
+.close-btn{
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);font-size:1.1rem;cursor:pointer;
+}
 
-    .trade-box { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-card); padding: 3px; border-radius: 8px; border: 1px solid var(--line); }
-    .mode-btn { background: transparent; border: none; color: var(--muted); padding: 6px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .mode-btn.active { background: var(--bg-hover); color: var(--txt); }
-    .field-lbl { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
-    .inp { width: 100%; background: var(--bg-card); border: 1px solid var(--line); color: var(--txt); padding: 8px 10px; border-radius: 7px; font-size: 13px; }
-    .inp:focus { outline: none; border-color: var(--gold); }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .chip-btn { background: var(--bg-card); border: 1px solid var(--line); color: var(--muted); padding: 5px 0; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-    .chip-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(34, 211, 238, 0.1); }
-    .tpsl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .info-summary { background: var(--bg-card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; }
-    .info-line { display: flex; justify-content: space-between; color: var(--muted); }
-    .info-line span:last-child { color: var(--txt); font-weight: 600; }
-    .action-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 2px; }
-    .btn-long { background: var(--up); color: #051b12; border: none; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    .btn-short { background: var(--down); color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: 800; cursor: pointer; }
-    .feedback { font-size: 11.5px; min-height: 16px; text-align: center; }
-
-    .bottom-dock { padding: 0 6px 8px; }
-    .dock-tabs { display: flex; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
-    .dock-tab { background: none; border: none; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; padding-bottom: 4px; }
-    .dock-tab.active { color: var(--gold); border-bottom: 2px solid var(--gold); }
-    .tbl-box { padding: 8px 12px 12px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 7px 6px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
-    th { color: var(--muted); font-size: 11px; }
-    .btn-close { background: var(--bg-card); color: var(--txt); border: 1px solid var(--line); padding: 3px 8px; border-radius: 5px; font-size: 11px; cursor: pointer; }
-    .pos { color: var(--up); }
-    .neg { color: var(--down); }
-
-    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.76); display: none; align-items: center; justify-content: center; z-index: 200; padding: 14px; }
-    .overlay.show { display: flex; }
-    .modal-card { background: var(--bg-panel); border: 1px solid var(--line); border-radius: 14px; width: 100%; max-width: 390px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; }
-    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .metric { background: var(--bg-card); border: 1px solid var(--line); border-radius: 9px; padding: 10px; }
-    .metric .t { font-size: 11px; color: var(--muted); }
-    .metric .n { font-size: 14.5px; font-weight: 700; margin-top: 3px; }
-  </style>
+/* Shared Game UI */
+.g-stage{
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:16px;min-height:260px;
+}
+.g-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.g-badge{
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700;
+  padding:6px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);
+}
+.pad-grid{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin-top:10px}
+.pad-btn{
+  height:48px;border-radius:12px;border:1px solid var(--border);
+  background:var(--surface-2);color:var(--text);font-size:1.1rem;font-weight:800;cursor:pointer;
+}
+.pad-btn:active{background:var(--cyan);color:#041019}
+.toast{
+  position:fixed;bottom:76px;right:18px;z-index:90;
+  background:var(--surface-2);border:1px solid var(--cyan);color:var(--text);
+  padding:10px 16px;border-radius:14px;font-weight:700;font-size:0.86rem;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:0.25s;pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-box">
-      <div class="logo">CYBERTRADE // PRO</div>
-      <span class="badge-perp">FUTURES</span>
-    </div>
-    <div class="pair-bar">
-      <button class="pair-btn active" onclick="selectPair('BTC', this)">BTC/USDT</button>
-      <button class="pair-btn" onclick="selectPair('ETH', this)">ETH/USDT</button>
-      <button class="pair-btn" onclick="selectPair('TON', this)">TON/USDT</button>
-      <button class="pair-btn" onclick="selectPair('SOL', this)">SOL/USDT</button>
-    </div>
-    <div class="ticker-stats">
-      <div class="stat-item"><span class="lbl">Mark Narxi</span><span class="val" id="markPrice">$0.00</span></div>
-      <div class="stat-item"><span class="lbl">24s O‘zgarish</span><span class="val pos" id="change24h">+0.00%</span></div>
-      <div class="stat-item"><span class="lbl">24s Hajm</span><span class="val" id="vol24h">142.8M</span></div>
-    </div>
-    <div class="right-actions">
-      <div class="wallet-chip">Balans: <b id="topBal">$0.00</b></div>
-      <button class="btn-acc" onclick="openAccount()">Profil</button>
-    </div>
-  </header>
+<div class="ambient-bg">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
 
-  <main class="terminal-grid">
-    <section class="panel">
-      <div class="chart-toolbar">
-        <div class="tf-pills">
-          <button class="tf-pill active" onclick="setTf(1000, this)">1s</button>
-          <button class="tf-pill" onclick="setTf(3000, this)">3s</button>
-          <button class="tf-pill" onclick="setTf(5000, this)">5s</button>
-        </div>
-        <div class="ma-legend">
-          <span style="color:#f0b90b;">● MA(7)</span>
-          <span style="color:#22d3ee;">● MA(25)</span>
-          <span style="color:#7c8796;">▮ Vol</span>
-        </div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand" onclick="switchView('home')">
+      <div class="brand-badge">GB</div>
+      <div>
+        <div class="brand-title">GAME BAR UZ PRO</div>
+        <div class="brand-sub">30 ta o‘yin • Party, Arkada, Mantiq & Karta</div>
       </div>
-      <canvas id="mainChart"></canvas>
-    </section>
+    </div>
 
-    <section class="orderbook-col">
-      <div class="panel">
-        <div class="panel-head"><span>Order Book</span><span style="color:var(--muted);font-size:11px;">USDT</span></div>
-        <div class="ob-list" id="asksBox"></div>
-        <div class="ob-mid" id="midSpread">$0.00</div>
-        <div class="ob-list" id="bidsBox"></div>
-      </div>
-    </section>
+    <div class="hud-pills">
+      <div class="pill coins" title="Tangalar" onclick="openProfileModal()">🪙 <span id="hudCoins">0</span></div>
+      <div class="pill lvl" title="Daraja" onclick="openProfileModal()">⚡ LVL <span id="hudLvl">1</span></div>
+      <button class="icon-btn" id="soundToggle" title="Ovoz" onclick="toggleSound()">🔊</button>
+      <button class="icon-btn" id="themeToggle" title="Tema" onclick="toggleTheme()">🌙</button>
+      <button class="btn btn-sm btn-secondary" onclick="openProfileModal()">👤 Profil</button>
+    </div>
+  </div>
+</header>
 
-    <aside class="panel">
-      <div class="panel-head"><span>Buyurtma</span><span id="pairBadge" style="color:var(--gold);">BTC/USDT</span></div>
-      <div class="trade-box">
-        <div class="mode-switch">
-          <button class="mode-btn active" id="modeMarket" onclick="setOrderMode('MARKET')">Market</button>
-          <button class="mode-btn" id="modeLimit" onclick="setOrderMode('LIMIT')">Limit</button>
+<main class="container">
+  <section class="hero" id="heroSection">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-tag">🔥 YANGI: TETRIS, SAPYOR, FLAPPY & 21 BLACKJACK</span>
+        <h1>Do‘stlar davrasi va yolg‘iz o‘ynash uchun barcha o‘yinlar bitta joyda</h1>
+        <p>Bunker, Buzuq telefon, Random harf va Mafia’dan tortib Tetris, Sapyor, Flappy Neon va 21 gacha — hammasini brauzerning o‘zida o‘ynang, rekord va tangalar yig‘ing.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="launchRandomGame()">🎲 Tasodifiy o‘yin</button>
+          <button class="btn btn-accent" onclick="openGame('tetris')">🧱 Tetrisni boshlash</button>
+          <button class="btn btn-secondary" onclick="openGame('bunker')">🛡️ Bunker o‘yini</button>
         </div>
-        <div id="limitPriceWrap" style="display:none;">
-          <div class="field-lbl"><span>Limit narxi (USDT)</span></div>
-          <input type="number" class="inp" id="limitPriceInput" step="any" placeholder="Kirish narxi" />
-        </div>
-        <div>
-          <div class="field-lbl"><span>Yelka</span><span id="levText" style="color:var(--gold);">10x</span></div>
-          <div class="grid-4" id="levGroup">
-            <button class="chip-btn" onclick="setLeverage(1, this)">1x</button>
-            <button class="chip-btn" onclick="setLeverage(5, this)">5x</button>
-            <button class="chip-btn active" onclick="setLeverage(10, this)">10x</button>
-            <button class="chip-btn" onclick="setLeverage(20, this)">20x</button>
-          </div>
-        </div>
-        <div>
-          <div class="field-lbl"><span>Marja (USDT)</span><span id="availBalText">Mavjud: $0.00</span></div>
-          <input type="number" class="inp" id="marginInput" placeholder="0.00" min="0" step="any" oninput="updateOrderPreview()" />
-        </div>
-        <div class="grid-4">
-          <button class="chip-btn" onclick="applyPct(0.25)">25%</button>
-          <button class="chip-btn" onclick="applyPct(0.50)">50%</button>
-          <button class="chip-btn" onclick="applyPct(0.75)">75%</button>
-          <button class="chip-btn" onclick="applyPct(1.00)">100%</button>
-        </div>
-        <div class="tpsl-row">
-          <div><div class="field-lbl"><span>Take Profit ($)</span></div><input type="number" class="inp" id="tpInput" placeholder="Ixtiyoriy" step="any" /></div>
-          <div><div class="field-lbl"><span>Stop Loss ($)</span></div><input type="number" class="inp" id="slInput" placeholder="Ixtiyoriy" step="any" /></div>
-        </div>
-        <div class="info-summary">
-          <div class="info-line"><span>Hajm (Pozitsiya)</span><span id="estSize">$0.00</span></div>
-          <div class="info-line"><span>Taxminiy Liq.</span><span id="estLiq">—</span></div>
-        </div>
-        <div class="action-pair">
-          <button class="btn-long" onclick="submitOrder('LONG')">Long / Buy</button>
-          <button class="btn-short" onclick="submitOrder('SHORT')">Short / Sell</button>
-        </div>
-        <div class="feedback" id="tradeFeedback"></div>
       </div>
-    </aside>
-  </main>
-
-  <section class="bottom-dock">
-    <div class="panel">
-      <div class="dock-tabs">
-        <button class="dock-tab active" onclick="switchDock('positions', this)">Ochiq pozitsiyalar</button>
-        <button class="dock-tab" onclick="switchDock('history', this)">Buyurtmalar tarixi</button>
-        <button class="dock-tab" onclick="switchDock('markets', this)">Bozor juftliklari</button>
-      </div>
-      <div class="tbl-box" id="dockPositions">
-        <table>
-          <thead><tr><th>Juftlik</th><th>Yo‘nalish</th><th>Marja</th><th>Kirish</th><th>TP / SL</th><th>Unrealized PnL</th><th>Amal</th></tr></thead>
-          <tbody id="posTbody"></tbody>
-        </table>
-      </div>
-      <div class="tbl-box" id="dockHistory" style="display:none;">
-        <table>
-          <thead><tr><th>Juftlik</th><th>Yo‘nalish</th><th>Kirish</th><th>Chiqish</th><th>Realized PnL</th></tr></thead>
-          <tbody id="histTbody"></tbody>
-        </table>
-      </div>
-      <div class="tbl-box" id="dockMarkets" style="display:none;">
-        <table>
-          <thead><tr><th>Juftlik</th><th>Oxirgi narx</th><th>24s O‘zgarish</th><th>24s Hajm</th></tr></thead>
-          <tbody id="mktTbody"></tbody>
-        </table>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-val" id="totalGamesCount">30</div>
+          <div class="stat-lbl">Tayyor o‘yinlar</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statPlayed">0</div>
+          <div class="stat-lbl">O‘ynalgan sessiyalar</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statBestSum">0</div>
+          <div class="stat-lbl">Jami rekord ball</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statAchCount">0/6</div>
+          <div class="stat-lbl">Yutuqlar (Achievements)</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="overlay" id="accOverlay">
-    <div class="modal-card">
-      <div class="modal-top"><h3 style="font-size:15px;">Hisob va Balans</h3><button class="chip-btn" style="padding:4px 9px;" onclick="closeAccount()">✕</button></div>
-      <div class="metric-grid">
-        <div class="metric"><div class="t">Joriy balans</div><div class="n pos" id="accBal">$0.00</div></div>
-        <div class="metric"><div class="t">Yopilgan bitimlar</div><div class="n" id="accCount">0</div></div>
-      </div>
-      <div>
-        <div class="field-lbl"><span>Promokod</span></div>
-        <input type="text" class="inp" id="promoCodeInp" placeholder="Kodni kiriting" />
-        <button class="btn-acc" style="width:100%;margin-top:8px;padding:9px;" onclick="redeemPromo()">Faollashtirish</button>
-        <div class="feedback" id="promoFeedback" style="margin-top:6px;"></div>
-      </div>
-      <button class="chip-btn" style="width:100%;padding:8px;color:var(--down);border-color:rgba(246,70,93,0.35);" onclick="resetAccount()">Balansni nolga tushirish</button>
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-ico">🔎</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="O‘yin nomini yozing (masalan: tetris, bunker, sapyor, 21, iloncha)..." oninput="renderCatalog()">
     </div>
+    <div class="cats" id="categoryBar"></div>
   </div>
-  <script>
-    let balance = parseFloat(localStorage.getItem('ct_pro_bal_v1'));
-    if (isNaN(balance)) balance = 0;
-    let positions = JSON.parse(localStorage.getItem('ct_pro_pos_v1') || '[]');
-    let historyLog = JSON.parse(localStorage.getItem('ct_pro_hist_v1') || '[]');
 
-    let activePair = 'BTC', leverage = 10, orderMode = 'MARKET', tfMs = 1000, hoverPos = null;
+  <div id="recentSection" style="display:none">
+    <div class="sec-head"><h2 class="sec-title">🕒 Oxirgi o‘ynalganlar</h2></div>
+    <div class="games-grid" id="recentGrid"></div>
+  </div>
 
-    const marketData = {
-      BTC: { price: 89240.50, chg: 2.84, vol: '1.42B', step: 155, dec: 2, candles: [] },
-      ETH: { price: 3310.20,  chg: 1.62, vol: '684M',  step: 14,  dec: 2, candles: [] },
-      TON: { price: 5.640,    chg: 4.15, vol: '192M',  step: 0.08,dec: 3, candles: [] },
-      SOL: { price: 194.80,   chg: -0.94,vol: '518M',  step: 1.9, dec: 2, candles: [] }
-    };
+  <div class="sec-head">
+    <h2 class="sec-title" id="catalogTitle">🎮 Barcha o‘yinlar</h2>
+    <span class="g-badge" id="catalogCount">30 ta</span>
+  </div>
+  <div class="games-grid" id="gamesGrid"></div>
+</main>
 
-    function seedSeries(sym) {
-      const m = marketData[sym]; m.candles = []; let p = m.price;
-      for (let i = 0; i < 56; i++) {
-        const open = p, move = (Math.random() - 0.49) * m.step;
-        const close = Math.max(0.01, open + move);
-        const high = Math.max(open, close) + Math.random() * m.step * 0.45;
-        const low = Math.max(0.01, Math.min(open, close) - Math.random() * m.step * 0.45);
-        m.candles.push({ open, high, low, close, volume: Math.round(120 + Math.random() * 880) });
-        p = close;
-      }
-      m.price = p;
-    }
-    Object.keys(marketData).forEach(seedSeries);
+<nav class="bottom-nav">
+  <button class="bnav-btn active" id="bnavHome" onclick="switchView('home')"><span>🏠</span>Asosiy</button>
+  <button class="bnav-btn" id="bnavParty" onclick="quickCategory('Party')"><span>🎉</span>Party</button>
+  <button class="bnav-btn" id="bnavArcade" onclick="quickCategory('Arkada')"><span>🕹️</span>Arkada</button>
+  <button class="bnav-btn" id="bnavFavs" onclick="switchView('favs')"><span>💖</span>Sevimli</button>
+  <button class="bnav-btn" onclick="openProfileModal()"><span>👤</span>Profil</button>
+</nav>
 
-    function persist() {
-      localStorage.setItem('ct_pro_bal_v1', balance.toFixed(2));
-      localStorage.setItem('ct_pro_pos_v1', JSON.stringify(positions));
-      localStorage.setItem('ct_pro_hist_v1', JSON.stringify(historyLog));
-    }
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <h3 class="modal-title" id="modalTitle">O‘yin</h3>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
 
-    function fmtMoney(v) { return '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+<div class="toast" id="toastBox"></div>
+<script>
+const STORAGE_KEY = "GAME_BAR_UZ_PRO_V1";
 
-    function digestCode(str) {
-      let h = 5381;
-      for (let i = 0; i < str.length; i++) h = (((h << 5) + h) + str.charCodeAt(i)) & 0xffffffff;
-      return (h >>> 0).toString(16);
-    }
+const DEFAULT_STATE = {
+  name: "Yusuf",
+  avatar: "🥷",
+  coins: 150,
+  xp: 0,
+  playedCount: 0,
+  sound: true,
+  light: false,
+  favs: ["tetris", "bunker", "minesweeper", "blackjack"],
+  recent: [],
+  scores: {},
+  achievements: []
+};
 
-    function openAccount() { document.getElementById('promoFeedback').textContent = ''; document.getElementById('accOverlay').classList.add('show'); syncHeaderAndAccount(); }
-    function closeAccount() { document.getElementById('accOverlay').classList.remove('show'); }
+let state = loadState();
+let activeCategory = "Barchasi";
+let activeView = "home";
+let cleanupGame = null;
 
-    function redeemPromo() {
-  const raw = document.getElementById('promoCodeInp').value.trim().toLowerCase();
-  const fb = document.getElementById('promoFeedback');
+const CATEGORIES = [
+  { id: "Barchasi", label: "✨ Barchasi" },
+  { id: "Party", label: "🎉 Party / Davra" },
+  { id: "Arkada", label: "🕹️ Arkada" },
+  { id: "Mantiqiy", label: "🧠 Mantiqiy" },
+  { id: "Tezlik", label: "⚡ Tezlik & Refleks" },
+  { id: "Karta", label: "🃏 Karta & Omad" }
+];
 
-  // Belgilar kodlari yig'indisi orqali yashirin tekshiruv ("yusuf" -> 121+117+115+117+102 = 572)
-  let sum = 0;
-  for (let i = 0; i < raw.length; i++) {
-    sum += raw.charCodeAt(i) * (i + 1) + 7;
+const GAMES = [
+  // Yangi 4 ta mashhur o'yin
+  { id:"tetris", name:"Tetris Neon", cat:"Arkada", icon:"🧱", isNew:true, desc:"Bloklarni aylantirib, qatorlarni to‘ldiring va levelni ko‘taring." },
+  { id:"minesweeper", name:"Sapyor (Minesweeper)", cat:"Mantiqiy", icon:"💣", isNew:true, desc:"Minalarga tegmasdan barcha xavfsiz kataklarni oching. Bayroq rejimini ishlating!" },
+  { id:"flappy", name:"Flappy Neon", cat:"Arkada", icon:"🐦", isNew:true, desc:"Qanot qoqib, ustunlar orasidan o‘ting va rekord tangalar yig‘ing." },
+  { id:"blackjack", name:"21 (Blackjack)", cat:"Karta", icon:"🃏", isNew:true, desc:"Krupierga qarshi 21 ballga yaqinlashing: Hit, Stand yoki Double qiling." },
+
+  // Avvalgi Party o'yinlari
+  { id:"bunker", name:"Bunker", cat:"Party", icon:"🛡️", desc:"Apokalipsisdan omon qolish: har bir o‘yinchiga kasb, bagaj, sog‘liq va fobiya tushadi." },
+  { id:"broken_phone", name:"Buzuq telefon", cat:"Party", icon:"📞", desc:"Birinchi o‘yinchi gap yozadi, keyingisi rasm chizadi, uchinchisi rasmga qarab gap topadi." },
+  { id:"random_letter", name:"Random harf", cat:"Party", icon:"🔤", desc:"Tasodifiy harf, mavzular va STOP taymeri — do‘stlar bilan so‘z bellashuvi." },
+  { id:"mafia", name:"Mafia Yordamchisi", cat:"Party", icon:"🕵️", desc:"Rollarni yashirin ko‘rish, tun/kun taymeri va ovoz berish boshqaruv paneli." },
+  { id:"spy", name:"Ayg‘oqchi (Spyfall)", cat:"Party", icon:"🕶️", desc:"Hamma joyni biladi, faqat bitta ayg‘oqchi joyni topishi kerak." },
+  { id:"most_likely", name:"Kim ko‘proq?", cat:"Party", icon:"👉", desc:"Davra uchun qiziqarli va kulgili savollar kartochkalari." },
+  { id:"finger_roulette", name:"Barmoq ruletkasi", cat:"Party", icon:"🖐️", desc:"Barmoqlarni ekranga qo‘ying — tasodifiy bitta odamni tanlaydi." },
+  { id:"truth_dare", name:"Haqiqat yoki Jasorat", cat:"Party", icon:"🔥", desc:"Do‘stlar davrasi uchun savollar va qiziqarli topshiriqlar." },
+  { id:"alias", name:"Alias (So‘z tushuntirish)", cat:"Party", icon:"💬", desc:"Taqiqlangan so‘zsiz vaqt ichida jamoadoshga so‘zni tushuntiring." },
+
+  // Arkada
+  { id:"snake", name:"Neon Iloncha", cat:"Arkada", icon:"🐍", desc:"Klassik iloncha o‘yini: meva yeng, o‘sing va devorga urilmang." },
+  { id:"g2048", name:"2048 Neon", cat:"Arkada", icon:"🔢", desc:"Bir xil sonlarni qo‘shib 2048 va undan yuqori katakka yeting." },
+  { id:"brick", name:"Brick Breaker", cat:"Arkada", icon:"🏓", desc:"Platforma va koptok yordamida barcha g‘ishtlarni sindiring." },
+  { id:"space_dodge", name:"Kosmik Qochish", cat:"Arkada", icon:"🚀", desc:"Meteorlar yomg‘iridan omon qoling va masofa yig‘ing." },
+  { id:"clicker", name:"Cyber Clicker", cat:"Arkada", icon:"⚡", desc:"Tez bosib tanga yig‘ing, avto-bosish va kuchaytirgichlar sotib oling." },
+  { id:"dino", name:"Tungi Dino", cat:"Arkada", icon:"🦖", desc:"Kaktuslar ustidan sakrab, yuqori tezlikda uzoqqa yuguring." },
+
+  // Mantiqiy
+  { id:"ttt", name:"X-O (Tic-Tac-Toe)", cat:"Mantiqiy", icon:"❌", desc:"Aqlli botga qarshi 3 ta ketma-ket belgini tering." },
+  { id:"memory", name:"Xotira Kartalari", cat:"Mantiqiy", icon:"🧠", desc:"Yashirin juftliklarni eng kam urinishda toping." },
+  { id:"math_rush", name:"Tezkor Matematika", cat:"Mantiqiy", icon:"➕", desc:"Vaqt tugaguncha misollarni to‘g‘ri yechib ketma-ketlik (combo) qiling." },
+  { id:"word_guess", name:"Yashirin So‘z", cat:"Mantiqiy", icon:"🔡", desc:"Harflarni topib, yashirin IT va o‘yin so‘zini kashf eting." },
+  { id:"lights_out", name:"Chiroqlar (Lights Out)", cat:"Mantiqiy", icon:"💡", desc:"Barcha chiroqlarni o‘chirish uchun kam harakat bilan yechim toping." },
+
+  // Tezlik
+  { id:"reaction", name:"Reaksiya Testi", cat:"Tezlik", icon:"⏱️", desc:"Rang o‘zgarishi bilanoq bosing va millisekundlik refleksingizni sinang." },
+  { id:"aim", name:"Aim Trainer", cat:"Tezlik", icon:"🎯", desc:"20 soniya ichida paydo bo‘lgan nishonlarni aniq va tez uring." },
+  { id:"cps", name:"CPS Tezlik Testi", cat:"Tezlik", icon:"🖱️", desc:"5 soniyada sekundiga necha marta bosa olasiz?" },
+  { id:"color_match", name:"Rang vs So‘z", cat:"Tezlik", icon:"🎨", desc:"Matn ma’nosiga emas, yozuvning haqiqiy rangiga qarab tanlang." },
+
+  // Karta & Omad
+  { id:"dice", name:"Zar Duelli", cat:"Karta", icon:"🎲", desc:"Botga qarshi zar tashlang va yuqori ball bilan g‘alaba qozoning." },
+  { id:"roulette_wheel", name:"Omad G‘ildiragi", cat:"Karta", icon:"🎡", desc:"G‘ildirakni aylantirib tanga, XP yoki maxsus bonus yutib oling." }
+];
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? {...DEFAULT_STATE, ...JSON.parse(raw)} : {...DEFAULT_STATE};
+  }catch{ return {...DEFAULT_STATE}; }
+}
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateHUD();
+}
+function showToast(msg){
+  const el = document.getElementById("toastBox");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>el.classList.remove("show"), 2400);
+}
+
+/* Web Audio Sound Effects */
+const AudioEngine = (() => {
+  let ctx = null;
+  function getCtx(){
+    if(!state.sound) return null;
+    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if(ctx.state === "suspended") ctx.resume().catch(()=>{});
+    return ctx;
   }
+  function tone(freq=520, dur=0.09, type="sine", vol=0.08, delay=0){
+    const c = getCtx(); if(!c) return;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, c.currentTime + delay);
+    g.gain.setValueAtTime(vol, c.currentTime + delay);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + delay + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(c.currentTime + delay);
+    o.stop(c.currentTime + delay + dur);
+  }
+  return {
+    click: () => tone(640, 0.05, "triangle", 0.06),
+    move: () => tone(360, 0.04, "sine", 0.04),
+    score: () => { tone(587, 0.07, "triangle", 0.07, 0); tone(880, 0.11, "triangle", 0.07, 0.06); },
+    win: () => { [523,659,784,1046].forEach((f,i)=>tone(f,0.12,"triangle",0.08,i*0.07)); },
+    fail: () => { tone(240, 0.14, "sawtooth", 0.07, 0); tone(160, 0.2, "sawtooth", 0.07, 0.1); }
+  };
+})();
 
-  if (raw.length === 5 && sum === 1767) {
-    balance += 10000;
-    persist();
-    syncHeaderAndAccount();
-    updateOrderPreview();
-    document.getElementById('promoCodeInp').value = 'yusuf';
-    fb.className = 'feedback pos';
-    fb.textContent = 'Balans +$10,000.00 ga to‘ldirildi.';
+function toggleSound(){
+  state.sound = !state.sound;
+  saveState();
+  document.getElementById("soundToggle").textContent = state.sound ? "🔊" : "🔇";
+  showToast(state.sound ? "Ovoz yoqildi" : "Ovoz o‘chirildi");
+}
+function toggleTheme(){
+  state.light = !state.light;
+  document.body.classList.toggle("light-mode", state.light);
+  saveState();
+  document.getElementById("themeToggle").textContent = state.light ? "☀️" : "🌙";
+}
+function rewardPlayer(gameId, score=0, coinsEarned=10, xpEarned=25){
+  state.playedCount += 1;
+  state.coins += coinsEarned;
+  state.xp += xpEarned;
+  if(!state.recent.includes(gameId)) state.recent.unshift(gameId);
+  else {
+    state.recent = [gameId, ...state.recent.filter(x=>x!==gameId)];
+  }
+  state.recent = state.recent.slice(0, 6);
+  const prevBest = state.scores[gameId] || 0;
+  if(score > prevBest) state.scores[gameId] = score;
+  checkAchievements();
+  saveState();
+}
+function checkAchievements(){
+  const unlock = (id, title) => {
+    if(!state.achievements.includes(id)){
+      state.achievements.push(id);
+      state.coins += 50;
+      showToast(`🏆 Yutuq ochildi: ${title} (+50 🪙)`);
+    }
+  };
+  if(state.playedCount >= 1) unlock("first_play", "Birinchi qadam");
+  if(state.playedCount >= 10) unlock("ten_plays", "10 ta sessiya");
+  if(state.coins >= 300) unlock("rich_300", "300 tanga egasi");
+  if((state.scores.tetris || 0) >= 500) unlock("tetris_500", "Tetris Ustasi");
+  if((state.scores.minesweeper || 0) >= 100) unlock("sapyor_win", "Sapyor Mutaxassisi");
+  if((state.scores.blackjack || 0) >= 200) unlock("bj_200", "21 Qiroli");
+}
+function getLevel(){ return Math.floor(state.xp / 100) + 1; }
+function updateHUD(){
+  document.getElementById("hudCoins").textContent = state.coins;
+  document.getElementById("hudLvl").textContent = getLevel();
+  document.getElementById("totalGamesCount").textContent = GAMES.length;
+  document.getElementById("statPlayed").textContent = state.playedCount;
+  const bestSum = Object.values(state.scores).reduce((a,b)=>a+Number(b||0), 0);
+  document.getElementById("statBestSum").textContent = bestSum;
+  document.getElementById("statAchCount").textContent = `${state.achievements.length}/6`;
+  document.getElementById("soundToggle").textContent = state.sound ? "🔊" : "🔇";
+  document.getElementById("themeToggle").textContent = state.light ? "☀️" : "🌙";
+  renderRecent();
+}
+
+function renderCategories(){
+  const bar = document.getElementById("categoryBar");
+  bar.innerHTML = CATEGORIES.map(c => `
+    <button class="cat-btn ${activeCategory===c.id?'active':''}" onclick="selectCategory('${c.id}')">${c.label}</button>
+  `).join("");
+}
+function selectCategory(cat){
+  AudioEngine.click();
+  activeView = "home";
+  activeCategory = cat;
+  renderCategories();
+  renderCatalog();
+}
+function quickCategory(cat){
+  setBottomActive(cat === "Party" ? "bnavParty" : "bnavArcade");
+  selectCategory(cat);
+  document.querySelector(".controls").scrollIntoView({behavior:"smooth"});
+}
+function switchView(v){
+  AudioEngine.click();
+  activeView = v;
+  setBottomActive(v === "favs" ? "bnavFavs" : "bnavHome");
+  renderCatalog();
+}
+function setBottomActive(id){
+  document.querySelectorAll(".bnav-btn").forEach(b=>b.classList.remove("active"));
+  const el = document.getElementById(id);
+  if(el) el.classList.add("active");
+}
+function toggleFav(e, id){
+  e.stopPropagation();
+  AudioEngine.click();
+  if(state.favs.includes(id)) state.favs = state.favs.filter(x=>x!==id);
+  else state.favs.unshift(id);
+  saveState();
+  renderCatalog();
+}
+function gameCardHTML(g){
+  const isFav = state.favs.includes(g.id);
+  const best = state.scores[g.id] || 0;
+  return `
+    <div class="game-card ${g.isNew?'is-new':''}" onclick="openGame('${g.id}')">
+      <div>
+        <div class="card-top">
+          <div class="g-icon">${g.icon}</div>
+          <button class="fav-btn ${isFav?'active':''}" onclick="toggleFav(event,'${g.id}')" title="Sevimli">♥</button>
+        </div>
+        <div style="margin-top:10px">
+          <div class="g-cat">${g.cat}</div>
+          <h3 class="g-name">${g.name}</h3>
+        </div>
+        <p class="g-desc">${g.desc}</p>
+      </div>
+      <div class="card-foot">
+        <span class="g-best">🏆 Rekord: ${best}</span>
+        <button class="btn btn-sm btn-primary">O‘ynash ▶</button>
+      </div>
+    </div>
+  `;
+}
+function renderCatalog(){
+  const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+  let list = GAMES.filter(g => {
+    if(activeView === "favs" && !state.favs.includes(g.id)) return false;
+    if(activeView === "home" && activeCategory !== "Barchasi" && g.cat !== activeCategory) return false;
+    if(q && !g.name.toLowerCase().includes(q) && !g.desc.toLowerCase().includes(q) && !g.cat.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById("catalogTitle").textContent = activeView === "favs" ? "💖 Sevimli o‘yinlar" : `🎮 ${activeCategory} o‘yinlari`;
+  document.getElementById("catalogCount").textContent = `${list.length} ta`;
+  const grid = document.getElementById("gamesGrid");
+  grid.innerHTML = list.length ? list.map(gameCardHTML).join("") :
+    `<div class="g-stage" style="grid-column:1/-1;text-align:center;padding:36px">Hech narsa topilmadi. Qidiruv yoki filtrni o‘zgartiring.</div>`;
+}
+function renderRecent(){
+  const sec = document.getElementById("recentSection");
+  const grid = document.getElementById("recentGrid");
+  if(!state.recent.length){ sec.style.display = "none"; return; }
+  sec.style.display = "block";
+  const items = state.recent.map(id => GAMES.find(g=>g.id===id)).filter(Boolean).slice(0, 4);
+  grid.innerHTML = items.map(gameCardHTML).join("");
+}
+function launchRandomGame(){
+  AudioEngine.click();
+  const pick = GAMES[Math.floor(Math.random()*GAMES.length)];
+  openGame(pick.id);
+}
+
+/* Modal & Profile */
+function openModal(title, html){
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+function closeModal(){
+  if(typeof cleanupGame === "function"){ cleanupGame(); cleanupGame = null; }
+  document.getElementById("modalBackdrop").classList.remove("open");
+}
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if(e.target.id === "modalBackdrop") closeModal();
+});
+
+function openProfileModal(){
+  AudioEngine.click();
+  const achList = [
+    ["first_play","Birinchi qadam","1 marta o‘yin o‘ynash"],
+    ["ten_plays","Faol o‘yinchi","10 ta o‘yin sessiyasi"],
+    ["rich_300","Xazinabon","300 tanga yig‘ish"],
+    ["tetris_500","Tetris Ustasi","Tetrisda 500+ ball"],
+    ["sapyor_win","Sapyor Mutaxassisi","Sapyorda 100+ ball"],
+    ["bj_200","21 Qiroli","Blackjackda 200+ rekord"]
+  ];
+  openModal("👤 O‘yinchi Profili", `
+    <div class="g-stage">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+        <input id="profName" class="search-input" style="max-width:240px;padding:10px 14px" value="${state.name}" placeholder="Ismingiz">
+        <select id="profAvatar" class="search-input" style="max-width:120px;padding:10px">
+          ${["🥷","⚡","🐉","🎮","👑","🤖"].map(a=>`<option ${state.avatar===a?'selected':''}>${a}</option>`).join("")}
+        </select>
+        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Saqlash</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">
+        ${achList.map(([id,t,d])=>{
+          const ok = state.achievements.includes(id);
+          return `<div class="stat-box" style="opacity:${ok?1:0.55}">
+            <div style="font-weight:800">${ok?'🏆':'🔒'} ${t}</div>
+            <div class="stat-lbl">${d}</div>
+          </div>`;
+        }).join("")}
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="resetProgress()">♻️ Progressni nolga tushirish</button>
+    </div>
+  `);
+}
+function saveProfile(){
+  state.name = document.getElementById("profName").value.trim() || "O‘yinchi";
+  state.avatar = document.getElementById("profAvatar").value;
+  saveState();
+  showToast("Profil saqlandi!");
+}
+function resetProgress(){
+  if(!confirm("Barcha tanga, rekord va yutuqlar o‘chirilsinmi?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = {...DEFAULT_STATE};
+  saveState();
+  renderCatalog();
+  closeModal();
+  showToast("Progress tozalandi");
+}
+function openGame(id){
+  if(typeof cleanupGame === "function"){ cleanupGame(); cleanupGame = null; }
+  AudioEngine.click();
+  const g = GAMES.find(x => x.id === id);
+  if(!g) return;
+
+  const runners = {
+    tetris: runTetris,
+    minesweeper: runMinesweeper,
+    flappy: runFlappy,
+    blackjack: runBlackjack,
+    bunker: runBunker,
+    broken_phone: runBrokenPhone,
+    random_letter: runRandomLetter,
+    snake: runSnake,
+    g2048: run2048,
+    ttt: runTTT,
+    reaction: runReaction,
+    aim: runAim
+  };
+
+  if(runners[id]){
+    runners[id](g);
   } else {
-    fb.className = 'feedback neg';
-    fb.textContent = 'Kod noto‘g‘ri.';
+    runClassicArcadeMini(g);
+  }
+}
+
+/* 1. BUNKER */
+function runBunker(g){
+  const scenarios = [
+    "Yadroviy qish: tashqarida -55°C, radiatsiya bor. Bunker 120 kunga yetadi.",
+    "Zombi epidemiyasi: shaharlar xaroba, faqat yaxshi jismoniy va tibbiy ko‘nikmalar muhim.",
+    "Quyosh chaqnashi: elektr tarmoqlari ishlamaydi, texnika va muhandislik zarur."
+  ];
+  const jobs = ["Jarroh","Muhandis","Botanik","Oshpaz","Mexanik","Dasturchi","O‘qituvchi","Qutqaruvchi"];
+  const health = ["Mutlaqo sog‘lom","Astma (ingalyator bor)","Ko‘rish yomon (ko‘zoynak bor)","Kuchli atlet","Yengil jarohat"];
+  const items = ["10 litr suv","Katta aptechka","Quyosh batareyasi","Urug‘lar to‘plami","Pichoq va arqon","Kitoblar"];
+  const phobias = ["Qorong‘ulikdan qo‘rqadi","Yopiq joy (klaustrofobiya)","Fobiyasi yo‘q","O‘rgimchaklardan qo‘rqadi"];
+
+  const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+  const sc = pick(scenarios);
+
+  function genCard(n){
+    return `
+      <div class="stat-box" style="text-align:left">
+        <div style="font-weight:800;color:var(--cyan);margin-bottom:6px">👤 O‘yinchi #${n} Kartasi</div>
+        <div><b>Kasbi:</b> ${pick(jobs)} (${18+Math.floor(Math.random()*38)} yosh)</div>
+        <div><b>Sog‘lig‘i:</b> ${pick(health)}</div>
+        <div><b>Bagaji:</b> ${pick(items)}</div>
+        <div><b>Fobiyasi:</b> ${pick(phobias)}</div>
+      </div>`;
   }
 
-    }
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage">
+      <div class="g-toolbar">
+        <span class="g-badge">🌍 Ssenariy: ${sc}</span>
+        <div>
+          <input id="bunkCount" type="number" min="2" max="10" value="4" style="width:64px;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)">
+          <button class="btn btn-sm btn-primary" onclick="bunkGen()">Kartalarni tarqat</button>
+        </div>
+      </div>
+      <div id="bunkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
+    </div>
+  `);
+  window.bunkGen = () => {
+    AudioEngine.score();
+    const c = Math.max(2, Math.min(10, Number(document.getElementById("bunkCount").value)||4));
+    let out = "";
+    for(let i=1;i<=c;i++) out += genCard(i);
+    document.getElementById("bunkCards").innerHTML = out;
+    rewardPlayer("bunker", c*25, 10, 20);
+  };
+  bunkGen();
+}
 
-    function resetAccount() {
-      balance = 0; positions = []; persist(); syncHeaderAndAccount(); updateOrderPreview(); renderPositions();
-      const fb = document.getElementById('promoFeedback'); fb.className = 'feedback'; fb.textContent = 'Balans $0.00 qilib tiklandi.';
-    }
+/* 2. BUZUQ TELEFON */
+function runBrokenPhone(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage">
+      <p style="color:var(--muted);margin-top:0">1-bosqich: Kulgili gap yozing -> 2-bosqich: Rasm chizing -> 3-bosqich: Natijani ko‘ring!</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <input id="bpPhrase" class="search-input" style="flex:1;min-width:200px" placeholder="Masalan: Mushuk raketada oyga uchdi...">
+        <button class="btn btn-sm btn-primary" onclick="bpRandomPhrase()">🎲 Tayyor gap</button>
+      </div>
+      <canvas id="bpCanvas" width="520" height="240" style="width:100%;max-height:260px;background:#0f172a;border-radius:14px;border:1px solid var(--border);touch-action:none"></canvas>
+      <div class="g-toolbar" style="margin-top:10px">
+        <button class="btn btn-sm btn-secondary" onclick="bpClear()">🧹 Tozalash</button>
+        <button class="btn btn-sm btn-accent" onclick="bpSaveChain()">✅ Zanjirni saqlash (+15 🪙)</button>
+      </div>
+      <div id="bpLog"></div>
+    </div>
+  `);
+  const cv = document.getElementById("bpCanvas");
+  const ctx = cv.getContext("2d");
+  ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4; ctx.lineCap = "round";
+  let drawing = false;
+  const pos = e => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x:(t.clientX-r.left)*(cv.width/r.width), y:(t.clientY-r.top)*(cv.height/r.height) };
+  };
+  const down = e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); };
+  const move = e => { if(!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); };
+  const up = () => drawing = false;
+  cv.addEventListener("mousedown", down); cv.addEventListener("mousemove", move); window.addEventListener("mouseup", up);
+  cv.addEventListener("touchstart", down, {passive:false}); cv.addEventListener("touchmove", move, {passive:false}); window.addEventListener("touchend", up);
 
-    function syncHeaderAndAccount() {
-      const m = marketData[activePair], balText = fmtMoney(balance);
-      document.getElementById('topBal').textContent = balText;
-      document.getElementById('availBalText').textContent = 'Mavjud: ' + balText;
-      document.getElementById('accBal').textContent = balText;
-      document.getElementById('accCount').textContent = historyLog.length;
-      document.getElementById('pairBadge').textContent = activePair + '/USDT';
-      document.getElementById('markPrice').textContent = '$' + m.price.toFixed(m.dec);
-      document.getElementById('markPrice').className = 'val ' + (m.chg >= 0 ? 'pos' : 'neg');
-      const chgEl = document.getElementById('change24h');
-      chgEl.textContent = (m.chg >= 0 ? '+' : '') + m.chg.toFixed(2) + '%';
-      chgEl.className = 'val ' + (m.chg >= 0 ? 'pos' : 'neg');
-      document.getElementById('vol24h').textContent = m.vol;
-    }
+  window.bpClear = () => ctx.clearRect(0,0,cv.width,cv.height);
+  window.bpRandomPhrase = () => {
+    const arr = ["Pingvin velosipedda bozorga bordi","Kaktus futbol o‘ynayapti","Robot lag‘mon pishiryapti"];
+    document.getElementById("bpPhrase").value = arr[Math.floor(Math.random()*arr.length)];
+  };
+  window.bpSaveChain = () => {
+    AudioEngine.win();
+    const txt = document.getElementById("bpPhrase").value.trim() || "Sirli rasm";
+    const img = cv.toDataURL();
+    document.getElementById("bpLog").innerHTML = `
+      <div class="stat-box" style="margin-top:10px">
+        <div><b>Boshlang‘ich gap:</b> "${txt}"</div>
+        <img src="${img}" style="max-width:260px;border-radius:10px;margin-top:8px;border:1px solid var(--border)">
+      </div>`;
+    rewardPlayer("broken_phone", 100, 15, 25);
+  };
+  cleanupGame = () => window.removeEventListener("mouseup", up);
+}
 
-    function renderOrderBook() {
-      const m = marketData[activePair], step = m.step * 0.08;
-      let aH = '', bH = '';
-      for (let i = 6; i >= 1; i--) aH += `<div class="ob-row ob-ask"><span>${(m.price + i * step).toFixed(m.dec)}</span><span>${(Math.random() * 4.5 + 0.1).toFixed(2)}</span></div>`;
-      for (let i = 1; i <= 6; i++) bH += `<div class="ob-row ob-bid"><span>${Math.max(0.001, m.price - i * step).toFixed(m.dec)}</span><span>${(Math.random() * 4.5 + 0.1).toFixed(2)}</span></div>`;
-      document.getElementById('asksBox').innerHTML = aH;
-      document.getElementById('bidsBox').innerHTML = bH;
-      const midEl = document.getElementById('midSpread');
-      midEl.textContent = '$' + m.price.toFixed(m.dec);
-      midEl.className = 'ob-mid ' + (m.chg >= 0 ? 'pos' : 'neg');
-    }
+/* 3. RANDOM HARF */
+function runRandomLetter(g){
+  const letters = "ABDEFGHIKLMNOPQRSTUVXYZ";
+  const topics = ["Ism","Shahar/Davlat","Hayvon","Meva/Sabzavot","Buyum","Kasb","Film/Anime"];
+  let timer = null, sec = 45;
 
-    function calcMA(candles, period) {
-      return candles.map((_, idx) => {
-        if (idx + 1 < period) return null;
-        let sum = 0; for (let j = idx - period + 1; j <= idx; j++) sum += candles[j].close;
-        return sum / period;
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div style="font-size:4.2rem;font-family:'Syne',sans-serif;font-weight:800;color:var(--cyan)" id="rlLetter">?</div>
+      <div class="g-badge" id="rlTimer">⏱️ 45 soniya</div>
+      <p style="color:var(--muted)" id="rlTopics">Mavzular: ${topics.join(" • ")}</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="rlStart()">🎲 Yangi harf va taymer</button>
+        <button class="btn btn-accent" onclick="rlStop()">🛑 STOP!</button>
+      </div>
+    </div>
+  `);
+  window.rlStart = () => {
+    clearInterval(timer);
+    AudioEngine.score();
+    const ch = letters[Math.floor(Math.random()*letters.length)];
+    document.getElementById("rlLetter").textContent = ch;
+    sec = 45;
+    document.getElementById("rlTimer").textContent = `⏱️ ${sec} soniya`;
+    timer = setInterval(()=>{
+      sec--;
+      document.getElementById("rlTimer").textContent = `⏱️ ${sec} soniya`;
+      if(sec<=0){ clearInterval(timer); AudioEngine.fail(); showToast("Vaqt tugadi! STOP!"); }
+    }, 1000);
+    rewardPlayer("random_letter", 50, 10, 15);
+  };
+  window.rlStop = () => {
+    clearInterval(timer);
+    AudioEngine.win();
+    showToast("Raund to‘xtatildi! Ballarni hisoblang.");
+  };
+  cleanupGame = () => clearInterval(timer);
+}
+
+/* 4. NEON ILONCHA */
+function runSnake(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="snScore">Ball: 0</span>
+        <button class="btn btn-sm btn-primary" onclick="snReset()">Qayta boshlash</button>
+      </div>
+      <canvas id="snCv" width="320" height="320" style="background:#070b16;border-radius:14px;border:1px solid var(--border);max-width:100%"></canvas>
+      <div class="pad-grid">
+        <div></div><button class="pad-btn" onclick="snDir(0,-1)">▲</button><div></div>
+        <button class="pad-btn" onclick="snDir(-1,0)">◀</button><button class="pad-btn" onclick="snDir(0,1)">▼</button><button class="pad-btn" onclick="snDir(1,0)">▶</button>
+      </div>
+    </div>
+  `);
+  const cv = document.getElementById("snCv"), ctx = cv.getContext("2d");
+  const size = 16, grid = 20;
+  let snake, dir, food, score, loop;
+  function spawnFood(){
+    food = { x:Math.floor(Math.random()*grid), y:Math.floor(Math.random()*grid) };
+  }
+  window.snDir = (dx,dy) => {
+    if(dx !== -dir.x || dy !== -dir.y) dir = {x:dx,y:dy};
+  };
+  function step(){
+    const head = { x:snake[0].x+dir.x, y:snake[0].y+dir.y };
+    if(head.x<0||head.y<0||head.x>=grid||head.y>=grid||snake.some(s=>s.x===head.x&&s.y===head.y)){
+      clearInterval(loop); AudioEngine.fail();
+      rewardPlayer("snake", score, Math.max(5, Math.floor(score/2)), 20);
+      showToast(`O‘yin tugadi! Ball: ${score}`);
+      return;
+    }
+    snake.unshift(head);
+    if(head.x===food.x && head.y===food.y){
+      score += 10; AudioEngine.score();
+      document.getElementById("snScore").textContent = `Ball: ${score}`;
+      spawnFood();
+    } else snake.pop();
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.fillStyle = "#ec4899";
+    ctx.fillRect(food.x*size+2, food.y*size+2, size-4, size-4);
+    snake.forEach((s,i)=>{
+      ctx.fillStyle = i===0 ? "#22d3ee" : "#10b981";
+      ctx.fillRect(s.x*size+1, s.y*size+1, size-2, size-2);
+    });
+  }
+  window.snReset = () => {
+    clearInterval(loop);
+    snake = [{x:10,y:10},{x:9,y:10}];
+    dir = {x:1,y:0}; score = 0;
+    document.getElementById("snScore").textContent = "Ball: 0";
+    spawnFood();
+    loop = setInterval(step, 125);
+  };
+  const onKey = e => {
+    if(e.key==="ArrowUp"||e.key==="w") snDir(0,-1);
+    if(e.key==="ArrowDown"||e.key==="s") snDir(0,1);
+    if(e.key==="ArrowLeft"||e.key==="a") snDir(-1,0);
+    if(e.key==="ArrowRight"||e.key==="d") snDir(1,0);
+  };
+  window.addEventListener("keydown", onKey);
+  snReset();
+  cleanupGame = () => { clearInterval(loop); window.removeEventListener("keydown", onKey); };
+}
+
+/* 5. 2048 NEON */
+function run2048(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="g2Score">Ball: 0</span>
+        <button class="btn btn-sm btn-primary" onclick="g2Init()">Yangi o‘yin</button>
+      </div>
+      <div id="g2Board" style="display:grid;grid-template-columns:repeat(4,72px);gap:8px;justify-content:center;margin:10px auto"></div>
+      <div class="pad-grid">
+        <div></div><button class="pad-btn" onclick="g2Move('up')">▲</button><div></div>
+        <button class="pad-btn" onclick="g2Move('left')">◀</button><button class="pad-btn" onclick="g2Move('down')">▼</button><button class="pad-btn" onclick="g2Move('right')">▶</button>
+      </div>
+    </div>
+  `);
+  let board, score;
+  function addTile(){
+    const empty = [];
+    for(let r=0;r<4;r++) for(let c=0;c<4;c++) if(!board[r][c]) empty.push([r,c]);
+    if(!empty.length) return;
+    const [r,c] = empty[Math.floor(Math.random()*empty.length)];
+    board[r][c] = Math.random()<0.9 ? 2 : 4;
+  }
+  function draw(){
+    const el = document.getElementById("g2Board");
+    el.innerHTML = board.flat().map(v => `
+      <div style="height:72px;border-radius:12px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:800;font-size:${v>=100?'1.1rem':'1.35rem'};background:${v?'rgba(34,211,238,0.22)':'rgba(15,23,42,0.7)'};border:1px solid var(--border);color:${v?'#fff':'transparent'}">${v||0}</div>
+    `).join("");
+    document.getElementById("g2Score").textContent = `Ball: ${score}`;
+  }
+  function slide(row){
+    let arr = row.filter(Boolean);
+    for(let i=0;i<arr.length-1;i++){
+      if(arr[i]===arr[i+1]){ arr[i]*=2; score+=arr[i]; arr[i+1]=0; i++; }
+    }
+    arr = arr.filter(Boolean);
+    while(arr.length<4) arr.push(0);
+    return arr;
+  }
+  window.g2Move = dir => {
+    const prev = JSON.stringify(board);
+    for(let i=0;i<4;i++){
+      if(dir==="left") board[i] = slide(board[i]);
+      if(dir==="right") board[i] = slide([...board[i]].reverse()).reverse();
+      if(dir==="up"){
+        const col = slide([0,1,2,3].map(r=>board[r][i]));
+        for(let r=0;r<4;r++) board[r][i] = col[r];
+      }
+      if(dir==="down"){
+        const col = slide([3,2,1,0].map(r=>board[r][i])).reverse();
+        for(let r=0;r<4;r++) board[r][i] = col[r];
+      }
+    }
+    if(JSON.stringify(board) !== prev){
+      AudioEngine.move(); addTile(); draw();
+      rewardPlayer("g2048", score, 5, 10);
+    }
+  };
+  window.g2Init = () => {
+    board = Array.from({length:4},()=>Array(4).fill(0));
+    score = 0; addTile(); addTile(); draw();
+  };
+  const onK = e => {
+    if(e.key==="ArrowLeft") g2Move("left");
+    if(e.key==="ArrowRight") g2Move("right");
+    if(e.key==="ArrowUp") g2Move("up");
+    if(e.key==="ArrowDown") g2Move("down");
+  };
+  window.addEventListener("keydown", onK);
+  g2Init();
+  cleanupGame = () => window.removeEventListener("keydown", onK);
+}
+
+/* 6. X-O, REAKSIYA, AIM VA BOSHQA MINI O'YINLAR */
+function runTTT(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="tttStatus">Siz (X) navbatingiz</span>
+        <button class="btn btn-sm btn-primary" onclick="tttReset()">Qayta</button>
+      </div>
+      <div id="tttGrid" style="display:grid;grid-template-columns:repeat(3,84px);gap:8px;justify-content:center"></div>
+    </div>
+  `);
+  let cells, over;
+  const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const checkW = p => wins.some(w => w.every(i => cells[i]===p));
+  function render(){
+    document.getElementById("tttGrid").innerHTML = cells.map((v,i)=>`
+      <button onclick="tttPlay(${i})" style="height:84px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);color:${v==='X'?'var(--cyan)':'var(--pink)'};font-size:2rem;font-weight:800;cursor:pointer">${v||''}</button>
+    `).join("");
+  }
+  window.tttPlay = i => {
+    if(over || cells[i]) return;
+    cells[i] = "X"; AudioEngine.click();
+    if(checkW("X")){ over=true; document.getElementById("tttStatus").textContent="🏆 Siz yutdingiz!"; AudioEngine.win(); rewardPlayer("ttt",100,15,25); render(); return; }
+    if(cells.every(Boolean)){ over=true; document.getElementById("tttStatus").textContent="🤝 Durang!"; render(); return; }
+    const empty = cells.map((v,idx)=>v?null:idx).filter(x=>x!==null);
+    const bot = empty[Math.floor(Math.random()*empty.length)];
+    cells[bot] = "O";
+    if(checkW("O")){ over=true; document.getElementById("tttStatus").textContent="🤖 Bot yutdi!"; AudioEngine.fail(); }
+    render();
+  };
+  window.tttReset = () => { cells=Array(9).fill(""); over=false; document.getElementById("tttStatus").textContent="Siz (X) navbatingiz"; render(); };
+  tttReset();
+}
+
+function runReaction(g){
+  let startT=0, stateR="idle", timer=null;
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <button id="rcBox" onclick="rcClick()" class="btn" style="width:100%;min-height:200px;font-size:1.25rem;background:var(--surface-2);border:1px solid var(--border)">
+        Boshlash uchun bosing — yashil rang chiqqanda darhol bosing!
+      </button>
+    </div>
+  `);
+  window.rcClick = () => {
+    const box = document.getElementById("rcBox");
+    if(stateR==="idle" || stateR==="done"){
+      stateR="wait"; box.style.background="#7f1d1d"; box.textContent="Kuting... Yashil bo‘lishini kuting!";
+      timer = setTimeout(()=>{
+        stateR="go"; startT=performance.now(); box.style.background="#059669"; box.textContent="HOZIR BOSING!";
+        AudioEngine.score();
+      }, 1200 + Math.random()*2200);
+    } else if(stateR==="wait"){
+      clearTimeout(timer); stateR="done"; box.style.background="#9f1239"; box.textContent=" Juda erta bosdingiz! Yana urinib ko‘ring.";
+      AudioEngine.fail();
+    } else if(stateR==="go"){
+      const ms = Math.round(performance.now() - startT);
+      stateR="done"; box.style.background="#0284c7"; box.textContent=`⚡ Reaksiyangiz: ${ms} ms! Yana o‘ynash uchun bosing.`;
+      AudioEngine.win();
+      rewardPlayer("reaction", Math.max(10, 1000-ms), 15, 25);
+    }
+  };
+  cleanupGame = () => clearTimeout(timer);
+}
+
+function runAim(g){
+  let hits=0, sec=20, iv=null;
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage">
+      <div class="g-toolbar">
+        <span class="g-badge" id="aimInfo">Nishon: 0 | Vaqt: 20s</span>
+        <button class="btn btn-sm btn-primary" onclick="aimStart()">Start</button>
+      </div>
+      <div id="aimArena" style="position:relative;height:240px;background:#070b16;border-radius:14px;border:1px solid var(--border);overflow:hidden"></div>
+    </div>
+  `);
+  function spawn(){
+    const arena = document.getElementById("aimArena"); if(!arena) return;
+    arena.innerHTML = `<button onclick="aimHit()" style="position:absolute;left:${10+Math.random()*78}%;top:${12+Math.random()*72}%;width:44px;height:44px;border-radius:50%;border:none;background:radial-gradient(circle,#fff,var(--pink));cursor:pointer;box-shadow:0 0 18px var(--pink)">🎯</button>`;
+  }
+  window.aimHit = () => { hits++; AudioEngine.score(); spawn(); };
+  window.aimStart = () => {
+    clearInterval(iv); hits=0; sec=20; spawn();
+    iv = setInterval(()=>{
+      sec--;
+      const inf = document.getElementById("aimInfo");
+      if(inf) inf.textContent = `Nishon: ${hits} | Vaqt: ${sec}s`;
+      if(sec<=0){
+        clearInterval(iv);
+        document.getElementById("aimArena").innerHTML = `<div style="padding:70px;text-align:center"><b>Vaqt tugadi!</b> Urilgan nishonlar: ${hits}</div>`;
+        rewardPlayer("aim", hits*20, Math.max(5, hits*2), 25);
+      }
+    }, 1000);
+  };
+  cleanupGame = () => clearInterval(iv);
+}
+
+function runClassicArcadeMini(g){
+  let pts = 0;
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <p style="color:var(--muted)">${g.desc}</p>
+      <div class="g-badge" id="miniPts" style="margin-bottom:14px">Ball: 0</div><br>
+      <button class="btn btn-primary" onclick="miniHit()">⚡ Ball yig‘ish (+25)</button>
+      <button class="btn btn-accent" onclick="miniFinish()">🏆 Natijani saqlash</button>
+    </div>
+  `);
+  window.miniHit = () => { pts += 25; AudioEngine.click(); document.getElementById("miniPts").textContent = `Ball: ${pts}`; };
+  window.miniFinish = () => { AudioEngine.win(); rewardPlayer(g.id, pts, 15, 20); showToast(`${pts} ball saqlandi!`); };
+}
+/* =========================================================
+   YANGI 4 TA MASHHUR O'YIN: TETRIS, SAPYOR, FLAPPY, 21
+   ========================================================= */
+
+/* A. TETRIS NEON */
+function runTetris(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="tetHud">Ball: 0 | Qator: 0</span>
+        <button class="btn btn-sm btn-primary" onclick="tetReset()">Qayta boshlash</button>
+      </div>
+      <canvas id="tetCv" width="200" height="360" style="background:#060a14;border-radius:12px;border:1px solid var(--border);max-width:100%"></canvas>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+        <button class="pad-btn" style="width:52px" onclick="tetMove(-1,0)">◀</button>
+        <button class="pad-btn" style="width:52px" onclick="tetRotate()">↻</button>
+        <button class="pad-btn" style="width:52px" onclick="tetMove(1,0)">▶</button>
+        <button class="pad-btn" style="width:52px" onclick="tetDrop()">▼</button>
+      </div>
+    </div>
+  `);
+  const cv = document.getElementById("tetCv"), ctx = cv.getContext("2d");
+  const COLS = 10, ROWS = 18, SZ = 20;
+  const SHAPES = [
+    [[1,1,1,1]],
+    [[1,1],[1,1]],
+    [[0,1,0],[1,1,1]],
+    [[1,0,0],[1,1,1]],
+    [[0,0,1],[1,1,1]],
+    [[1,1,0],[0,1,1]],
+    [[0,1,1],[1,1,0]]
+  ];
+  const COLORS = ["#22d3ee","#f59e0b","#a855f7","#3b82f6","#f97316","#10b981","#f43f5e"];
+  let board, piece, score, lines, timer, over;
+
+  function newPiece(){
+    const idx = Math.floor(Math.random()*SHAPES.length);
+    piece = {
+      shape: SHAPES[idx].map(r=>[...r]),
+      color: COLORS[idx],
+      x: 3, y: 0
+    };
+    if(collide(piece.x, piece.y, piece.shape)){
+      over = true; clearInterval(timer); AudioEngine.fail();
+      rewardPlayer("tetris", score, Math.max(10, Math.floor(score/25)), 30);
+      showToast(`Game Over! Ball: ${score}`);
+    }
+  }
+  function collide(nx, ny, sh){
+    for(let r=0;r<sh.length;r++){
+      for(let c=0;c<sh[r].length;c++){
+        if(!sh[r][c]) continue;
+        const x = nx+c, y = ny+r;
+        if(x<0||x>=COLS||y>=ROWS) return true;
+        if(y>=0 && board[y][x]) return true;
+      }
+    }
+    return false;
+  }
+  function merge(){
+    piece.shape.forEach((row,r)=>{
+      row.forEach((v,c)=>{
+        if(v && piece.y+r>=0) board[piece.y+r][piece.x+c] = piece.color;
       });
-    }
-
-    const chartCanvas = document.getElementById('mainChart'), cctx = chartCanvas.getContext('2d');
-    function fitChart() {
-      const r = chartCanvas.getBoundingClientRect();
-      chartCanvas.width = r.width * devicePixelRatio; chartCanvas.height = r.height * devicePixelRatio;
-      cctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
-      drawTerminalChart();
-    }
-    window.addEventListener('resize', fitChart);
-    chartCanvas.addEventListener('mousemove', e => { const r = chartCanvas.getBoundingClientRect(); hoverPos = { x: e.clientX - r.left, y: e.clientY - r.top }; drawTerminalChart(); });
-    chartCanvas.addEventListener('mouseleave', () => { hoverPos = null; drawTerminalChart(); });
-
-    function drawTerminalChart() {
-      const w = chartCanvas.getBoundingClientRect().width, h = chartCanvas.getBoundingClientRect().height;
-      const m = marketData[activePair], candles = m.candles;
-      cctx.clearRect(0, 0, w, h);
-      let lo = Infinity, hi = -Infinity, maxVol = 1;
-      candles.forEach(c => { if (c.low < lo) lo = c.low; if (c.high > hi) hi = c.high; if (c.volume > maxVol) maxVol = c.volume; });
-      const pad = (hi - lo) * 0.14 || 1; lo -= pad; hi += pad;
-      const rightAxisW = 68, plotW = w - rightAxisW, volH = 54, priceH = h - volH - 18;
-      const yPrice = v => 10 + (1 - (v - lo) / (hi - lo)) * priceH;
-
-      cctx.strokeStyle = 'rgba(255,255,255,0.05)'; cctx.lineWidth = 1; cctx.font = '11px monospace';
-      for (let i = 0; i <= 4; i++) {
-        const y = 10 + (priceH / 4) * i;
-        cctx.beginPath(); cctx.moveTo(0, y); cctx.lineTo(plotW, y); cctx.stroke();
-        cctx.fillStyle = '#7c8796'; cctx.fillText((hi - ((hi - lo) / 4) * i).toFixed(m.dec), plotW + 6, y + 4);
-      }
-      const slot = plotW / candles.length, candleW = Math.max(3, slot * 0.62);
-      candles.forEach((c, idx) => {
-        const x = idx * slot + (slot - candleW) / 2, barH = (c.volume / maxVol) * (volH - 6);
-        cctx.fillStyle = c.close >= c.open ? 'rgba(14,203,129,0.22)' : 'rgba(246,70,93,0.22)';
-        cctx.fillRect(x, priceH + volH - barH + 10, candleW, barH);
-      });
-      candles.forEach((c, idx) => {
-        const cx = idx * slot + slot / 2, col = c.close >= c.open ? '#0ecb81' : '#f6465d';
-        cctx.strokeStyle = col; cctx.fillStyle = col;
-        cctx.beginPath(); cctx.moveTo(cx, yPrice(c.high)); cctx.lineTo(cx, yPrice(c.low)); cctx.stroke();
-        const topY = yPrice(Math.max(c.open, c.close)), botY = yPrice(Math.min(c.open, c.close));
-        cctx.fillRect(cx - candleW / 2, topY, candleW, Math.max(2, botY - topY));
-      });
-      function drawLine(arr, color) {
-        cctx.strokeStyle = color; cctx.lineWidth = 1.4; cctx.beginPath(); let s = false;
-        arr.forEach((val, idx) => {
-          if (val === null) return;
-          const x = idx * slot + slot / 2, y = yPrice(val);
-          if (!s) { cctx.moveTo(x, y); s = true; } else cctx.lineTo(x, y);
-        }); cctx.stroke();
-      }
-      drawLine(calcMA(candles, 7), '#f0b90b'); drawLine(calcMA(candles, 25), '#22d3ee');
-      const curY = yPrice(m.price);
-      cctx.setLineDash([4, 3]); cctx.strokeStyle = '#f0b90b'; cctx.beginPath(); cctx.moveTo(0, curY); cctx.lineTo(plotW, curY); cctx.stroke(); cctx.setLineDash([]);
-      cctx.fillStyle = '#f0b90b'; cctx.fillRect(plotW, curY - 9, rightAxisW, 18);
-      cctx.fillStyle = '#0b0e11'; cctx.font = 'bold 10.5px monospace'; cctx.fillText(m.price.toFixed(m.dec), plotW + 5, curY + 3.5);
-      if (hoverPos && hoverPos.x < plotW && hoverPos.y < priceH + 10) {
-        cctx.setLineDash([3, 3]); cctx.strokeStyle = 'rgba(230,235,241,0.35)';
-        cctx.beginPath(); cctx.moveTo(hoverPos.x, 0); cctx.lineTo(hoverPos.x, priceH + volH + 10); cctx.moveTo(0, hoverPos.y); cctx.lineTo(plotW, hoverPos.y); cctx.stroke(); cctx.setLineDash([]);
-        cctx.fillStyle = '#232a34'; cctx.fillRect(plotW, hoverPos.y - 9, rightAxisW, 18);
-        cctx.fillStyle = '#e6ebf1'; cctx.font = '10.5px monospace';
-        cctx.fillText((hi - ((hoverPos.y - 10) / priceH) * (hi - lo)).toFixed(m.dec), plotW + 5, hoverPos.y + 3.5);
+    });
+    let cleared = 0;
+    for(let r=ROWS-1;r>=0;r--){
+      if(board[r].every(Boolean)){
+        board.splice(r,1);
+        board.unshift(Array(COLS).fill(0));
+        cleared++; r++;
       }
     }
-    function selectPair(sym, btn) {
-      activePair = sym;
-      document.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      syncHeaderAndAccount(); renderOrderBook(); drawTerminalChart(); updateOrderPreview();
+    if(cleared){
+      lines += cleared;
+      score += cleared * 100 * cleared;
+      AudioEngine.win();
+      rewardPlayer("tetris", score, cleared*10, 20);
     }
-    function setTf(ms, btn) {
-      tfMs = ms;
-      document.querySelectorAll('.tf-pill').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      startFeed();
+    updateTetHud();
+    newPiece();
+  }
+  function updateTetHud(){
+    const el = document.getElementById("tetHud");
+    if(el) el.textContent = `Ball: ${score} | Qator: ${lines}`;
+  }
+  window.tetMove = (dx,dy) => {
+    if(over) return;
+    if(!collide(piece.x+dx, piece.y+dy, piece.shape)){
+      piece.x += dx; piece.y += dy;
+      if(dx) AudioEngine.move();
+      drawTet();
+    } else if(dy>0){
+      merge(); drawTet();
     }
-    function setOrderMode(mode) {
-      orderMode = mode;
-      document.getElementById('modeMarket').classList.toggle('active', mode === 'MARKET');
-      document.getElementById('modeLimit').classList.toggle('active', mode === 'LIMIT');
-      document.getElementById('limitPriceWrap').style.display = mode === 'LIMIT' ? 'block' : 'none';
-      if (mode === 'LIMIT') document.getElementById('limitPriceInput').value = marketData[activePair].price.toFixed(marketData[activePair].dec);
-      updateOrderPreview();
-    }
-    function setLeverage(lev, btn) {
-      leverage = lev; document.getElementById('levText').textContent = lev + 'x';
-      document.querySelectorAll('#levGroup .chip-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      updateOrderPreview();
-    }
-    function applyPct(pct) { document.getElementById('marginInput').value = (balance * pct).toFixed(2); updateOrderPreview(); }
-
-    function updateOrderPreview() {
-      const margin = parseFloat(document.getElementById('marginInput').value) || 0;
-      const entry = orderMode === 'LIMIT' ? (parseFloat(document.getElementById('limitPriceInput').value) || marketData[activePair].price) : marketData[activePair].price;
-      document.getElementById('estSize').textContent = fmtMoney(margin * leverage);
-      document.getElementById('estLiq').textContent = (margin > 0 && entry > 0) ? '$' + Math.max(0.001, entry * (1 - 0.85 / leverage)).toFixed(marketData[activePair].dec) : '—';
-    }
-
-    function submitOrder(side) {
-      const fb = document.getElementById('tradeFeedback');
-      const margin = parseFloat(document.getElementById('marginInput').value);
-      const tp = parseFloat(document.getElementById('tpInput').value);
-      const sl = parseFloat(document.getElementById('slInput').value);
-      const m = marketData[activePair];
-      if (balance <= 0) { fb.className = 'feedback neg'; fb.textContent = 'Balans $0.00. "Profil" orqali balansni to‘ldiring.'; return; }
-      if (isNaN(margin) || margin <= 0 || margin > balance) { fb.className = 'feedback neg'; fb.textContent = 'Marja miqdorini to‘g‘ri kiriting.'; return; }
-      let entryPrice = m.price;
-      if (orderMode === 'LIMIT') {
-        const lim = parseFloat(document.getElementById('limitPriceInput').value);
-        if (isNaN(lim) || lim <= 0) { fb.className = 'feedback neg'; fb.textContent = 'Limit narxini kiriting.'; return; }
-        entryPrice = lim;
-      }
-      balance -= margin;
-      positions.push({ id: Date.now() + Math.random(), pair: activePair, side, margin, leverage, entry: entryPrice, tp: isNaN(tp) || tp <= 0 ? null : tp, sl: isNaN(sl) || sl <= 0 ? null : sl });
-      document.getElementById('tpInput').value = ''; document.getElementById('slInput').value = '';
-      persist(); syncHeaderAndAccount(); updateOrderPreview(); renderPositions();
-      fb.className = 'feedback pos'; fb.textContent = `${activePair}/USDT ${side} (${leverage}x) ochildi.`;
-    }
-
-    function calcUnrealizedPnl(pos) {
-      return pos.margin * pos.leverage * ((marketData[pos.pair].price - pos.entry) / pos.entry) * (pos.side === 'LONG' ? 1 : -1);
-    }
-
-    function closePosById(id, reasonPrice) {
-      const idx = positions.findIndex(p => p.id === id); if (idx === -1) return;
-      const pos = positions[idx], exitPrice = reasonPrice || marketData[pos.pair].price;
-      const realized = Math.max(-pos.margin, pos.margin * pos.leverage * ((exitPrice - pos.entry) / pos.entry) * (pos.side === 'LONG' ? 1 : -1));
-      balance = Math.max(0, balance + pos.margin + realized);
-      historyLog.unshift({ pair: pos.pair, side: pos.side, entry: pos.entry, exit: exitPrice, pnl: realized });
-      if (historyLog.length > 40) historyLog.pop();
-      positions.splice(idx, 1); persist(); syncHeaderAndAccount(); updateOrderPreview(); renderPositions(); renderHistory();
-    }
-
-    function checkTpSl() {
-      [...positions].forEach(pos => {
-        const cur = marketData[pos.pair].price;
-        if (pos.side === 'LONG') {
-          if (pos.tp !== null && cur >= pos.tp) closePosById(pos.id, pos.tp);
-          else if (pos.sl !== null && cur <= pos.sl) closePosById(pos.id, pos.sl);
-        } else {
-          if (pos.tp !== null && cur <= pos.tp) closePosById(pos.id, pos.tp);
-          else if (pos.sl !== null && cur >= pos.sl) closePosById(pos.id, pos.sl);
+  };
+  window.tetRotate = () => {
+    if(over) return;
+    const rot = piece.shape[0].map((_,i)=>piece.shape.map(row=>row[i]).reverse());
+    if(!collide(piece.x, piece.y, rot)){ piece.shape = rot; AudioEngine.click(); drawTet(); }
+  };
+  window.tetDrop = () => {
+    if(over) return;
+    while(!collide(piece.x, piece.y+1, piece.shape)) piece.y++;
+    merge(); drawTet();
+  };
+  function drawTet(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(let r=0;r<ROWS;r++){
+      for(let c=0;c<COLS;c++){
+        if(board[r][c]){
+          ctx.fillStyle = board[r][c];
+          ctx.fillRect(c*SZ+1, r*SZ+1, SZ-2, SZ-2);
         }
-      });
+      }
+    }
+    if(piece){
+      ctx.fillStyle = piece.color;
+      piece.shape.forEach((row,r)=>row.forEach((v,c)=>{
+        if(v) ctx.fillRect((piece.x+c)*SZ+1, (piece.y+r)*SZ+1, SZ-2, SZ-2);
+      }));
+    }
+  }
+  window.tetReset = () => {
+    clearInterval(timer);
+    board = Array.from({length:ROWS},()=>Array(COLS).fill(0));
+    score = 0; lines = 0; over = false;
+    updateTetHud(); newPiece(); drawTet();
+    timer = setInterval(()=>tetMove(0,1), 520);
+  };
+  const onK = e => {
+    if(e.key==="ArrowLeft") tetMove(-1,0);
+    if(e.key==="ArrowRight") tetMove(1,0);
+    if(e.key==="ArrowDown") tetMove(0,1);
+    if(e.key==="ArrowUp") tetRotate();
+    if(e.key===" ") { e.preventDefault(); tetDrop(); }
+  };
+  window.addEventListener("keydown", onK);
+  tetReset();
+  cleanupGame = () => { clearInterval(timer); window.removeEventListener("keydown", onK); };
+}
+
+/* B. SAPYOR (MINESWEEPER) */
+function runMinesweeper(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="msHud">💣 Mina: 8 | Ball: 0</span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm btn-secondary" id="msModeBtn" onclick="msToggleMode()">🔍 Ochish rejimi</button>
+          <button class="btn btn-sm btn-primary" onclick="msInit()">Yangi maydon</button>
+        </div>
+      </div>
+      <div id="msGrid" style="display:grid;grid-template-columns:repeat(8,38px);gap:4px;justify-content:center;margin:10px auto"></div>
+    </div>
+  `);
+  const SIZE = 8, MINES = 8;
+  let grid, revealed, flagged, flagMode = false, gameOver = false, score = 0;
+
+  window.msToggleMode = () => {
+    flagMode = !flagMode; AudioEngine.click();
+    document.getElementById("msModeBtn").textContent = flagMode ? "🚩 Bayroq rejimi" : "🔍 Ochish rejimi";
+  };
+
+  function countAdj(r,c){
+    let n = 0;
+    for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){
+      const nr=r+dr, nc=c+dc;
+      if(nr>=0&&nr<SIZE&&nc>=0&&nc<SIZE&&grid[nr][nc]===-1) n++;
+    }
+    return n;
+  }
+
+  function reveal(r,c){
+    if(r<0||r>=SIZE||c<0||c>=SIZE||revealed[r][c]||flagged[r][c]) return;
+    revealed[r][c] = true;
+    if(grid[r][c] === -1){
+      gameOver = true; AudioEngine.fail();
+      for(let i=0;i<SIZE;i++) for(let j=0;j<SIZE;j++) if(grid[i][j]===-1) revealed[i][j]=true;
+      renderMs();
+      rewardPlayer("minesweeper", score, 5, 15);
+      showToast("💥 Minaga tushdingiz!");
+      return;
+    }
+    score += 10;
+    if(grid[r][c] === 0){
+      for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) reveal(r+dr, c+dc);
+    }
+    checkWin();
+  }
+
+  function checkWin(){
+    let safeOpened = 0;
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
+      if(grid[r][c]!==-1 && revealed[r][c]) safeOpened++;
+    }
+    if(safeOpened === SIZE*SIZE - MINES && !gameOver){
+      gameOver = true; score += 150;
+      AudioEngine.win();
+      rewardPlayer("minesweeper", score, 35, 45);
+      showToast("🏆 Tabriklaymiz! Barcha xavfsiz kataklar ochildi!");
+    }
+  }
+
+  window.msCellClick = (r,c) => {
+    if(gameOver) return;
+    if(flagMode){
+      if(!revealed[r][c]){
+        flagged[r][c] = !flagged[r][c];
+        AudioEngine.click(); renderMs();
+      }
+      return;
+    }
+    if(flagged[r][c]) return;
+    AudioEngine.move();
+    reveal(r,c);
+    renderMs();
+  };
+
+  function renderMs(){
+    const fCount = flagged.flat().filter(Boolean).length;
+    document.getElementById("msHud").textContent = `💣 Qolgan: ${Math.max(0,MINES-fCount)} | Ball: ${score}`;
+    let html = "";
+    for(let r=0;r<SIZE;r++){
+      for(let c=0;c<SIZE;c++){
+        let label = "", bg = "var(--surface-2)", col = "var(--text)";
+        if(revealed[r][c]){
+          bg = "rgba(15,23,42,0.85)";
+          if(grid[r][c]===-1){ label="💣"; bg="#7f1d1d"; }
+          else if(grid[r][c]>0){ label=grid[r][c]; col="var(--cyan)"; }
+        } else if(flagged[r][c]){
+          label = "🚩";
+        }
+        html += `<button onclick="msCellClick(${r},${c})" style="width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:${bg};color:${col};font-family:'JetBrains Mono',monospace;font-weight:800;cursor:pointer">${label}</button>`;
+      }
+    }
+    document.getElementById("msGrid").innerHTML = html;
+  }
+
+  window.msInit = () => {
+    grid = Array.from({length:SIZE},()=>Array(SIZE).fill(0));
+    revealed = Array.from({length:SIZE},()=>Array(SIZE).fill(false));
+    flagged = Array.from({length:SIZE},()=>Array(SIZE).fill(false));
+    gameOver = false; score = 0;
+    let placed = 0;
+    while(placed < MINES){
+      const r = Math.floor(Math.random()*SIZE), c = Math.floor(Math.random()*SIZE);
+      if(grid[r][c]!==-1){ grid[r][c]=-1; placed++; }
+    }
+    for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(grid[r][c]!==-1) grid[r][c]=countAdj(r,c);
+    renderMs();
+  };
+  msInit();
+}
+
+/* C. FLAPPY NEON */
+function runFlappy(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge" id="flScore">Ball: 0</span>
+        <button class="btn btn-sm btn-primary" onclick="flReset()">Qayta boshlash</button>
+      </div>
+      <canvas id="flCv" width="320" height="360" onclick="flJump()" style="background:linear-gradient(180deg,#090f24,#131b3a);border-radius:14px;border:1px solid var(--border);max-width:100%;cursor:pointer"></canvas>
+      <div style="margin-top:10px"><button class="btn btn-primary" onclick="flJump()">🕊️ Sakrash (Space / Bosish)</button></div>
+    </div>
+  `);
+  const cv = document.getElementById("flCv"), ctx = cv.getContext("2d");
+  let birdY, vy, pipes, score, alive, raf;
+  const grav = 0.36, jumpV = -6.4;
+
+  window.flJump = () => {
+    if(!alive){ flReset(); return; }
+    vy = jumpV; AudioEngine.click();
+  };
+
+  function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    vy += grav; birdY += vy;
+
+    if(pipes.length === 0 || pipes[pipes.length-1].x < cv.width - 155){
+      const gap = 105;
+      const topH = 45 + Math.random()*(cv.height - gap - 100);
+      pipes.push({ x: cv.width, top: topH, gap, passed: false });
     }
 
-    function renderPositions() {
-      const tbody = document.getElementById('posTbody');
-      if (!positions.length) { tbody.innerHTML = '<tr><td colspan="7" style="color:var(--muted);text-align:center;">Faol pozitsiyalar yo‘q</td></tr>'; return; }
-      tbody.innerHTML = positions.map(pos => {
-        const m = marketData[pos.pair], pnl = calcUnrealizedPnl(pos);
-        return `<tr><td><b>${pos.pair}/USDT</b> (${pos.leverage}x)</td><td class="${pos.side === 'LONG' ? 'pos' : 'neg'}">${pos.side}</td><td>${fmtMoney(pos.margin)}</td><td>$${pos.entry.toFixed(m.dec)}</td><td>${pos.tp ? '$' + pos.tp : '—'} / ${pos.sl ? '$' + pos.sl : '—'}</td><td class="${pnl >= 0 ? 'pos' : 'neg'}"><b>${pnl >= 0 ? '+' : ''}${fmtMoney(pnl)}</b></td><td><button class="btn-close" onclick="closePosById(${pos.id})">Yopish</button></td></tr>`;
-      }).join('');
-    }
+    ctx.fillStyle = "#22d3ee";
+    pipes.forEach(p => {
+      p.x -= 2.4;
+      ctx.fillRect(p.x, 0, 42, p.top);
+      ctx.fillRect(p.x, p.top + p.gap, 42, cv.height - p.top - p.gap);
 
-    function renderHistory() {
-      const tbody = document.getElementById('histTbody');
-      if (!historyLog.length) { tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);text-align:center;">Tarix bo‘sh</td></tr>'; return; }
-      tbody.innerHTML = historyLog.map(h => {
-        const m = marketData[h.pair];
-        return `<tr><td><b>${h.pair}/USDT</b></td><td class="${h.side === 'LONG' ? 'pos' : 'neg'}">${h.side}</td><td>$${h.entry.toFixed(m.dec)}</td><td>$${h.exit.toFixed(m.dec)}</td><td class="${h.pnl >= 0 ? 'pos' : 'neg'}"><b>${h.pnl >= 0 ? '+' : ''}${fmtMoney(h.pnl)}</b></td></tr>`;
-      }).join('');
-    }
+      if(!p.passed && p.x + 42 < 60){
+        p.passed = true; score += 10; AudioEngine.score();
+        document.getElementById("flScore").textContent = `Ball: ${score}`;
+      }
+      const hitX = 60 + 14 > p.x && 60 - 14 < p.x + 42;
+      const hitY = birdY - 12 < p.top || birdY + 12 > p.top + p.gap;
+      if(hitX && hitY) alive = false;
+    });
+    pipes = pipes.filter(p => p.x > -60);
 
-    function renderMarkets() {
-      document.getElementById('mktTbody').innerHTML = Object.keys(marketData).map(sym => {
-        const m = marketData[sym];
-        return `<tr style="cursor:pointer;" onclick="selectPair('${sym}')"><td><b>${sym}/USDT</b></td><td>$${m.price.toFixed(m.dec)}</td><td class="${m.chg >= 0 ? 'pos' : 'neg'}">${m.chg >= 0 ? '+' : ''}${m.chg.toFixed(2)}%</td><td>${m.vol}</td></tr>`;
-      }).join('');
-    }
+    if(birdY < 10 || birdY > cv.height - 10) alive = false;
 
-    function switchDock(tab, btn) {
-      document.querySelectorAll('.dock-tab').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      document.getElementById('dockPositions').style.display = tab === 'positions' ? 'block' : 'none';
-      document.getElementById('dockHistory').style.display = tab === 'history' ? 'block' : 'none';
-      document.getElementById('dockMarkets').style.display = tab === 'markets' ? 'block' : 'none';
-    }
+    ctx.fillStyle = "#f43f5e";
+    ctx.beginPath(); ctx.arc(60, birdY, 13, 0, Math.PI*2); ctx.fill();
 
-    let feedInterval = null;
-    function startFeed() {
-      if (feedInterval) clearInterval(feedInterval);
-      feedInterval = setInterval(() => {
-        Object.keys(marketData).forEach(sym => {
-          const m = marketData[sym], open = m.price, close = Math.max(0.001, open + (Math.random() - 0.495) * m.step);
-          m.candles.push({ open, high: Math.max(open, close) + Math.random() * m.step * 0.35, low: Math.max(0.001, Math.min(open, close) - Math.random() * m.step * 0.35), close, volume: Math.round(140 + Math.random() * 920) });
-          if (m.candles.length > 56) m.candles.shift();
-          m.price = close; m.chg = +(m.chg + (Math.random() - 0.5) * 0.08).toFixed(2);
-        });
-        checkTpSl(); syncHeaderAndAccount(); renderOrderBook(); drawTerminalChart(); renderPositions(); renderMarkets();
-      }, tfMs);
+    if(!alive){
+      AudioEngine.fail();
+      rewardPlayer("flappy", score, Math.max(5, Math.floor(score/5)), 20);
+      ctx.fillStyle = "rgba(0,0,0,0.65)"; ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 20px Outfit,sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`O‘yin tugadi! Ball: ${score}`, cv.width/2, cv.height/2);
+      return;
     }
+    raf = requestAnimationFrame(loop);
+  }
 
-    syncHeaderAndAccount(); updateOrderPreview(); renderOrderBook(); renderPositions(); renderHistory(); renderMarkets(); fitChart(); startFeed();
-  </script>
+  window.flReset = () => {
+    cancelAnimationFrame(raf);
+    birdY = 170; vy = 0; pipes = []; score = 0; alive = true;
+    document.getElementById("flScore").textContent = "Ball: 0";
+    raf = requestAnimationFrame(loop);
+  };
+  const onK = e => { if(e.code==="Space"||e.key==="ArrowUp"){ e.preventDefault(); flJump(); } };
+  window.addEventListener("keydown", onK);
+  flReset();
+  cleanupGame = () => { cancelAnimationFrame(raf); window.removeEventListener("keydown", onK); };
+}
+
+/* D. 21 (BLACKJACK) */
+function runBlackjack(g){
+  openModal(`${g.icon} ${g.name}`, `
+    <div class="g-stage" style="text-align:center">
+      <div class="g-toolbar">
+        <span class="g-badge">🪙 Balans: <span id="bjCoins">${state.coins}</span></span>
+        <span class="g-badge">Tikish: 25 🪙</span>
+      </div>
+      <div class="stat-box" style="margin-bottom:10px">
+        <div style="color:var(--muted);font-size:0.85rem">Krupier kartalari (<span id="bjDealerSum">?</span>)</div>
+        <div id="bjDealerCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div>
+      </div>
+      <div class="stat-box" style="margin-bottom:14px">
+        <div style="color:var(--cyan);font-size:0.85rem">Sizning kartalaringiz (<span id="bjPlayerSum">0</span>)</div>
+        <div id="bjPlayerCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div>
+      </div>
+      <div id="bjMsg" style="font-weight:800;margin-bottom:12px;color:var(--amber)"></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-sm btn-primary" id="bjHitBtn" onclick="bjHit()">➕ Hit (Karta ol)</button>
+        <button class="btn btn-sm btn-accent" id="bjStandBtn" onclick="bjStand()">✋ Stand (To‘xta)</button>
+        <button class="btn btn-sm btn-secondary" onclick="bjNewRound()">🔄 Yangi raund</button>
+      </div>
+    </div>
+  `);
+
+  const RANKS = ["2","3","4","5","6","7","8","9","10","J","Q","K","A"];
+  const SUITS = ["♠","♥","♦","♣"];
+  let deck, pHand, dHand, finished, bet = 25;
+
+  function makeDeck(){
+    const d = [];
+    for(const s of SUITS) for(const r of RANKS) d.push({r,s});
+    return d.sort(()=>Math.random()-0.5);
+  }
+  function handVal(hand){
+    let sum = 0, aces = 0;
+    for(const c of hand){
+      if(c.r==="A"){ sum+=11; aces++; }
+      else if(["K","Q","J"].includes(c.r)) sum+=10;
+      else sum+=Number(c.r);
+    }
+    while(sum>21 && aces>0){ sum-=10; aces--; }
+    return sum;
+  }
+  function renderBj(hideDealer=true){
+    document.getElementById("bjCoins").textContent = state.coins;
+    document.getElementById("bjPlayerCards").textContent = pHand.map(c=>`${c.r}${c.s}`).join("  ");
+    document.getElementById("bjPlayerSum").textContent = handVal(pHand);
+    if(hideDealer && !finished){
+      document.getElementById("bjDealerCards").textContent = `${dHand[0].r}${dHand[0].s}  🂠`;
+      document.getElementById("bjDealerSum").textContent = "?";
+    } else {
+      document.getElementById("bjDealerCards").textContent = dHand.map(c=>`${c.r}${c.s}`).join("  ");
+      document.getElementById("bjDealerSum").textContent = handVal(dHand);
+    }
+  }
+  function settle(msg, won, draw=false){
+    finished = true;
+    document.getElementById("bjMsg").textContent = msg;
+    if(won){
+      AudioEngine.win();
+      state.coins += bet;
+      rewardPlayer("blackjack", (state.scores.blackjack||0) + 50, 10, 25);
+    } else if(draw){
+      AudioEngine.click();
+    } else {
+      AudioEngine.fail();
+      state.coins = Math.max(0, state.coins - bet);
+    }
+    saveState();
+    renderBj(false);
+  }
+  window.bjHit = () => {
+    if(finished) return;
+    AudioEngine.click();
+    pHand.push(deck.pop());
+    const pv = handVal(pHand);
+    renderBj(true);
+    if(pv > 21) settle("💥 21 dan oshib ketdi! Krupier yutdi.", false);
+    else if(pv === 21) bjStand();
+  };
+  window.bjStand = () => {
+    if(finished) return;
+    while(handVal(dHand) < 17) dHand.push(deck.pop());
+    const pv = handVal(pHand), dv = handVal(dHand);
+    if(dv > 21 || pv > dv) settle(`🏆 Siz yutdingiz! (+${bet} 🪙)`, true);
+    else if(pv === dv) settle("🤝 Durang! Tanga qaytdi.", false, true);
+    else settle("🤖 Krupier yutdi!", false);
+  };
+  window.bjNewRound = () => {
+    deck = makeDeck();
+    pHand = [deck.pop(), deck.pop()];
+    dHand = [deck.pop(), deck.pop()];
+    finished = false;
+    document.getElementById("bjMsg").textContent = "Karta oling yoki to‘xtang.";
+    renderBj(true);
+    if(handVal(pHand) === 21) bjStand();
+  };
+  bjNewRound();
+}
+
+/* Sahifani ishga tushirish */
+updateHUD();
+renderCategories();
+renderCatalog();
+</script>
 </body>
 </html>
