@@ -97,7 +97,6 @@ body.light-mode .bottom-nav{background:rgba(255,255,255,0.92)}
 .g-stage{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;min-height:250px}
 .g-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .g-badge{font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700;padding:6px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
-.pad-grid{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin-top:10px}
 .pad-btn{height:48px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:1.1rem;font-weight:800;cursor:pointer}
 .pad-btn:active{background:var(--cyan);color:#041019}
 .toast{position:fixed;bottom:76px;right:18px;z-index:90;background:var(--surface-2);border:1px solid var(--cyan);color:var(--text);padding:10px 16px;border-radius:14px;font-weight:700;font-size:0.86rem;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:0.25s;pointer-events:none}
@@ -192,7 +191,7 @@ body.light-mode .bottom-nav{background:rgba(255,255,255,0.92)}
 
 <div class="toast" id="toastBox"></div>
 <script>
-const STORAGE_KEY = "GAME_BAR_UZ_PRO_CLEAN_V1";
+const STORAGE_KEY = "GAME_BAR_UZ_PRO_V5";
 const DEFAULT_STATE = {
   name:"Yusuf",avatar:"🥷",coins:150,xp:0,playedCount:0,sound:true,light:false,
   favs:["tetris","minesweeper","flappy","blackjack","bunker"],recent:[],scores:{},achievements:[]
@@ -232,36 +231,36 @@ const GAMES = [
   {id:"lights_out",name:"Chiroqlar (Lights Out)",cat:"Mantiqiy",icon:"💡",desc:"Barcha chiroqlarni o‘chirishga harakat qiling."},
   {id:"reaction",name:"Reaksiya Testi",cat:"Tezlik",icon:"⏱️",desc:"Rang o‘zgarishi bilanoq bosing va refleksingizni sinang."},
   {id:"aim",name:"Aim Trainer",cat:"Tezlik",icon:"🎯",desc:"20 soniya ichida nishonlarni aniq va tez uring."},
-  {id:"cps", name:"CPS Tezlik Testi",cat:"Tezlik",icon:"🖱️",desc:"5 soniyada sekundiga necha marta bosa olasiz?"},
+  {id:"cps",name:"CPS Tezlik Testi",cat:"Tezlik",icon:"🖱️",desc:"5 soniyada sekundiga necha marta bosa olasiz?"},
   {id:"color_match",name:"Rang vs So‘z",cat:"Tezlik",icon:"🎨",desc:"Matn ma’nosiga emas, yozuv rangiga qarab tanlang."},
   {id:"dice",name:"Zar Duelli",cat:"Karta",icon:"🎲",desc:"Botga qarshi zar tashlang va yuqori ball bilan yuting."},
   {id:"roulette_wheel",name:"Omad G‘ildiragi",cat:"Karta",icon:"🎡",desc:"G‘ildirakni aylantirib tanga va XP yutib oling."}
 ];
 
 function loadState(){
-  try{ const r = localStorage.getItem(STORAGE_KEY); return r ? {...DEFAULT_STATE,...JSON.parse(r)} : {...DEFAULT_STATE}; }
+  try{ const r=localStorage.getItem(STORAGE_KEY); return r?{...DEFAULT_STATE,...JSON.parse(r)}:{...DEFAULT_STATE}; }
   catch{ return {...DEFAULT_STATE}; }
 }
-function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHUD(); }
+function saveState(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); updateHUD(); }
 function showToast(msg){
-  const el = document.getElementById("toastBox"); el.textContent = msg; el.classList.add("show");
-  clearTimeout(window._gbToastTimer); window._gbToastTimer = setTimeout(()=>el.classList.remove("show"), 2400);
+  const el=document.getElementById("toastBox"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(window._gbToastTimer); window._gbToastTimer=setTimeout(()=>el.classList.remove("show"),2400);
 }
 
-const AudioEngine = (() => {
-  let ctx = null;
+const AudioEngine=(()=>{
+  let ctx=null;
   function getCtx(){
     if(!state.sound) return null;
-    if(!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if(ctx.state === "suspended") ctx.resume().catch(()=>{});
+    if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==="suspended") ctx.resume().catch(()=>{});
     return ctx;
   }
   function tone(freq=520,dur=0.09,type="sine",vol=0.08,delay=0){
-    const c = getCtx(); if(!c) return;
-    const o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, c.currentTime+delay);
-    g.gain.setValueAtTime(vol, c.currentTime+delay);
-    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime+delay+dur);
+    const c=getCtx(); if(!c) return;
+    const o=c.createOscillator(),g=c.createGain();
+    o.type=type; o.frequency.setValueAtTime(freq,c.currentTime+delay);
+    g.gain.setValueAtTime(vol,c.currentTime+delay);
+    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+delay+dur);
     o.connect(g); g.connect(c.destination); o.start(c.currentTime+delay); o.stop(c.currentTime+delay+dur);
   }
   return {
@@ -274,7 +273,7 @@ const AudioEngine = (() => {
 })();
 
 function checkAchievements(){
-  const unlock = (id,t) => { if(!state.achievements.includes(id)){ state.achievements.push(id); state.coins+=50; showToast(`🏆 Yutuq: ${t} (+50 🪙)`); } };
+  const unlock=(id,t)=>{ if(!state.achievements.includes(id)){ state.achievements.push(id); state.coins+=50; showToast(`🏆 Yutuq: ${t} (+50 🪙)`); } };
   if(state.playedCount>=1) unlock("first_play","Birinchi qadam");
   if(state.playedCount>=10) unlock("ten_plays","10 ta sessiya");
   if(state.coins>=300) unlock("rich_300","300 tanga");
@@ -283,94 +282,94 @@ function checkAchievements(){
   if((state.scores.blackjack||0)>=150) unlock("bj_150","21 Ustasi");
 }
 function rewardPlayer(gameId,score=0,coinsEarned=10,xpEarned=25){
-  state.playedCount += 1; state.coins += Math.max(0,coinsEarned); state.xp += Math.max(0,xpEarned);
-  state.recent = [gameId, ...state.recent.filter(x=>x!==gameId)].slice(0,6);
-  if(score > (state.scores[gameId]||0)) state.scores[gameId] = score;
+  state.playedCount+=1; state.coins+=Math.max(0,coinsEarned); state.xp+=Math.max(0,xpEarned);
+  state.recent=[gameId,...state.recent.filter(x=>x!==gameId)].slice(0,6);
+  if(score>(state.scores[gameId]||0)) state.scores[gameId]=score;
   checkAchievements(); saveState();
 }
 function getLevel(){ return Math.floor(state.xp/100)+1; }
 function updateHUD(){
-  document.getElementById("hudCoins").textContent = state.coins;
-  document.getElementById("hudLvl").textContent = getLevel();
-  document.getElementById("totalGamesCount").textContent = GAMES.length;
-  document.getElementById("statPlayed").textContent = state.playedCount;
-  document.getElementById("statBestSum").textContent = Object.values(state.scores).reduce((a,b)=>a+Number(b||0),0);
-  document.getElementById("statAchCount").textContent = `${state.achievements.length}/6`;
-  document.getElementById("soundToggle").textContent = state.sound ? "🔊" : "🔇";
-  document.getElementById("themeToggle").textContent = state.light ? "☀️" : "🌙";
-  document.body.classList.toggle("light-mode", Boolean(state.light));
+  document.getElementById("hudCoins").textContent=state.coins;
+  document.getElementById("hudLvl").textContent=getLevel();
+  document.getElementById("totalGamesCount").textContent=GAMES.length;
+  document.getElementById("statPlayed").textContent=state.playedCount;
+  document.getElementById("statBestSum").textContent=Object.values(state.scores).reduce((a,b)=>a+Number(b||0),0);
+  document.getElementById("statAchCount").textContent=`${state.achievements.length}/6`;
+  document.getElementById("soundToggle").textContent=state.sound?"🔊":"🔇";
+  document.getElementById("themeToggle").textContent=state.light?"☀️":"🌙";
+  document.body.classList.toggle("light-mode",Boolean(state.light));
   renderRecent();
 }
 function gameCardHTML(g){
-  const isFav = state.favs.includes(g.id), best = state.scores[g.id]||0;
+  const isFav=state.favs.includes(g.id), best=state.scores[g.id]||0;
   return `<div class="game-card ${g.isNew?'is-new':''}" data-open-game="${g.id}"><div><div class="card-top"><div class="g-icon">${g.icon}</div><button type="button" class="fav-btn ${isFav?'active':''}" data-fav-game="${g.id}">♥</button></div><div style="margin-top:10px"><div class="g-cat">${g.cat}</div><h3 class="g-name">${g.name}</h3></div><p class="g-desc">${g.desc}</p></div><div class="card-foot"><span class="g-best">🏆 Rekord: ${best}</span><button type="button" class="btn btn-sm btn-primary">O‘ynash ▶</button></div></div>`;
 }
 function bindCardEvents(container){
   container.querySelectorAll("[data-open-game]").forEach(c=>c.addEventListener("click",()=>openGame(c.getAttribute("data-open-game"))));
   container.querySelectorAll("[data-fav-game]").forEach(b=>b.addEventListener("click",e=>{
-    e.stopPropagation(); const id = b.getAttribute("data-fav-game"); AudioEngine.click();
-    state.favs = state.favs.includes(id) ? state.favs.filter(x=>x!==id) : [id,...state.favs];
+    e.stopPropagation(); const id=b.getAttribute("data-fav-game"); AudioEngine.click();
+    state.favs=state.favs.includes(id)?state.favs.filter(x=>x!==id):[id,...state.favs];
     saveState(); renderCatalog();
   }));
 }
 function renderCategories(){
-  const bar = document.getElementById("categoryBar");
-  bar.innerHTML = CATEGORIES.map(c=>`<button type="button" class="cat-btn ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>`).join("");
+  const bar=document.getElementById("categoryBar");
+  bar.innerHTML=CATEGORIES.map(c=>`<button type="button" class="cat-btn ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>`).join("");
   bar.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{
     AudioEngine.click(); activeView="home"; activeCategory=b.getAttribute("data-cat");
     setBottomActive("bnavHome"); renderCategories(); renderCatalog();
   }));
 }
 function renderRecent(){
-  const sec = document.getElementById("recentSection"), grid = document.getElementById("recentGrid");
+  const sec=document.getElementById("recentSection"),grid=document.getElementById("recentGrid");
   if(!state.recent.length){ sec.style.display="none"; return; }
   sec.style.display="block";
-  const items = state.recent.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean).slice(0,4);
-  grid.innerHTML = items.map(gameCardHTML).join(""); bindCardEvents(grid);
+  const items=state.recent.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean).slice(0,4);
+  grid.innerHTML=items.map(gameCardHTML).join(""); bindCardEvents(grid);
 }
 function renderCatalog(){
-  const q = (document.getElementById("searchInput").value||"").trim().toLowerCase();
-  const list = GAMES.filter(g=>{
-    if(activeView==="favs" && !state.favs.includes(g.id)) return false;
-    if(activeView==="home" && activeCategory!=="Barchasi" && g.cat!==activeCategory) return false;
-    if(q && !g.name.toLowerCase().includes(q) && !g.desc.toLowerCase().includes(q) && !g.cat.toLowerCase().includes(q)) return false;
+  const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
+  const list=GAMES.filter(g=>{
+    if(activeView==="favs"&&!state.favs.includes(g.id)) return false;
+    if(activeView==="home"&&activeCategory!=="Barchasi"&&g.cat!==activeCategory) return false;
+    if(q&&!g.name.toLowerCase().includes(q)&&!g.desc.toLowerCase().includes(q)&&!g.cat.toLowerCase().includes(q)) return false;
     return true;
   });
-  document.getElementById("catalogTitle").textContent = activeView==="favs" ? "💖 Sevimli o‘yinlar" : `🎮 ${activeCategory} o‘yinlari`;
-  document.getElementById("catalogCount").textContent = `${list.length} ta`;
-  const grid = document.getElementById("gamesGrid");
-  grid.innerHTML = list.length ? list.map(gameCardHTML).join("") : `<div class="g-stage" style="grid-column:1/-1;text-align:center;padding:36px">Mos o‘yin topilmadi.</div>`;
+  document.getElementById("catalogTitle").textContent=activeView==="favs"?"💖 Sevimli o‘yinlar":`🎮 ${activeCategory} o‘yinlari`;
+  document.getElementById("catalogCount").textContent=`${list.length} ta`;
+  const grid=document.getElementById("gamesGrid");
+  grid.innerHTML=list.length?list.map(gameCardHTML).join(""):`<div class="g-stage" style="grid-column:1/-1;text-align:center;padding:36px">Mos o‘yin topilmadi.</div>`;
   bindCardEvents(grid);
 }
 function setBottomActive(id){
   document.querySelectorAll(".bnav-btn").forEach(b=>b.classList.remove("active"));
-  const el = document.getElementById(id); if(el) el.classList.add("active");
+  const el=document.getElementById(id); if(el) el.classList.add("active");
 }
 function openModal(title,html,onMount){
   if(typeof currentCleanup==="function"){ currentCleanup(); currentCleanup=null; }
-  document.getElementById("modalTitle").textContent = title;
-  const body = document.getElementById("modalBody"); body.innerHTML = html;
+  document.getElementById("modalTitle").textContent=title;
+  const body=document.getElementById("modalBody"); body.innerHTML=html;
   document.getElementById("modalBackdrop").classList.add("open");
-  if(typeof onMount==="function") currentCleanup = onMount(body) || null;
+  if(typeof onMount==="function") currentCleanup=onMount(body)||null;
 }
 function closeModal(){
   if(typeof currentCleanup==="function"){ currentCleanup(); currentCleanup=null; }
   document.getElementById("modalBackdrop").classList.remove("open");
-  document.getElementById("modalBody").innerHTML = "";
+  document.getElementById("modalBody").innerHTML="";
 }
 function openProfileModal(){
   AudioEngine.click();
-  const achList = [["first_play","Birinchi qadam","1 marta o‘yin"],["ten_plays","Faol o‘yinchi","10 ta sessiya"],["rich_300","Xazinabon","300 tanga"],["tetris_500","Tetris Ustasi","500+ rekord"],["sapyor_win","Sapyor Mutaxassisi","120+ rekord"],["bj_150","21 Ustasi","150+ rekord"]];
-  openModal("👤 O‘yinchi Profili", `<div class="g-stage"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><input id="profNameInput" class="search-input" style="max-width:240px;padding:10px 14px" value="${state.name}"><select id="profAvatarSelect" class="search-input" style="max-width:110px;padding:10px">${["🥷","⚡","🐉","🎮","👑","🤖"].map(a=>`<option value="${a}" ${state.avatar===a?'selected':''}>${a}</option>`).join("")}</select><button type="button" class="btn btn-sm btn-primary" id="saveProfBtn">Saqlash</button></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">${achList.map(([id,t,d])=>{const ok=state.achievements.includes(id);return `<div class="stat-box" style="opacity:${ok?1:0.55}"><div style="font-weight:800">${ok?'🏆':'🔒'} ${t}</div><div class="stat-lbl">${d}</div></div>`;}).join("")}</div><button type="button" class="btn btn-sm btn-secondary" id="resetProgBtn">♻️ Progressni tozalash</button></div>`, (root)=>{
+  const achList=[["first_play","Birinchi qadam","1 marta o‘yin"],["ten_plays","Faol o‘yinchi","10 ta sessiya"],["rich_300","Xazinabon","300 tanga"],["tetris_500","Tetris Ustasi","500+ rekord"],["sapyor_win","Sapyor Mutaxassisi","120+ rekord"],["bj_150","21 Ustasi","150+ rekord"]];
+  openModal("👤 O‘yinchi Profili",`<div class="g-stage"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><input id="profNameInput" class="search-input" style="max-width:240px;padding:10px 14px" value="${state.name}"><select id="profAvatarSelect" class="search-input" style="max-width:110px;padding:10px">${["🥷","⚡","🐉","🎮","👑","🤖"].map(a=>`<option value="${a}" ${state.avatar===a?'selected':''}>${a}</option>`).join("")}</select><button type="button" class="btn btn-sm btn-primary" id="saveProfBtn">Saqlash</button></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">${achList.map(([id,t,d])=>{const ok=state.achievements.includes(id);return `<div class="stat-box" style="opacity:${ok?1:0.55}"><div style="font-weight:800">${ok?'🏆':'🔒'} ${t}</div><div class="stat-lbl">${d}</div></div>`;}).join("")}</div><button type="button" class="btn btn-sm btn-secondary" id="resetProgBtn">♻️ Progressni tozalash</button></div>`,(root)=>{
     root.querySelector("#saveProfBtn").addEventListener("click",()=>{ state.name=root.querySelector("#profNameInput").value.trim()||"O‘yinchi"; state.avatar=root.querySelector("#profAvatarSelect").value; saveState(); showToast("Profil saqlandi!"); });
     root.querySelector("#resetProgBtn").addEventListener("click",()=>{ if(!confirm("Tozalansinmi?")) return; localStorage.removeItem(STORAGE_KEY); state={...DEFAULT_STATE}; saveState(); renderCatalog(); closeModal(); showToast("Tozalandi"); });
   });
 }
 </script>
 <script>
-const GAME_RUNNERS = {
+const GAME_RUNNERS={
   tetris(g){
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="tetHud">Ball: 0 | Qator: 0</span><button type="button" class="btn btn-sm btn-primary" id="tetRestart">Qayta</button></div><canvas id="tetCv" width="200" height="360" style="background:#060a14;border-radius:12px;border:1px solid var(--border);max-width:100%"></canvas><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="pad-btn" style="width:52px" id="tetLeft">◀</button><button type="button" class="pad-btn" style="width:52px" id="tetRot">↻</button><button type="button" class="pad-btn" style="width:52px" id="tetRight">▶</button><button type="button" class="pad-btn" style="width:52px" id="tetDown">▼</button></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="tetHud">Ball: 0 | Qator: 0</span><button type="button" class="btn btn-sm btn-primary" id="tetRestart">Qayta</button></div><canvas id="tetCv" width="200" height="360" style="background:#060a14;border-radius:12px;border:1px solid var(--border);max-width:100%"></canvas><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="pad-btn" style="width:52px" id="tetLeft">◀</button><button type="button" class="pad-btn" style="width:52px" id="tetRot">↻</button><button type="button" class="pad-btn" style="width:52px" id="tetRight">▶</button><button type="button" class="pad-btn" style="width:52px" id="tetDown">▼</button></div></div>`,(root)=>{
       const cv=root.querySelector("#tetCv"),ctx=cv.getContext("2d"),COLS=10,ROWS=18,SZ=20;
       const SHAPES=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
       const COLORS=["#22d3ee","#f59e0b","#a855f7","#3b82f6","#f97316","#10b981","#f43f5e"];
@@ -411,7 +410,7 @@ const GAME_RUNNERS = {
     });
   },
   minesweeper(g){
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="msHud">💣 Mina: 8 | Ball: 0</span><div style="display:flex;gap:6px"><button type="button" class="btn btn-sm btn-secondary" id="msModeBtn">🔍 Ochish</button><button type="button" class="btn btn-sm btn-primary" id="msResetBtn">Yangi</button></div></div><div id="msGrid" style="display:grid;grid-template-columns:repeat(8,38px);gap:4px;justify-content:center;margin:10px auto"></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="msHud">💣 Mina: 8 | Ball: 0</span><div style="display:flex;gap:6px"><button type="button" class="btn btn-sm btn-secondary" id="msModeBtn">🔍 Ochish</button><button type="button" class="btn btn-sm btn-primary" id="msResetBtn">Yangi</button></div></div><div id="msGrid" style="display:grid;grid-template-columns:repeat(8,38px);gap:4px;justify-content:center;margin:10px auto"></div></div>`,(root)=>{
       const SIZE=8,MINES=8; let grid,revealed,flagged,flagMode=false,over=false,score=0;
       function countAdj(r,c){ let n=0; for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ const nr=r+dr,nc=c+dc; if(nr>=0&&nr<SIZE&&nc>=0&&nc<SIZE&&grid[nr][nc]===-1) n++; } return n; }
       function checkWin(){ let s=0; for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(grid[r][c]!==-1&&revealed[r][c]) s++; if(s===SIZE*SIZE-MINES&&!over){ over=true; score+=150; AudioEngine.win(); rewardPlayer("minesweeper",score,35,45); showToast("🏆 G‘alaba!"); } }
@@ -448,7 +447,7 @@ const GAME_RUNNERS = {
     });
   },
   flappy(g){
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="flScore">Ball: 0</span><button type="button" class="btn btn-sm btn-primary" id="flResetBtn">Qayta</button></div><canvas id="flCv" width="320" height="360" style="background:linear-gradient(180deg,#090f24,#131b3a);border-radius:14px;border:1px solid var(--border);max-width:100%;cursor:pointer"></canvas><div style="margin-top:10px"><button type="button" class="btn btn-primary" id="flJumpBtn">🕊️ Sakrash</button></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="flScore">Ball: 0</span><button type="button" class="btn btn-sm btn-primary" id="flResetBtn">Qayta</button></div><canvas id="flCv" width="320" height="360" style="background:linear-gradient(180deg,#090f24,#131b3a);border-radius:14px;border:1px solid var(--border);max-width:100%;cursor:pointer"></canvas><div style="margin-top:10px"><button type="button" class="btn btn-primary" id="flJumpBtn">🕊️ Sakrash</button></div></div>`,(root)=>{
       const cv=root.querySelector("#flCv"),ctx=cv.getContext("2d"); let birdY,vy,pipes,score,alive,rafId;
       function reset(){ cancelAnimationFrame(rafId); birdY=170; vy=0; pipes=[]; score=0; alive=true; root.querySelector("#flScore").textContent="Ball: 0"; rafId=requestAnimationFrame(loop); }
       function jump(){ if(!alive){reset();return;} vy=-6.3; AudioEngine.click(); }
@@ -469,7 +468,7 @@ const GAME_RUNNERS = {
     });
   },
   blackjack(g){
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge">🪙 Balans: <span id="bjCoins">${state.coins}</span></span><span class="g-badge">Tikish: 25 🪙</span></div><div class="stat-box" style="margin-bottom:10px"><div style="color:var(--muted);font-size:0.85rem">Krupier (<span id="bjDSum">?</span>)</div><div id="bjDCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div class="stat-box" style="margin-bottom:14px"><div style="color:var(--cyan);font-size:0.85rem">Siz (<span id="bjPSum">0</span>)</div><div id="bjPCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div id="bjMsg" style="font-weight:800;margin-bottom:12px;color:var(--amber)"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-sm btn-primary" id="bjHit">➕ Hit</button><button type="button" class="btn btn-sm btn-accent" id="bjStand">✋ Stand</button><button type="button" class="btn btn-sm btn-secondary" id="bjNew">🔄 Yangi</button></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge">🪙 Balans: <span id="bjCoins">${state.coins}</span></span><span class="g-badge">Tikish: 25 🪙</span></div><div class="stat-box" style="margin-bottom:10px"><div style="color:var(--muted);font-size:0.85rem">Krupier (<span id="bjDSum">?</span>)</div><div id="bjDCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div class="stat-box" style="margin-bottom:14px"><div style="color:var(--cyan);font-size:0.85rem">Siz (<span id="bjPSum">0</span>)</div><div id="bjPCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div id="bjMsg" style="font-weight:800;margin-bottom:12px;color:var(--amber)"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-sm btn-primary" id="bjHit">➕ Hit</button><button type="button" class="btn btn-sm btn-accent" id="bjStand">✋ Stand</button><button type="button" class="btn btn-sm btn-secondary" id="bjNew">🔄 Yangi</button></div></div>`,(root)=>{
       const RANKS=["2","3","4","5","6","7","8","9","10","J","Q","K","A"],SUITS=["♠","♥","♦","♣"],BET=25;
       let deck,pHand,dHand,finished;
       const makeDeck=()=>{ const d=[]; for(const s of SUITS) for(const r of RANKS) d.push({r,s}); return d.sort(()=>Math.random()-0.5); };
@@ -495,7 +494,7 @@ const GAME_RUNNERS = {
     const items=["10L suv","Aptechka","Quyosh paneli","Urug‘lar","Arqon"];
     const phobias=["Qorong‘ulik","Yopiq joy","Fobiyasi yo‘q","Balandlik"];
     const pick=a=>a[Math.floor(Math.random()*a.length)];
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage"><div class="g-toolbar"><span class="g-badge" id="bunkSc"></span><div style="display:flex;gap:6px;align-items:center"><input id="bunkNum" type="number" min="2" max="10" value="4" style="width:62px;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><button type="button" class="btn btn-sm btn-primary" id="bunkDeal">Tarqatish</button></div></div><div id="bunkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage"><div class="g-toolbar"><span class="g-badge" id="bunkSc"></span><div style="display:flex;gap:6px;align-items:center"><input id="bunkNum" type="number" min="2" max="10" value="4" style="width:62px;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><button type="button" class="btn btn-sm btn-primary" id="bunkDeal">Tarqatish</button></div></div><div id="bunkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div></div>`,(root)=>{
       function deal(){
         AudioEngine.score(); root.querySelector("#bunkSc").textContent=`🌍 ${pick(sc)}`;
         const count=Math.max(2,Math.min(10,Number(root.querySelector("#bunkNum").value)||4));
@@ -506,7 +505,7 @@ const GAME_RUNNERS = {
     });
   },
   broken_phone(g){
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage"><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><input id="bpText" class="search-input" style="flex:1;min-width:200px" placeholder="Kulgili gap yozing..."><button type="button" class="btn btn-sm btn-primary" id="bpRand">🎲 Tayyor</button></div><canvas id="bpCv" width="520" height="230" style="width:100%;max-height:250px;background:#0f172a;border-radius:14px;border:1px solid var(--border);touch-action:none"></canvas><div class="g-toolbar" style="margin-top:10px"><button type="button" class="btn btn-sm btn-secondary" id="bpClear">🧹 Tozalash</button><button type="button" class="btn btn-sm btn-accent" id="bpSave">✅ Saqlash (+15 🪙)</button></div><div id="bpOut"></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage"><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><input id="bpText" class="search-input" style="flex:1;min-width:200px" placeholder="Kulgili gap yozing..."><button type="button" class="btn btn-sm btn-primary" id="bpRand">🎲 Tayyor</button></div><canvas id="bpCv" width="520" height="230" style="width:100%;max-height:250px;background:#0f172a;border-radius:14px;border:1px solid var(--border);touch-action:none"></canvas><div class="g-toolbar" style="margin-top:10px"><button type="button" class="btn btn-sm btn-secondary" id="bpClear">🧹 Tozalash</button><button type="button" class="btn btn-sm btn-accent" id="bpSave">✅ Saqlash (+15 🪙)</button></div><div id="bpOut"></div></div>`,(root)=>{
       const cv=root.querySelector("#bpCv"),ctx=cv.getContext("2d"); ctx.strokeStyle="#22d3ee"; ctx.lineWidth=4; ctx.lineCap="round";
       let draw=false;
       const pos=e=>{ const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e; return {x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)}; };
@@ -523,7 +522,7 @@ const GAME_RUNNERS = {
   },
   random_letter(g){
     const letters="ABDEFGHIKLMNOPQRSTUVXYZ", topics=["Ism","Shahar","Hayvon","Meva","Buyum","Kasb"];
-    openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><div id="rlCh" style="font-size:4rem;font-family:'Syne',sans-serif;font-weight:800;color:var(--cyan)">?</div><div class="g-badge" id="rlTime">⏱️ 45s</div><p style="color:var(--muted)">Mavzular: ${topics.join(" • ")}</p><div style="display:flex;gap:10px;justify-content:center"><button type="button" class="btn btn-primary" id="rlStart">🎲 Yangi harf</button><button type="button" class="btn btn-accent" id="rlStop">🛑 STOP!</button></div></div>`, (root)=>{
+    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div id="rlCh" style="font-size:4rem;font-family:'Syne',sans-serif;font-weight:800;color:var(--cyan)">?</div><div class="g-badge" id="rlTime">⏱️ 45s</div><p style="color:var(--muted)">Mavzular: ${topics.join(" • ")}</p><div style="display:flex;gap:10px;justify-content:center"><button type="button" class="btn btn-primary" id="rlStart">🎲 Yangi harf</button><button type="button" class="btn btn-accent" id="rlStop">🛑 STOP!</button></div></div>`,(root)=>{
       let timer=null,sec=45;
       root.querySelector("#rlStart").addEventListener("click",()=>{ clearInterval(timer); AudioEngine.score(); root.querySelector("#rlCh").textContent=letters[Math.floor(Math.random()*letters.length)]; sec=45; root.querySelector("#rlTime").textContent=`⏱️ ${sec}s`; timer=setInterval(()=>{ sec--; root.querySelector("#rlTime").textContent=`⏱️ ${sec}s`; if(sec<=0){clearInterval(timer);AudioEngine.fail();showToast("Vaqt tugadi!");} },1000); rewardPlayer("random_letter",50,10,15); });
       root.querySelector("#rlStop").addEventListener("click",()=>{ clearInterval(timer); AudioEngine.win(); showToast("STOP!"); });
@@ -534,14 +533,14 @@ const GAME_RUNNERS = {
 </script>
 <script>
 function runFallbackGame(g){
-  openModal(`${g.icon} ${g.name}`, `<div class="g-stage" style="text-align:center"><p style="color:var(--muted)">${g.desc}</p><div class="g-badge" id="fbScore" style="margin-bottom:12px">Ball: 0</div><br><button type="button" class="btn btn-primary" id="fbAdd">⚡ Ball olish (+25)</button><button type="button" class="btn btn-accent" id="fbSave">🏆 Saqlash</button></div>`, (root)=>{
+  openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><p style="color:var(--muted)">${g.desc}</p><div class="g-badge" id="fbScore" style="margin-bottom:12px">Ball: 0</div><br><button type="button" class="btn btn-primary" id="fbAdd">⚡ Ball olish (+25)</button><button type="button" class="btn btn-accent" id="fbSave">🏆 Saqlash</button></div>`,(root)=>{
     let pts=0;
     root.querySelector("#fbAdd").addEventListener("click",()=>{ pts+=25; AudioEngine.click(); root.querySelector("#fbScore").textContent=`Ball: ${pts}`; });
     root.querySelector("#fbSave").addEventListener("click",()=>{ AudioEngine.win(); rewardPlayer(g.id,pts,15,20); showToast(`${pts} ball saqlandi!`); });
   });
 }
 function openGame(id){
-  const g = GAMES.find(x=>x.id===id); if(!g) return;
+  const g=GAMES.find(x=>x.id===id); if(!g) return;
   AudioEngine.click();
   if(GAME_RUNNERS[id]) GAME_RUNNERS[id](g); else runFallbackGame(g);
 }
