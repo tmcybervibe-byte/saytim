@@ -3,570 +3,366 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#22d3ee">
-<title>GAME BAR UZ PRO — 30 ta O‘yin Portali</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<title>GAME BAR UZ — 10 ta Muhim O‘yin</title>
 <style>
 :root{
-  --bg:#060811;--bg-2:#0b0f1d;--surface:rgba(16,22,40,0.82);
-  --surface-2:rgba(24,33,58,0.95);--border:rgba(148,163,184,0.16);
-  --border-glow:rgba(34,211,238,0.45);--text:#f8fafc;--muted:#94a3b8;
-  --cyan:#22d3ee;--violet:#a855f7;--pink:#ec4899;--emerald:#10b981;
-  --amber:#f59e0b;--rose:#f43f5e;--radius:20px;--shadow:0 20px 50px rgba(0,0,0,0.55);
+  --bg:#070a14;--card:#111729;--card2:#19223b;--border:rgba(148,163,184,0.18);
+  --text:#f8fafc;--muted:#94a3b8;--cyan:#22d3ee;--violet:#a855f7;--pink:#ec4899;--amber:#f59e0b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden}
-body.light-mode{--bg:#eef2ff;--bg-2:#e2e8f0;--surface:rgba(255,255,255,0.86);--surface-2:rgba(241,245,249,0.98);--border:rgba(15,23,42,0.12);--text:#0f172a;--muted:#475569;--shadow:0 16px 40px rgba(15,23,42,0.12)}
-.ambient-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 15% 15%,rgba(168,85,247,0.18),transparent 42%),radial-gradient(circle at 85% 20%,rgba(34,211,238,0.16),transparent 45%),radial-gradient(circle at 50% 85%,rgba(236,72,153,0.12),transparent 50%),var(--bg)}
-.orb{position:absolute;border-radius:50%;filter:blur(75px);opacity:0.42;animation:floatOrb 14s ease-in-out infinite alternate}
-.orb-1{width:340px;height:340px;background:var(--violet);top:-80px;left:-70px}
-.orb-2{width:380px;height:380px;background:var(--cyan);top:25%;right:-110px;animation-delay:-4s}
-.orb-3{width:300px;height:300px;background:var(--pink);bottom:-80px;left:28%;animation-delay:-8s}
-@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(28px,-24px) scale(1.12)}}
-.topbar{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px);background:rgba(6,8,17,0.75);border-bottom:1px solid var(--border);padding:12px 18px}
-body.light-mode .topbar{background:rgba(255,255,255,0.8)}
-.topbar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
-.brand-badge{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));display:grid;place-items:center;font-size:20px;font-weight:800;color:#fff;box-shadow:0 0 24px rgba(34,211,238,0.35)}
-.brand-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;letter-spacing:0.5px;background:linear-gradient(90deg,#fff,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-body.light-mode .brand-title{background:linear-gradient(90deg,#0f172a,#0284c7,#7e22ce);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.brand-sub{font-size:0.74rem;color:var(--muted);margin-top:-2px}
-.hud-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700;cursor:pointer;transition:0.2s}
-.pill:hover{border-color:var(--border-glow);transform:translateY(-1px)}
-.pill.coins{color:var(--amber)}
-.pill.lvl{color:var(--cyan)}
-.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;font-size:1rem;transition:0.2s}
-.icon-btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
-.container{max-width:1280px;margin:0 auto;padding:18px 18px 96px}
-.hero{border-radius:26px;padding:24px;margin-bottom:20px;background:linear-gradient(135deg,rgba(34,211,238,0.14),rgba(168,85,247,0.16),rgba(236,72,153,0.12));border:1px solid var(--border);box-shadow:var(--shadow)}
-.hero-grid{display:grid;grid-template-columns:1.35fr 0.85fr;gap:18px;align-items:center}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
-.hero-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:0.76rem;font-weight:700;background:rgba(34,211,238,0.16);color:var(--cyan);border:1px solid rgba(34,211,238,0.35)}
-.hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.12;margin:10px 0}
-.hero p{color:var(--muted);margin:0 0 16px;font-size:0.96rem;max-width:620px}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{border:none;border-radius:14px;padding:11px 16px;font-family:'Outfit',sans-serif;font-weight:700;font-size:0.92rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:0.18s;color:#fff}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);padding:16px 16px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--border)}
+.title{margin:0;font-size:1.3rem;font-weight:800;color:var(--cyan)}
+.sub{margin:2px 0 0;font-size:0.84rem;color:var(--muted)}
+.badge{padding:6px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--border);font-weight:700;font-size:0.84rem;color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card h3{margin:8px 0 4px;font-size:1.05rem}
+.card p{margin:0;font-size:0.84rem;color:var(--muted);line-height:1.4}
+.ico{font-size:1.8rem}
+.btn{border:none;border-radius:12px;padding:10px 14px;font-weight:700;font-size:0.9rem;cursor:pointer;color:#fff;background:var(--card2);border:1px solid var(--border)}
 .btn:active{transform:scale(0.97)}
-.btn-primary{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#041019;box-shadow:0 8px 24px rgba(34,211,238,0.28)}
-.btn-secondary{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
-.btn-accent{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;box-shadow:0 8px 24px rgba(168,85,247,0.28)}
-.btn-sm{padding:7px 12px;font-size:0.82rem;border-radius:10px}
-.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px}
-.stat-val{font-family:'JetBrains Mono',monospace;font-size:1.35rem;font-weight:800;color:var(--cyan)}
-.stat-lbl{font-size:0.78rem;color:var(--muted);margin-top:2px}
-.controls{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
-.search-wrap{position:relative}
-.search-input{width:100%;padding:13px 16px 13px 42px;border-radius:16px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-family:'Outfit',sans-serif;font-size:0.95rem;outline:none;transition:0.2s}
-.search-input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,0.16)}
-.search-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:0.7}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat-btn{white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted);font-weight:700;font-size:0.84rem;cursor:pointer;transition:0.2s}
-.cat-btn.active,.cat-btn:hover{color:#041019;background:linear-gradient(135deg,var(--cyan),#67e8f9);border-color:transparent}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 12px}
-.sec-title{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;margin:0}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
-.game-card{position:relative;border-radius:var(--radius);padding:16px;background:var(--surface);border:1px solid var(--border);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:0.22s;cursor:pointer;overflow:hidden}
-.game-card:hover{transform:translateY(-4px);border-color:var(--border-glow);box-shadow:0 16px 36px rgba(0,0,0,0.38)}
-.game-card.is-new::after{content:"YANGI";position:absolute;top:12px;right:12px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:800;padding:3px 8px;border-radius:999px;background:linear-gradient(90deg,var(--pink),var(--amber));color:#fff}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.g-icon{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-size:1.55rem;background:var(--surface-2);border:1px solid var(--border);flex-shrink:0}
-.fav-btn{background:transparent;border:none;font-size:1.2rem;cursor:pointer;color:var(--muted);transition:0.18s;padding:2px}
-.fav-btn.active{color:var(--pink);transform:scale(1.15)}
-.g-name{font-size:1.06rem;font-weight:800;margin:0}
-.g-cat{font-size:0.74rem;color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
-.g-desc{font-size:0.84rem;color:var(--muted);margin:0;line-height:1.4}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--border)}
-.g-best{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--amber)}
-.bottom-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:45;backdrop-filter:blur(18px);background:rgba(6,8,17,0.88);border-top:1px solid var(--border);padding:8px 12px;justify-content:space-around}
-body.light-mode .bottom-nav{background:rgba(255,255,255,0.92)}
-@media(max-width:768px){.bottom-nav{display:flex}}
-.bnav-btn{background:none;border:none;color:var(--muted);font-size:0.72rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.bnav-btn.active{color:var(--cyan)}
-.bnav-btn span{font-size:1.15rem}
-.modal-backdrop{position:fixed;inset:0;z-index:60;display:none;background:rgba(3,5,12,0.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:12px}
-.modal-backdrop.open{display:flex}
-.modal{width:100%;max-width:860px;max-height:92vh;overflow-y:auto;border-radius:24px;background:var(--bg-2);border:1px solid var(--border);box-shadow:var(--shadow);padding:18px;position:relative}
-.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:14px}
-.modal-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin:0}
-.close-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:1.1rem;cursor:pointer}
-.g-stage{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;min-height:250px}
-.g-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.g-badge{font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:700;padding:6px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
-.pad-btn{height:48px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:1.1rem;font-weight:800;cursor:pointer}
-.pad-btn:active{background:var(--cyan);color:#041019}
-.toast{position:fixed;bottom:76px;right:18px;z-index:90;background:var(--surface-2);border:1px solid var(--cyan);color:var(--text);padding:10px 16px;border-radius:14px;font-weight:700;font-size:0.86rem;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:0.25s;pointer-events:none}
-.toast.show{opacity:1;transform:translateY(0)}
+.btn-cyan{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#041019;border:none}
+.btn-pink{background:linear-gradient(135deg,var(--violet),var(--pink));border:none}
+.btn-sm{padding:7px 11px;font-size:0.82rem;border-radius:10px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,5,12,0.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px}
+.modal.open{display:flex}
+.box{width:100%;max-width:680px;max-height:90vh;overflow-y:auto;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:18px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:14px}
+.mhead h3{margin:0;font-size:1.15rem}
+.stage{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center}
+.info-box{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0;text-align:left}
+.pad{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+input{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:0.92rem}
 </style>
 </head>
 <body>
-<div class="ambient-bg">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1 class="title">🎮 GAME BAR UZ</h1>
+      <p class="sub">Mafia, Barmoq ruletkasi, Random harf, Bunker va 10 ta o‘yin</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <div class="badge">🪙 Tangalar: <span id="coinsEl">100</span></div>
+      <button type="button" class="btn btn-sm btn-cyan" id="randomLaunchBtn">🎲 Tasodifiy</button>
+    </div>
+  </div>
+  <div class="grid" id="gamesGrid"></div>
 </div>
 
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand" id="brandHomeBtn">
-      <div class="brand-badge">GB</div>
-      <div>
-        <div class="brand-title">GAME BAR UZ PRO</div>
-        <div class="brand-sub">30 ta o‘yin • Party, Arkada, Mantiq & Karta</div>
-      </div>
-    </div>
-    <div class="hud-pills">
-      <div class="pill coins" id="hudCoinsPill" title="Tangalar">🪙 <span id="hudCoins">0</span></div>
-      <div class="pill lvl" id="hudLvlPill" title="Daraja">⚡ LVL <span id="hudLvl">1</span></div>
-      <button type="button" class="icon-btn" id="soundToggle" title="Ovoz">🔊</button>
-      <button type="button" class="icon-btn" id="themeToggle" title="Tema">🌙</button>
-      <button type="button" class="btn btn-sm btn-secondary" id="openProfileBtn">👤 Profil</button>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-  <section class="hero" id="heroSection">
-    <div class="hero-grid">
-      <div>
-        <span class="hero-tag">🔥 TETRIS, SAPYOR, FLAPPY, 21, BUNKER & BUZUQ TELEFON</span>
-        <h1>Do‘stlar davrasi va yolg‘iz o‘ynash uchun barcha o‘yinlar bitta joyda</h1>
-        <p>Brauzerning o‘zida ishlaydigan 30 ta interaktiv o‘yin: rekordlarni yangilang, tanga yig‘ing, daraja ko‘taring va xohlagan o‘yinni bir bosishda ishga tushiring.</p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-primary" id="heroRandomBtn">🎲 Tasodifiy o‘yin</button>
-          <button type="button" class="btn btn-accent" id="heroTetrisBtn">🧱 Tetrisni boshlash</button>
-          <button type="button" class="btn btn-secondary" id="heroBunkerBtn">🛡️ Bunker o‘yini</button>
-        </div>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-box"><div class="stat-val" id="totalGamesCount">30</div><div class="stat-lbl">Tayyor o‘yinlar</div></div>
-        <div class="stat-box"><div class="stat-val" id="statPlayed">0</div><div class="stat-lbl">O‘ynalgan sessiyalar</div></div>
-        <div class="stat-box"><div class="stat-val" id="statBestSum">0</div><div class="stat-lbl">Jami rekord ball</div></div>
-        <div class="stat-box"><div class="stat-val" id="statAchCount">0/6</div><div class="stat-lbl">Yutuqlar</div></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="controls">
-    <div class="search-wrap">
-      <span class="search-ico">🔎</span>
-      <input type="text" class="search-input" id="searchInput" placeholder="O‘yin nomini qidiring (masalan: tetris, sapyor, flappy, 21, bunker)...">
-    </div>
-    <div class="cats" id="categoryBar"></div>
-  </div>
-
-  <div id="recentSection" style="display:none">
-    <div class="sec-head"><h2 class="sec-title">🕒 Oxirgi o‘ynalganlar</h2></div>
-    <div class="games-grid" id="recentGrid"></div>
-  </div>
-
-  <div class="sec-head">
-    <h2 class="sec-title" id="catalogTitle">🎮 Barcha o‘yinlar</h2>
-    <span class="g-badge" id="catalogCount">30 ta</span>
-  </div>
-  <div class="games-grid" id="gamesGrid"></div>
-</main>
-
-<nav class="bottom-nav">
-  <button type="button" class="bnav-btn active" id="bnavHome"><span>🏠</span>Asosiy</button>
-  <button type="button" class="bnav-btn" id="bnavParty"><span>🎉</span>Party</button>
-  <button type="button" class="bnav-btn" id="bnavArcade"><span>🕹️</span>Arkada</button>
-  <button type="button" class="bnav-btn" id="bnavFavs"><span>💖</span>Sevimli</button>
-  <button type="button" class="bnav-btn" id="bnavProfile"><span>👤</span>Profil</button>
-</nav>
-
-<div class="modal-backdrop" id="modalBackdrop">
-  <div class="modal" id="modalBox">
-    <div class="modal-head">
-      <h3 class="modal-title" id="modalTitle">O‘yin</h3>
-      <button type="button" class="close-btn" id="closeModalBtn">✕</button>
+<div class="modal" id="modal">
+  <div class="box">
+    <div class="mhead">
+      <h3 id="modalTitle">O‘yin</h3>
+      <button type="button" class="btn btn-sm" id="closeModalBtn">✕</button>
     </div>
     <div id="modalBody"></div>
   </div>
 </div>
-
-<div class="toast" id="toastBox"></div>
 <script>
-const STORAGE_KEY = "GAME_BAR_UZ_PRO_V5";
-const DEFAULT_STATE = {
-  name:"Yusuf",avatar:"🥷",coins:150,xp:0,playedCount:0,sound:true,light:false,
-  favs:["tetris","minesweeper","flappy","blackjack","bunker"],recent:[],scores:{},achievements:[]
-};
-let state = loadState(), activeCategory = "Barchasi", activeView = "home", currentCleanup = null;
+const STORAGE_KEY = "GAME_BAR_10_V1";
+let coins = Number(localStorage.getItem(STORAGE_KEY) || 100);
+let cleanupFn = null;
 
-const CATEGORIES = [
-  {id:"Barchasi",label:"✨ Barchasi"},{id:"Party",label:"🎉 Party / Davra"},
-  {id:"Arkada",label:"🕹️ Arkada"},{id:"Mantiqiy",label:"🧠 Mantiqiy"},
-  {id:"Tezlik",label:"⚡ Tezlik & Refleks"},{id:"Karta",label:"🃏 Karta & Omad"}
-];
+function addCoins(n){
+  coins = Math.max(0, coins + n);
+  localStorage.setItem(STORAGE_KEY, String(coins));
+  document.getElementById("coinsEl").textContent = coins;
+}
+document.getElementById("coinsEl").textContent = coins;
+
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+
+function openGameModal(title, html, onMount){
+  if(typeof cleanupFn === "function"){ cleanupFn(); cleanupFn = null; }
+  modalTitle.textContent = title;
+  modalBody.innerHTML = html;
+  modal.classList.add("open");
+  if(typeof onMount === "function") cleanupFn = onMount(modalBody) || null;
+}
+function closeGameModal(){
+  if(typeof cleanupFn === "function"){ cleanupFn(); cleanupFn = null; }
+  modal.classList.remove("open");
+  modalBody.innerHTML = "";
+}
+document.getElementById("closeModalBtn").addEventListener("click", closeGameModal);
+modal.addEventListener("click", e => { if(e.target === modal) closeGameModal(); });
 
 const GAMES = [
-  {id:"tetris",name:"Tetris Neon",cat:"Arkada",icon:"🧱",isNew:true,desc:"Bloklarni aylantirib, qatorlarni to‘ldiring va levelni ko‘taring."},
-  {id:"minesweeper",name:"Sapyor (Minesweeper)",cat:"Mantiqiy",icon:"💣",isNew:true,desc:"Minalarga tegmasdan xavfsiz kataklarni oching. Bayroq rejimini ishlating!"},
-  {id:"flappy",name:"Flappy Neon",cat:"Arkada",icon:"🐦",isNew:true,desc:"Qanot qoqib, ustunlar orasidan o‘ting va rekord ball to‘plang."},
-  {id:"blackjack",name:"21 (Blackjack)",cat:"Karta",icon:"🃏",isNew:true,desc:"Krupierga qarshi 21 ballga yaqinlashing: Hit, Stand yoki Yangi raund."},
-  {id:"bunker",name:"Bunker",cat:"Party",icon:"🛡️",desc:"Apokalipsisdan omon qolish: kasb, sog‘liq, bagaj va fobiya kartalari."},
-  {id:"broken_phone",name:"Buzuq telefon",cat:"Party",icon:"📞",desc:"Gap yozing, ekranda rasm chizing va zanjirni saqlang."},
-  {id:"random_letter",name:"Random harf",cat:"Party",icon:"🔤",desc:"Tasodifiy harf, mavzular va STOP taymeri — do‘stlar bilan bellashuv."},
-  {id:"mafia",name:"Mafia Yordamchisi",cat:"Party",icon:"🕵️",desc:"Rollarni yashirin ko‘rish, tun/kun taymeri va ovoz berish."},
-  {id:"spy",name:"Ayg‘oqchi (Spyfall)",cat:"Party",icon:"🕶️",desc:"Hamma joyni biladi, faqat bitta ayg‘oqchi joyni topishi kerak."},
-  {id:"most_likely",name:"Kim ko‘proq?",cat:"Party",icon:"👉",desc:"Davra uchun kulgili va qiziqarli savollar kartochkalari."},
-  {id:"finger_roulette",name:"Barmoq ruletkasi",cat:"Party",icon:"🖐️",desc:"Ekranga teging — tasodifiy bitta ishtirokchini tanlaydi."},
-  {id:"truth_dare",name:"Haqiqat yoki Jasorat",cat:"Party",icon:"🔥",desc:"Do‘stlar davrasi uchun savollar va topshiriqlar."},
-  {id:"alias",name:"Alias (So‘z tushuntirish)",cat:"Party",icon:"💬",desc:"Taqiqlangan so‘zsiz vaqt ichida so‘zni tushuntiring."},
-  {id:"snake",name:"Neon Iloncha",cat:"Arkada",icon:"🐍",desc:"Meva yeng, o‘sing va devorga urilmang."},
-  {id:"g2048",name:"2048 Neon",cat:"Arkada",icon:"🔢",desc:"Bir xil sonlarni qo‘shib 2048 va undan yuqori natijaga yeting."},
-  {id:"brick",name:"Brick Breaker",cat:"Arkada",icon:"🏓",desc:"Platforma va koptok yordamida g‘ishtlarni sindiring."},
-  {id:"space_dodge",name:"Kosmik Qochish",cat:"Arkada",icon:"🚀",desc:"Meteorlar yomg‘iridan omon qoling va masofa yig‘ing."},
-  {id:"clicker",name:"Cyber Clicker",cat:"Arkada",icon:"⚡",desc:"Tez bosib tanga yig‘ing va kuchaytirgichlar oling."},
-  {id:"dino",name:"Tungi Dino",cat:"Arkada",icon:"🦖",desc:"To‘siqlar ustidan sakrab, uzoq masofani bosib o‘ting."},
-  {id:"ttt",name:"X-O (Tic-Tac-Toe)",cat:"Mantiqiy",icon:"❌",desc:"Botga qarshi 3 ta ketma-ket belgini tering."},
-  {id:"memory",name:"Xotira Kartalari",cat:"Mantiqiy",icon:"🧠",desc:"Yashirin juftliklarni eng kam urinishda toping."},
-  {id:"math_rush",name:"Tezkor Matematika",cat:"Mantiqiy",icon:"➕",desc:"Vaqt ichida misollarni to‘g‘ri yechib ball to‘plang."},
-  {id:"word_guess",name:"Yashirin So‘z",cat:"Mantiqiy",icon:"🔡",desc:"Harflarni topib, yashirin so‘zni oching."},
-  {id:"lights_out",name:"Chiroqlar (Lights Out)",cat:"Mantiqiy",icon:"💡",desc:"Barcha chiroqlarni o‘chirishga harakat qiling."},
-  {id:"reaction",name:"Reaksiya Testi",cat:"Tezlik",icon:"⏱️",desc:"Rang o‘zgarishi bilanoq bosing va refleksingizni sinang."},
-  {id:"aim",name:"Aim Trainer",cat:"Tezlik",icon:"🎯",desc:"20 soniya ichida nishonlarni aniq va tez uring."},
-  {id:"cps",name:"CPS Tezlik Testi",cat:"Tezlik",icon:"🖱️",desc:"5 soniyada sekundiga necha marta bosa olasiz?"},
-  {id:"color_match",name:"Rang vs So‘z",cat:"Tezlik",icon:"🎨",desc:"Matn ma’nosiga emas, yozuv rangiga qarab tanlang."},
-  {id:"dice",name:"Zar Duelli",cat:"Karta",icon:"🎲",desc:"Botga qarshi zar tashlang va yuqori ball bilan yuting."},
-  {id:"roulette_wheel",name:"Omad G‘ildiragi",cat:"Karta",icon:"🎡",desc:"G‘ildirakni aylantirib tanga va XP yutib oling."}
+  {id:"mafia",icon:"🕵️",name:"Mafia Yordamchisi",desc:"Rollarni yashirin ko‘rish va 60s taymer."},
+  {id:"finger",icon:"🖐️",name:"Barmoq ruletkasi",desc:"Tasodifiy bitta ishtirokchini tanlaydi."},
+  {id:"letter",icon:"🔤",name:"Random harf",desc:"Tasodifiy harf, mavzular va STOP taymeri."},
+  {id:"bunker",icon:"🛡️",name:"Bunker",desc:"Ssenariy, kasb, bagaj va fobiya kartalari."},
+  {id:"phone",icon:"📞",name:"Buzuq telefon",desc:"Gap yozing, ekranda rasm chizing va saqlang."},
+  {id:"truth",icon:"🔥",name:"Haqiqat yoki Jasorat",desc:"Davra uchun savollar va topshiriqlar."},
+  {id:"likely",icon:"👉",name:"Kim ko‘proq?",desc:"Kulgili davra savollari."},
+  {id:"tetris",icon:"🧱",name:"Tetris Neon",desc:"Bloklarni harakatlantirib qator to‘ldiring."},
+  {id:"mines",icon:"💣",name:"Sapyor",desc:"Minalarga tegmasdan kataklarni oching."},
+  {id:"bj21",icon:"🃏",name:"21 (Blackjack)",desc:"Krupierga qarshi 21 ga yaqinlashing."}
 ];
 
-function loadState(){
-  try{ const r=localStorage.getItem(STORAGE_KEY); return r?{...DEFAULT_STATE,...JSON.parse(r)}:{...DEFAULT_STATE}; }
-  catch{ return {...DEFAULT_STATE}; }
-}
-function saveState(){ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); updateHUD(); }
-function showToast(msg){
-  const el=document.getElementById("toastBox"); el.textContent=msg; el.classList.add("show");
-  clearTimeout(window._gbToastTimer); window._gbToastTimer=setTimeout(()=>el.classList.remove("show"),2400);
-}
-
-const AudioEngine=(()=>{
-  let ctx=null;
-  function getCtx(){
-    if(!state.sound) return null;
-    if(!ctx) ctx=new (window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==="suspended") ctx.resume().catch(()=>{});
-    return ctx;
-  }
-  function tone(freq=520,dur=0.09,type="sine",vol=0.08,delay=0){
-    const c=getCtx(); if(!c) return;
-    const o=c.createOscillator(),g=c.createGain();
-    o.type=type; o.frequency.setValueAtTime(freq,c.currentTime+delay);
-    g.gain.setValueAtTime(vol,c.currentTime+delay);
-    g.gain.exponentialRampToValueAtTime(0.001,c.currentTime+delay+dur);
-    o.connect(g); g.connect(c.destination); o.start(c.currentTime+delay); o.stop(c.currentTime+delay+dur);
-  }
-  return {
-    click:()=>tone(640,0.05,"triangle",0.06),
-    move:()=>tone(360,0.04,"sine",0.04),
-    score:()=>{tone(587,0.07,"triangle",0.07,0);tone(880,0.11,"triangle",0.07,0.06);},
-    win:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,0.12,"triangle",0.08,i*0.07));},
-    fail:()=>{tone(240,0.14,"sawtooth",0.07,0);tone(160,0.2,"sawtooth",0.07,0.1);}
-  };
-})();
-
-function checkAchievements(){
-  const unlock=(id,t)=>{ if(!state.achievements.includes(id)){ state.achievements.push(id); state.coins+=50; showToast(`🏆 Yutuq: ${t} (+50 🪙)`); } };
-  if(state.playedCount>=1) unlock("first_play","Birinchi qadam");
-  if(state.playedCount>=10) unlock("ten_plays","10 ta sessiya");
-  if(state.coins>=300) unlock("rich_300","300 tanga");
-  if((state.scores.tetris||0)>=500) unlock("tetris_500","Tetris Ustasi");
-  if((state.scores.minesweeper||0)>=120) unlock("sapyor_win","Sapyor Mutaxassisi");
-  if((state.scores.blackjack||0)>=150) unlock("bj_150","21 Ustasi");
-}
-function rewardPlayer(gameId,score=0,coinsEarned=10,xpEarned=25){
-  state.playedCount+=1; state.coins+=Math.max(0,coinsEarned); state.xp+=Math.max(0,xpEarned);
-  state.recent=[gameId,...state.recent.filter(x=>x!==gameId)].slice(0,6);
-  if(score>(state.scores[gameId]||0)) state.scores[gameId]=score;
-  checkAchievements(); saveState();
-}
-function getLevel(){ return Math.floor(state.xp/100)+1; }
-function updateHUD(){
-  document.getElementById("hudCoins").textContent=state.coins;
-  document.getElementById("hudLvl").textContent=getLevel();
-  document.getElementById("totalGamesCount").textContent=GAMES.length;
-  document.getElementById("statPlayed").textContent=state.playedCount;
-  document.getElementById("statBestSum").textContent=Object.values(state.scores).reduce((a,b)=>a+Number(b||0),0);
-  document.getElementById("statAchCount").textContent=`${state.achievements.length}/6`;
-  document.getElementById("soundToggle").textContent=state.sound?"🔊":"🔇";
-  document.getElementById("themeToggle").textContent=state.light?"☀️":"🌙";
-  document.body.classList.toggle("light-mode",Boolean(state.light));
-  renderRecent();
-}
-function gameCardHTML(g){
-  const isFav=state.favs.includes(g.id), best=state.scores[g.id]||0;
-  return `<div class="game-card ${g.isNew?'is-new':''}" data-open-game="${g.id}"><div><div class="card-top"><div class="g-icon">${g.icon}</div><button type="button" class="fav-btn ${isFav?'active':''}" data-fav-game="${g.id}">♥</button></div><div style="margin-top:10px"><div class="g-cat">${g.cat}</div><h3 class="g-name">${g.name}</h3></div><p class="g-desc">${g.desc}</p></div><div class="card-foot"><span class="g-best">🏆 Rekord: ${best}</span><button type="button" class="btn btn-sm btn-primary">O‘ynash ▶</button></div></div>`;
-}
-function bindCardEvents(container){
-  container.querySelectorAll("[data-open-game]").forEach(c=>c.addEventListener("click",()=>openGame(c.getAttribute("data-open-game"))));
-  container.querySelectorAll("[data-fav-game]").forEach(b=>b.addEventListener("click",e=>{
-    e.stopPropagation(); const id=b.getAttribute("data-fav-game"); AudioEngine.click();
-    state.favs=state.favs.includes(id)?state.favs.filter(x=>x!==id):[id,...state.favs];
-    saveState(); renderCatalog();
-  }));
-}
-function renderCategories(){
-  const bar=document.getElementById("categoryBar");
-  bar.innerHTML=CATEGORIES.map(c=>`<button type="button" class="cat-btn ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${c.label}</button>`).join("");
-  bar.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{
-    AudioEngine.click(); activeView="home"; activeCategory=b.getAttribute("data-cat");
-    setBottomActive("bnavHome"); renderCategories(); renderCatalog();
-  }));
-}
-function renderRecent(){
-  const sec=document.getElementById("recentSection"),grid=document.getElementById("recentGrid");
-  if(!state.recent.length){ sec.style.display="none"; return; }
-  sec.style.display="block";
-  const items=state.recent.map(id=>GAMES.find(g=>g.id===id)).filter(Boolean).slice(0,4);
-  grid.innerHTML=items.map(gameCardHTML).join(""); bindCardEvents(grid);
-}
-function renderCatalog(){
-  const q=(document.getElementById("searchInput").value||"").trim().toLowerCase();
-  const list=GAMES.filter(g=>{
-    if(activeView==="favs"&&!state.favs.includes(g.id)) return false;
-    if(activeView==="home"&&activeCategory!=="Barchasi"&&g.cat!==activeCategory) return false;
-    if(q&&!g.name.toLowerCase().includes(q)&&!g.desc.toLowerCase().includes(q)&&!g.cat.toLowerCase().includes(q)) return false;
-    return true;
-  });
-  document.getElementById("catalogTitle").textContent=activeView==="favs"?"💖 Sevimli o‘yinlar":`🎮 ${activeCategory} o‘yinlari`;
-  document.getElementById("catalogCount").textContent=`${list.length} ta`;
-  const grid=document.getElementById("gamesGrid");
-  grid.innerHTML=list.length?list.map(gameCardHTML).join(""):`<div class="g-stage" style="grid-column:1/-1;text-align:center;padding:36px">Mos o‘yin topilmadi.</div>`;
-  bindCardEvents(grid);
-}
-function setBottomActive(id){
-  document.querySelectorAll(".bnav-btn").forEach(b=>b.classList.remove("active"));
-  const el=document.getElementById(id); if(el) el.classList.add("active");
-}
-function openModal(title,html,onMount){
-  if(typeof currentCleanup==="function"){ currentCleanup(); currentCleanup=null; }
-  document.getElementById("modalTitle").textContent=title;
-  const body=document.getElementById("modalBody"); body.innerHTML=html;
-  document.getElementById("modalBackdrop").classList.add("open");
-  if(typeof onMount==="function") currentCleanup=onMount(body)||null;
-}
-function closeModal(){
-  if(typeof currentCleanup==="function"){ currentCleanup(); currentCleanup=null; }
-  document.getElementById("modalBackdrop").classList.remove("open");
-  document.getElementById("modalBody").innerHTML="";
-}
-function openProfileModal(){
-  AudioEngine.click();
-  const achList=[["first_play","Birinchi qadam","1 marta o‘yin"],["ten_plays","Faol o‘yinchi","10 ta sessiya"],["rich_300","Xazinabon","300 tanga"],["tetris_500","Tetris Ustasi","500+ rekord"],["sapyor_win","Sapyor Mutaxassisi","120+ rekord"],["bj_150","21 Ustasi","150+ rekord"]];
-  openModal("👤 O‘yinchi Profili",`<div class="g-stage"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><input id="profNameInput" class="search-input" style="max-width:240px;padding:10px 14px" value="${state.name}"><select id="profAvatarSelect" class="search-input" style="max-width:110px;padding:10px">${["🥷","⚡","🐉","🎮","👑","🤖"].map(a=>`<option value="${a}" ${state.avatar===a?'selected':''}>${a}</option>`).join("")}</select><button type="button" class="btn btn-sm btn-primary" id="saveProfBtn">Saqlash</button></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px">${achList.map(([id,t,d])=>{const ok=state.achievements.includes(id);return `<div class="stat-box" style="opacity:${ok?1:0.55}"><div style="font-weight:800">${ok?'🏆':'🔒'} ${t}</div><div class="stat-lbl">${d}</div></div>`;}).join("")}</div><button type="button" class="btn btn-sm btn-secondary" id="resetProgBtn">♻️ Progressni tozalash</button></div>`,(root)=>{
-    root.querySelector("#saveProfBtn").addEventListener("click",()=>{ state.name=root.querySelector("#profNameInput").value.trim()||"O‘yinchi"; state.avatar=root.querySelector("#profAvatarSelect").value; saveState(); showToast("Profil saqlandi!"); });
-    root.querySelector("#resetProgBtn").addEventListener("click",()=>{ if(!confirm("Tozalansinmi?")) return; localStorage.removeItem(STORAGE_KEY); state={...DEFAULT_STATE}; saveState(); renderCatalog(); closeModal(); showToast("Tozalandi"); });
-  });
-}
-</script>
-<script>
-const GAME_RUNNERS={
-  tetris(g){
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="tetHud">Ball: 0 | Qator: 0</span><button type="button" class="btn btn-sm btn-primary" id="tetRestart">Qayta</button></div><canvas id="tetCv" width="200" height="360" style="background:#060a14;border-radius:12px;border:1px solid var(--border);max-width:100%"></canvas><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><button type="button" class="pad-btn" style="width:52px" id="tetLeft">◀</button><button type="button" class="pad-btn" style="width:52px" id="tetRot">↻</button><button type="button" class="pad-btn" style="width:52px" id="tetRight">▶</button><button type="button" class="pad-btn" style="width:52px" id="tetDown">▼</button></div></div>`,(root)=>{
-      const cv=root.querySelector("#tetCv"),ctx=cv.getContext("2d"),COLS=10,ROWS=18,SZ=20;
-      const SHAPES=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
-      const COLORS=["#22d3ee","#f59e0b","#a855f7","#3b82f6","#f97316","#10b981","#f43f5e"];
-      let board,piece,score,lines,timer,over;
-      function collide(nx,ny,sh){
-        for(let r=0;r<sh.length;r++) for(let c=0;c<sh[r].length;c++) if(sh[r][c]){ const x=nx+c,y=ny+r; if(x<0||x>=COLS||y>=ROWS||(y>=0&&board[y][x])) return true; }
-        return false;
+const RUNNERS = {
+  mafia(g){
+    const roles = ["Mafia","Komissar","Shifokor","Tinch aholi","Tinch aholi","Mafia","Tinch aholi","Tinch aholi"];
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+          <label>O‘yinchilar: <input id="mfCount" type="number" min="4" max="8" value="6" style="width:68px"></label>
+          <button type="button" class="btn btn-sm btn-cyan" id="mfDeal">Aralashtir</button>
+          <button type="button" class="btn btn-sm btn-pink" id="mfTimerBtn">⏱️ 60s</button>
+        </div>
+        <div class="badge" id="mfClock" style="display:inline-block;margin-bottom:10px">Taymer: 60s</div>
+        <div id="mfList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px"></div>
+      </div>
+    `,(root)=>{
+      let t = null;
+      function deal(){
+        const n = Math.max(4,Math.min(8,Number(root.querySelector("#mfCount").value)||6));
+        const deck = roles.slice(0,n).sort(()=>Math.random()-0.5);
+        root.querySelector("#mfList").innerHTML = deck.map((r,i)=>`
+          <div class="info-box" style="text-align:center">
+            <div style="font-weight:700;color:var(--muted)">#${i+1}-o‘yinchi</div>
+            <button type="button" class="btn btn-sm" style="margin-top:6px" onclick="this.textContent='${r}'">Ko‘rish</button>
+          </div>
+        `).join("");
+        addCoins(10);
       }
-      function updateHud(){ const el=root.querySelector("#tetHud"); if(el) el.textContent=`Ball: ${score} | Qator: ${lines}`; }
-      function newPiece(){
-        const i=Math.floor(Math.random()*SHAPES.length);
-        piece={shape:SHAPES[i].map(r=>[...r]),color:COLORS[i],x:3,y:0};
-        if(collide(piece.x,piece.y,piece.shape)){ over=true; clearInterval(timer); AudioEngine.fail(); rewardPlayer("tetris",score,Math.max(10,Math.floor(score/25)),30); showToast(`Game Over! Ball: ${score}`); }
-      }
-      function draw(){
-        ctx.clearRect(0,0,cv.width,cv.height);
-        for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) if(board[r][c]){ ctx.fillStyle=board[r][c]; ctx.fillRect(c*SZ+1,r*SZ+1,SZ-2,SZ-2); }
-        if(piece){ ctx.fillStyle=piece.color; piece.shape.forEach((row,r)=>row.forEach((v,c)=>{ if(v) ctx.fillRect((piece.x+c)*SZ+1,(piece.y+r)*SZ+1,SZ-2,SZ-2); })); }
-      }
-      function merge(){
-        piece.shape.forEach((row,r)=>row.forEach((v,c)=>{ if(v&&piece.y+r>=0) board[piece.y+r][piece.x+c]=piece.color; }));
-        let cleared=0;
-        for(let r=ROWS-1;r>=0;r--) if(board[r].every(Boolean)){ board.splice(r,1); board.unshift(Array(COLS).fill(0)); cleared++; r++; }
-        if(cleared){ lines+=cleared; score+=cleared*100*cleared; AudioEngine.win(); rewardPlayer("tetris",score,cleared*10,20); }
-        updateHud(); newPiece();
-      }
-      function move(dx,dy){ if(over) return; if(!collide(piece.x+dx,piece.y+dy,piece.shape)){ piece.x+=dx; piece.y+=dy; if(dx) AudioEngine.move(); draw(); } else if(dy>0){ merge(); draw(); } }
-      function rotate(){ if(over) return; const rot=piece.shape[0].map((_,i)=>piece.shape.map(row=>row[i]).reverse()); if(!collide(piece.x,piece.y,rot)){ piece.shape=rot; AudioEngine.click(); draw(); } }
-      function reset(){ clearInterval(timer); board=Array.from({length:ROWS},()=>Array(COLS).fill(0)); score=0; lines=0; over=false; updateHud(); newPiece(); draw(); timer=setInterval(()=>move(0,1),520); }
-      root.querySelector("#tetRestart").addEventListener("click",reset);
-      root.querySelector("#tetLeft").addEventListener("click",()=>move(-1,0));
-      root.querySelector("#tetRight").addEventListener("click",()=>move(1,0));
-      root.querySelector("#tetDown").addEventListener("click",()=>move(0,1));
-      root.querySelector("#tetRot").addEventListener("click",rotate);
-      const onKey=e=>{ if(e.key==="ArrowLeft") move(-1,0); if(e.key==="ArrowRight") move(1,0); if(e.key==="ArrowDown") move(0,1); if(e.key==="ArrowUp") rotate(); };
-      window.addEventListener("keydown",onKey); reset();
-      return ()=>{ clearInterval(timer); window.removeEventListener("keydown",onKey); };
+      root.querySelector("#mfDeal").addEventListener("click",deal);
+      root.querySelector("#mfTimerBtn").addEventListener("click",()=>{
+        clearInterval(t); let s=60;
+        root.querySelector("#mfClock").textContent=`Taymer: ${s}s`;
+        t=setInterval(()=>{ s--; root.querySelector("#mfClock").textContent=`Taymer: ${s}s`; if(s<=0){clearInterval(t);alert("Vaqt tugadi!");} },1000);
+      });
+      deal();
+      return ()=>clearInterval(t);
     });
   },
-  minesweeper(g){
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="msHud">💣 Mina: 8 | Ball: 0</span><div style="display:flex;gap:6px"><button type="button" class="btn btn-sm btn-secondary" id="msModeBtn">🔍 Ochish</button><button type="button" class="btn btn-sm btn-primary" id="msResetBtn">Yangi</button></div></div><div id="msGrid" style="display:grid;grid-template-columns:repeat(8,38px);gap:4px;justify-content:center;margin:10px auto"></div></div>`,(root)=>{
-      const SIZE=8,MINES=8; let grid,revealed,flagged,flagMode=false,over=false,score=0;
-      function countAdj(r,c){ let n=0; for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++){ const nr=r+dr,nc=c+dc; if(nr>=0&&nr<SIZE&&nc>=0&&nc<SIZE&&grid[nr][nc]===-1) n++; } return n; }
-      function checkWin(){ let s=0; for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(grid[r][c]!==-1&&revealed[r][c]) s++; if(s===SIZE*SIZE-MINES&&!over){ over=true; score+=150; AudioEngine.win(); rewardPlayer("minesweeper",score,35,45); showToast("🏆 G‘alaba!"); } }
-      function reveal(r,c){
-        if(r<0||r>=SIZE||c<0||c>=SIZE||revealed[r][c]||flagged[r][c]) return;
-        revealed[r][c]=true;
-        if(grid[r][c]===-1){ over=true; AudioEngine.fail(); for(let i=0;i<SIZE;i++) for(let j=0;j<SIZE;j++) if(grid[i][j]===-1) revealed[i][j]=true; rewardPlayer("minesweeper",score,5,15); showToast("💥 Mina!"); return; }
-        score+=10; if(grid[r][c]===0) for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) reveal(r+dr,c+dc);
-        checkWin();
-      }
-      function render(){
-        const f=flagged.flat().filter(Boolean).length;
-        root.querySelector("#msHud").textContent=`💣 Qolgan: ${Math.max(0,MINES-f)} | Ball: ${score}`;
-        const wrap=root.querySelector("#msGrid"); wrap.innerHTML="";
-        for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++){
-          const btn=document.createElement("button"); btn.type="button";
-          let label="",bg="var(--surface-2)",col="var(--text)";
-          if(revealed[r][c]){ bg="rgba(15,23,42,0.85)"; if(grid[r][c]===-1){label="💣";bg="#7f1d1d";} else if(grid[r][c]>0){label=grid[r][c];col="var(--cyan)";} }
-          else if(flagged[r][c]) label="🚩";
-          btn.textContent=label; btn.style.cssText=`width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:${bg};color:${col};font-family:'JetBrains Mono',monospace;font-weight:800;cursor:pointer`;
-          btn.addEventListener("click",()=>{ if(over) return; if(flagMode){ if(!revealed[r][c]){flagged[r][c]=!flagged[r][c];AudioEngine.click();render();} return; } if(flagged[r][c]) return; AudioEngine.move(); reveal(r,c); render(); });
-          wrap.appendChild(btn);
-        }
-      }
-      function init(){
-        grid=Array.from({length:SIZE},()=>Array(SIZE).fill(0)); revealed=Array.from({length:SIZE},()=>Array(SIZE).fill(false)); flagged=Array.from({length:SIZE},()=>Array(SIZE).fill(false));
-        over=false; score=0; let p=0;
-        while(p<MINES){ const r=Math.floor(Math.random()*SIZE),c=Math.floor(Math.random()*SIZE); ifgrid[r][c]!==-1[c]=-1;p++;} }
-        for(let r=0;r<SIZE;r++) for(let c=0;c<SIZE;c++) if(grid[r][c]!==-1) grid[r][c]=countAdj(r,c);
-        render();
-      }
-      root.querySelector("#msModeBtn").addEventListener("click",e=>{ flagMode=!flagMode; AudioEngine.click(); e.target.textContent=flagMode?"🚩 Bayroq":"🔍 Ochish"; });
-      root.querySelector("#msResetBtn").addEventListener("click",init); init();
+  finger(g){
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div style="display:flex;gap:8px;justify-content:center;align-items:center">
+          <input id="fgCount" type="number" min="2" max="12" value="5" style="width:74px">
+          <button type="button" class="btn btn-cyan" id="fgSpin">🖐️ Tanlash</button>
+        </div>
+        <div id="fgResult" style="font-size:1.8rem;font-weight:800;color:var(--pink);margin-top:18px">?</div>
+      </div>
+    `,(root)=>{
+      root.querySelector("#fgSpin").addEventListener("click",()=>{
+        const n = Math.max(2,Math.min(12,Number(root.querySelector("#fgCount").value)||5));
+        root.querySelector("#fgResult").textContent = `👉 #${Math.floor(Math.random()*n)+1}-ishtirokchi!`;
+        addCoins(10);
+      });
     });
   },
-  flappy(g){
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge" id="flScore">Ball: 0</span><button type="button" class="btn btn-sm btn-primary" id="flResetBtn">Qayta</button></div><canvas id="flCv" width="320" height="360" style="background:linear-gradient(180deg,#090f24,#131b3a);border-radius:14px;border:1px solid var(--border);max-width:100%;cursor:pointer"></canvas><div style="margin-top:10px"><button type="button" class="btn btn-primary" id="flJumpBtn">🕊️ Sakrash</button></div></div>`,(root)=>{
-      const cv=root.querySelector("#flCv"),ctx=cv.getContext("2d"); let birdY,vy,pipes,score,alive,rafId;
-      function reset(){ cancelAnimationFrame(rafId); birdY=170; vy=0; pipes=[]; score=0; alive=true; root.querySelector("#flScore").textContent="Ball: 0"; rafId=requestAnimationFrame(loop); }
-      function jump(){ if(!alive){reset();return;} vy=-6.3; AudioEngine.click(); }
-      function loop(){
-        ctx.clearRect(0,0,cv.width,cv.height); vy+=0.36; birdY+=vy;
-        if(!pipes.length||pipes[pipes.length-1].x<cv.width-155){ const gap=105,topH=45+Math.random()*(cv.height-gap-100); pipes.push({x:cv.width,top:topH,gap,passed:false}); }
-        ctx.fillStyle="#22d3ee";
-        pipes.forEach(p=>{ p.x-=2.4; ctx.fillRect(p.x,0,42,p.top); ctx.fillRect(p.x,p.top+p.gap,42,cv.height-p.top-p.gap); if(!p.passed&&p.x+42<60){p.passed=true;score+=10;AudioEngine.score();root.querySelector("#flScore").textContent=`Ball: ${score}`;} if(60+13>p.x&&60-13<p.x+42&&(birdY-12<p.top||birdY+12>p.top+p.gap)) alive=false; });
-        pipes=pipes.filter(p=>p.x>-60); if(birdY<10||birdY>cv.height-10) alive=false;
-        ctx.fillStyle="#f43f5e"; ctx.beginPath(); ctx.arc(60,birdY,13,0,Math.PI*2); ctx.fill();
-        if(!alive){ AudioEngine.fail(); rewardPlayer("flappy",score,Math.max(5,Math.floor(score/5)),20); ctx.fillStyle="rgba(0,0,0,0.65)"; ctx.fillRect(0,0,cv.width,cv.height); ctx.fillStyle="#fff"; ctx.font="bold 18px Outfit,sans-serif"; ctx.textAlign="center"; ctx.fillText(`Ball: ${score} — Bosing`,cv.width/2,cv.height/2); return; }
-        rafId=requestAnimationFrame(loop);
-      }
-      root.querySelector("#flResetBtn").addEventListener("click",reset); root.querySelector("#flJumpBtn").addEventListener("click",jump); cv.addEventListener("click",jump);
-      const onKey=e=>{ if(e.code==="Space"||e.key==="ArrowUp"){e.preventDefault();jump();} };
-      window.addEventListener("keydown",onKey); reset();
-      return ()=>{ cancelAnimationFrame(rafId); window.removeEventListener("keydown",onKey); };
-    });
-  },
-  blackjack(g){
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div class="g-toolbar"><span class="g-badge">🪙 Balans: <span id="bjCoins">${state.coins}</span></span><span class="g-badge">Tikish: 25 🪙</span></div><div class="stat-box" style="margin-bottom:10px"><div style="color:var(--muted);font-size:0.85rem">Krupier (<span id="bjDSum">?</span>)</div><div id="bjDCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div class="stat-box" style="margin-bottom:14px"><div style="color:var(--cyan);font-size:0.85rem">Siz (<span id="bjPSum">0</span>)</div><div id="bjPCards" style="font-size:1.3rem;font-weight:800;margin-top:6px"></div></div><div id="bjMsg" style="font-weight:800;margin-bottom:12px;color:var(--amber)"></div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn btn-sm btn-primary" id="bjHit">➕ Hit</button><button type="button" class="btn btn-sm btn-accent" id="bjStand">✋ Stand</button><button type="button" class="btn btn-sm btn-secondary" id="bjNew">🔄 Yangi</button></div></div>`,(root)=>{
-      const RANKS=["2","3","4","5","6","7","8","9","10","J","Q","K","A"],SUITS=["♠","♥","♦","♣"],BET=25;
-      let deck,pHand,dHand,finished;
-      const makeDeck=()=>{ const d=[]; for(const s of SUITS) for(const r of RANKS) d.push({r,s}); return d.sort(()=>Math.random()-0.5); };
-      const val=h=>{ let s=0,a=0; for(const c of h){ if(c.r==="A"){s+=11;a++;}else if(["K","Q","J"].includes(c.r))s+=10;else s+=Number(c.r); } while(s>21&&a>0){s-=10;a--;} return s; };
-      function render(hide=true){
-        root.querySelector("#bjCoins").textContent=state.coins;
-        root.querySelector("#bjPCards").textContent=pHand.map(c=>`${c.r}${c.s}`).join("  ");
-        root.querySelector("#bjPSum").textContent=val(pHand);
-        root.querySelector("#bjDCards").textContent=(hide&&!finished)?`${dHand[0].r}${dHand[0].s}  🂠`:dHand.map(c=>`${c.r}${c.s}`).join("  ");
-        root.querySelector("#bjDSum").textContent=(hide&&!finished)?"?":val(dHand);
-      }
-      function settle(msg,won,draw=false){ finished=true; root.querySelector("#bjMsg").textContent=msg; if(won){AudioEngine.win();state.coins+=BET;rewardPlayer("blackjack",(state.scores.blackjack||0)+50,10,25);}else if(!draw){AudioEngine.fail();state.coins=Math.max(0,state.coins-BET);} saveState(); render(false); }
-      function stand(){ if(finished) return; while(val(dHand)<17) dHand.push(deck.pop()); const pv=val(pHand),dv=val(dHand); if(dv>21||pv>dv) settle(`🏆 Yutdingiz! (+${BET} 🪙)`,true); else if(pv===dv) settle("🤝 Durang!",false,true); else settle("🤖 Krupier yutdi!",false); }
-      function newRound(){ deck=makeDeck(); pHand=[deck.pop(),deck.pop()]; dHand=[deck.pop(),deck.pop()]; finished=false; root.querySelector("#bjMsg").textContent="Karta oling yoki to‘xtang."; render(true); if(val(pHand)===21) stand(); }
-      root.querySelector("#bjHit").addEventListener("click",()=>{ if(finished) return; AudioEngine.click(); pHand.push(deck.pop()); render(true); if(val(pHand)>21) settle("💥 21 dan oshdi!",false); else if(val(pHand)===21) stand(); });
-      root.querySelector("#bjStand").addEventListener("click",stand); root.querySelector("#bjNew").addEventListener("click",newRound); newRound();
+  letter(g){
+    const letters="ABDEFGHIKLMNOPQRSTUVXYZ", topics=["Ism","Shahar","Hayvon","Meva","Buyum","Kasb"];
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div id="ltChar" style="font-size:3.6rem;font-weight:800;color:var(--cyan)">?</div>
+        <div class="badge" id="ltSec" style="display:inline-block">⏱️ 45s</div>
+        <p style="color:var(--muted)">Mavzular: ${topics.join(" • ")}</p>
+        <div class="pad">
+          <button type="button" class="btn btn-cyan" id="ltStart">🎲 Yangi harf</button>
+          <button type="button" class="btn btn-pink" id="ltStop">🛑 STOP!</button>
+        </div>
+      </div>
+    `,(root)=>{
+      let iv=null;
+      root.querySelector("#ltStart").addEventListener("click",()=>{
+        clearInterval(iv);
+        root.querySelector("#ltChar").textContent=letters[Math.floor(Math.random()*letters.length)];
+        let s=45; root.querySelector("#ltSec").textContent=`⏱️ ${s}s`;
+        iv=setInterval(()=>{ s--; root.querySelector("#ltSec").textContent=`⏱️ ${s}s`; if(s<=0){clearInterval(iv);alert("STOP!");} },1000);
+        addCoins(10);
+      });
+      root.querySelector("#ltStop").addEventListener("click",()=>clearInterval(iv));
+      return ()=>clearInterval(iv);
     });
   },
   bunker(g){
-    const sc=["Yadroviy qish: bunker 120 kunga yetadi.","Zombi epidemiyasi: tibbiyot va kuch muhim.","Quyosh chaqnashi: elektr yo‘q."];
+    const sc=["Yadroviy qish: bunker 120 kun.","Epidemiya: tibbiyot muhim.","Elektr yo‘q: texnika kerak."];
     const jobs=["Jarroh","Muhandis","Botanik","Oshpaz","Mexanik","Dasturchi"];
-    const health=["Sog‘lom","Astma","Ko‘zoynak taqadi","Atlet"];
-    const items=["10L suv","Aptechka","Quyosh paneli","Urug‘lar","Arqon"];
-    const phobias=["Qorong‘ulik","Yopiq joy","Fobiyasi yo‘q","Balandlik"];
+    const bag=["10L suv","Aptechka","Quyosh paneli","Urug‘lar","Arqon"];
+    const phob=["Qorong‘ulik","Yopiq joy","Fobiyasi yo‘q","Balandlik"];
     const pick=a=>a[Math.floor(Math.random()*a.length)];
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage"><div class="g-toolbar"><span class="g-badge" id="bunkSc"></span><div style="display:flex;gap:6px;align-items:center"><input id="bunkNum" type="number" min="2" max="10" value="4" style="width:62px;padding:6px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text)"><button type="button" class="btn btn-sm btn-primary" id="bunkDeal">Tarqatish</button></div></div><div id="bunkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div></div>`,(root)=>{
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="info-box" id="bkSc"></div>
+        <div style="display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:10px">
+          <input id="bkNum" type="number" min="2" max="8" value="4" style="width:68px">
+          <button type="button" class="btn btn-sm btn-cyan" id="bkDeal">Tarqat</button>
+        </div>
+        <div id="bkCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px"></div>
+      </div>
+    `,(root)=>{
       function deal(){
-        AudioEngine.score(); root.querySelector("#bunkSc").textContent=`🌍 ${pick(sc)}`;
-        const count=Math.max(2,Math.min(10,Number(root.querySelector("#bunkNum").value)||4));
-        let out=""; for(let i=1;i<=count;i++) out+=`<div class="stat-box"><div style="font-weight:800;color:var(--cyan);margin-bottom:6px">👤 O‘yinchi #${i}</div><div><b>Kasbi:</b> ${pick(jobs)} (${18+Math.floor(Math.random()*35)} yosh)</div><div><b>Sog‘lig‘i:</b> ${pick(health)}</div><div><b>Bagaji:</b> ${pick(items)}</div><div><b>Fobiyasi:</b> ${pick(phobias)}</div></div>`;
-        root.querySelector("#bunkCards").innerHTML=out; rewardPlayer("bunker",count*25,10,20);
+        root.querySelector("#bkSc").textContent="🌍 "+pick(sc);
+        const n=Math.max(2,Math.min(8,Number(root.querySelector("#bkNum").value)||4));
+        let h=""; for(let i=1;i<=n;i++) h+=`<div class="info-box"><b>#${i}</b><br>Kasb: ${pick(jobs)}<br>Bagaj: ${pick(bag)}<br>Fobiya: ${pick(phob)}</div>`;
+        root.querySelector("#bkCards").innerHTML=h; addCoins(10);
       }
-      root.querySelector("#bunkDeal").addEventListener("click",deal); deal();
+      root.querySelector("#bkDeal").addEventListener("click",deal); deal();
     });
   },
-  broken_phone(g){
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage"><div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap"><input id="bpText" class="search-input" style="flex:1;min-width:200px" placeholder="Kulgili gap yozing..."><button type="button" class="btn btn-sm btn-primary" id="bpRand">🎲 Tayyor</button></div><canvas id="bpCv" width="520" height="230" style="width:100%;max-height:250px;background:#0f172a;border-radius:14px;border:1px solid var(--border);touch-action:none"></canvas><div class="g-toolbar" style="margin-top:10px"><button type="button" class="btn btn-sm btn-secondary" id="bpClear">🧹 Tozalash</button><button type="button" class="btn btn-sm btn-accent" id="bpSave">✅ Saqlash (+15 🪙)</button></div><div id="bpOut"></div></div>`,(root)=>{
-      const cv=root.querySelector("#bpCv"),ctx=cv.getContext("2d"); ctx.strokeStyle="#22d3ee"; ctx.lineWidth=4; ctx.lineCap="round";
-      let draw=false;
-      const pos=e=>{ const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e; return {x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)}; };
-      const down=e=>{draw=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
-      const move=e=>{if(!draw)return;e.preventDefault();const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();};
-      const up=()=>{draw=false;};
-      cv.addEventListener("mousedown",down); cv.addEventListener("mousemove",move); window.addEventListener("mouseup",up);
-      cv.addEventListener("touchstart",down,{passive:false}); cv.addEventListener("touchmove",move,{passive:false}); window.addEventListener("touchend",up);
-      root.querySelector("#bpClear").addEventListener("click",()=>ctx.clearRect(0,0,cv.width,cv.height));
-      root.querySelector("#bpRand").addEventListener("click",()=>{ const l=["Mushuk raketada oyga uchdi","Pingvin velosipedda bozorga bordi","Kaktus futbol o‘ynayapti"]; root.querySelector("#bpText").value=l[Math.floor(Math.random()*l.length)]; });
-      root.querySelector("#bpSave").addEventListener("click",()=>{ AudioEngine.win(); const phrase=root.querySelector("#bpText").value.trim()||"Sirli chizma"; root.querySelector("#bpOut").innerHTML=`<div class="stat-box" style="margin-top:10px"><div><b>Gap:</b> "${phrase}"</div><img src="${cv.toDataURL()}" style="max-width:250px;border-radius:10px;margin-top:8px"></div>`; rewardPlayer("broken_phone",100,15,25); });
-      return ()=>window.removeEventListener("mouseup",up);
+  phone(g){
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+          <input id="phInput" style="flex:1;min-width:180px" placeholder="Gap yozing...">
+          <button type="button" class="btn btn-sm btn-cyan" id="phRand">🎲 Gap</button>
+        </div>
+        <canvas id="phCv" width="440" height="200" style="width:100%;max-height:220px;background:#090d1a;border-radius:12px;border:1px solid var(--border);touch-action:none"></canvas>
+        <div class="pad">
+          <button type="button" class="btn btn-sm" id="phClear">🧹 Tozala</button>
+          <button type="button" class="btn btn-sm btn-pink" id="phSave">✅ Saqla</button>
+        </div>
+        <div id="phOut"></div>
+      </div>
+    `,(root)=>{
+      const cv=root.querySelector("#phCv"),ctx=cv.getContext("2d"); ctx.strokeStyle="#22d3ee"; ctx.lineWidth=4; ctx.lineCap="round";
+      let down=false;
+      const pt=e=>{const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(cv.width/r.width),y:(t.clientY-r.top)*(cv.height/r.height)};};
+      const s=e=>{down=true;const p=pt(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
+      const m=e=>{if(!down)return;e.preventDefault();const p=pt(e);ctx.lineTo(p.x,p.y);ctx.stroke();};
+      const u=()=>{down=false;};
+      cv.addEventListener("mousedown",s);cv.addEventListener("mousemove",m);window.addEventListener("mouseup",u);
+      cv.addEventListener("touchstart",s,{passive:false});cv.addEventListener("touchmove",m,{passive:false});window.addEventListener("touchend",u);
+      root.querySelector("#phClear").addEventListener("click",()=>ctx.clearRect(0,0,cv.width,cv.height));
+      root.querySelector("#phRand").addEventListener("click",()=>{const a=["Mushuk oyga uchdi","Pingvin velosiped haydadi","Robot lag‘mon yedi"];root.querySelector("#phInput").value=a[Math.floor(Math.random()*a.length)];});
+      root.querySelector("#phSave").addEventListener("click",()=>{const txt=root.querySelector("#phInput").value.trim()||"Rasm";root.querySelector("#phOut").innerHTML=`<div class="info-box"><b>"${txt}"</b><br><img src="${cv.toDataURL()}" style="max-width:200px;margin-top:6px;border-radius:8px"></div>`;addCoins(15);});
+      return ()=>window.removeEventListener("mouseup",u);
     });
   },
-  random_letter(g){
-    const letters="ABDEFGHIKLMNOPQRSTUVXYZ", topics=["Ism","Shahar","Hayvon","Meva","Buyum","Kasb"];
-    openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><div id="rlCh" style="font-size:4rem;font-family:'Syne',sans-serif;font-weight:800;color:var(--cyan)">?</div><div class="g-badge" id="rlTime">⏱️ 45s</div><p style="color:var(--muted)">Mavzular: ${topics.join(" • ")}</p><div style="display:flex;gap:10px;justify-content:center"><button type="button" class="btn btn-primary" id="rlStart">🎲 Yangi harf</button><button type="button" class="btn btn-accent" id="rlStop">🛑 STOP!</button></div></div>`,(root)=>{
-      let timer=null,sec=45;
-      root.querySelector("#rlStart").addEventListener("click",()=>{ clearInterval(timer); AudioEngine.score(); root.querySelector("#rlCh").textContent=letters[Math.floor(Math.random()*letters.length)]; sec=45; root.querySelector("#rlTime").textContent=`⏱️ ${sec}s`; timer=setInterval(()=>{ sec--; root.querySelector("#rlTime").textContent=`⏱️ ${sec}s`; if(sec<=0){clearInterval(timer);AudioEngine.fail();showToast("Vaqt tugadi!");} },1000); rewardPlayer("random_letter",50,10,15); });
-      root.querySelector("#rlStop").addEventListener("click",()=>{ clearInterval(timer); AudioEngine.win(); showToast("STOP!"); });
-      return ()=>clearInterval(timer);
+  truth(g){
+    const q=["Eng kulgili xatoligingiz?","Telefonni eng ko‘p kim ishlatadi?"];
+    const d=["30s hayvon ovozini chiqaring.","Do‘stingizga 3 ta maqtov ayting."];
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="info-box" id="tdText" style="text-align:center;font-weight:700">Tanlang</div>
+        <div class="pad">
+          <button type="button" class="btn btn-cyan" id="tdTruth">🤔 Haqiqat</button>
+          <button type="button" class="btn btn-pink" id="tdDare">🔥 Jasorat</button>
+        </div>
+      </div>
+    `,(root)=>{
+      root.querySelector("#tdTruth").addEventListener("click",()=>{root.querySelector("#tdText").textContent="🤔 "+q[Math.floor(Math.random()*q.length)];addCoins(10);});
+      root.querySelector("#tdDare").addEventListener("click",()=>{root.querySelector("#tdText").textContent="🔥 "+d[Math.floor(Math.random()*d.length)];addCoins(10);});
+    });
+  },
+  likely(g){
+    const list=["Kim birinchi uxlab qoladi?","Kim eng ko‘p ovqat yeydi?","Kim telefonini yo‘qotadi?"];
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="info-box" id="lkText" style="text-align:center;font-weight:700">${list[0]}</div>
+        <button type="button" class="btn btn-cyan" id="lkNext">👉 Keyingi</button>
+      </div>
+    `,(root)=>{
+      root.querySelector("#lkNext").addEventListener("click",()=>{root.querySelector("#lkText").textContent=list[Math.floor(Math.random()*list.length)];addCoins(10);});
+    });
+  },
+  tetris(g){
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="badge" id="tsScore" style="display:inline-block;margin-bottom:8px">Ball: 0</div><br>
+        <canvas id="tsCv" width="200" height="300" style="background:#050811;border-radius:10px;border:1px solid var(--border)"></canvas>
+        <div class="pad">
+          <button type="button" class="btn btn-sm" id="tsL">◀</button>
+          <button type="button" class="btn btn-sm" id="tsR">↻</button>
+          <button type="button" class="btn btn-sm" id="tsRi">▶</button>
+          <button type="button" class="btn btn-sm" id="tsD">▼</button>
+        </div>
+      </div>
+    `,(root)=>{
+      const cv=root.querySelector("#tsCv"),ctx=cv.getContext("2d"),C=10,R=15,S=20;
+      const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]]];
+      let board,piece,score,iv;
+      function col(nx,ny,sh){for(let r=0;r<sh.length;r++)for(let c=0;c<sh[r].length;c++)if(sh[r][c]){const x=nx+c,y=ny+r;if(x<0||x>=C||y>=R||(y>=0&&board[y][x]))return true;}return false;}
+      function spawn(){const sh=shapes[Math.floor(Math.random()*shapes.length)].map(r=>[...r]);piece={sh,x:3,y:0};if(col(piece.x,piece.y,piece.sh)){clearInterval(iv);addCoins(Math.max(5,Math.floor(score/20)));alert("Tugadi! Ball: "+score);}}
+      function draw(){ctx.clearRect(0,0,cv.width,cv.height);for(let r=0;r<R;r++)for(let c=0;c<C;c++)if(board[r][c]){ctx.fillStyle="#22d3ee";ctx.fillRect(c*S+1,r*S+1,S-2,S-2);}if(piece){ctx.fillStyle="#ec4899";piece.sh.forEach((row,r)=>row.forEach((v,c)=>{if(v)ctx.fillRect((piece.x+c)*S+1,(piece.y+r)*S+1,S-2,S-2);}));}}
+      function merge(){piece.sh.forEach((row,r)=>row.forEach((v,c)=>{if(v&&piece.y+r>=0)board[piece.y+r][piece.x+c]=1;}));for(let r=R-1;r>=0;r--)if(board[r].every(Boolean)){board.splice(r,1);board.unshift(Array(C).fill(0));score+=100;r++;}root.querySelector("#tsScore").textContent="Ball: "+score;spawn();}
+      function move(dx,dy){if(!col(piece.x+dx,piece.y+dy,piece.sh)){piece.x+=dx;piece.y+=dy;draw();}else if(dy>0){merge();draw();}}
+      function rot(){const n=piece.sh[0].map((_,i)=>piece.sh.map(r=>r[i]).reverse());if(!col(piece.x,piece.y,n)){piece.sh=n;draw();}}
+      board=Array.from({length:R},()=>Array(C).fill(0));score=0;spawn();draw();
+      iv=setInterval(()=>move(0,1),500);
+      root.querySelector("#tsL").addEventListener("click",()=>move(-1,0));
+      root.querySelector("#tsRi").addEventListener("click",()=>move(1,0));
+      root.querySelector("#tsD").addEventListener("click",()=>move(0,1));
+      root.querySelector("#tsR").addEventListener("click",rot);
+      return ()=>clearInterval(iv);
+    });
+  },
+  mines(g){
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="pad" style="margin-bottom:10px">
+          <button type="button" class="btn btn-sm" id="mnMode">🔍 Ochish</button>
+          <button type="button" class="btn btn-sm btn-cyan" id="mnNew">Yangi</button>
+        </div>
+        <div id="mnGrid" style="display:grid;grid-template-columns:repeat(6,42px);gap:4px;justify-content:center"></div>
+      </div>
+    `,(root)=>{
+      const N=6,M=5; let mines,open,flag,flagMode=false,done=false;
+      function adj(r,c){let k=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const nr=r+dr,nc=c+dc;if(nr>=0&&nr<N&&nc>=0&&nc<N&&mines[nr][nc])k++;}return k;}
+      function draw(){
+        const wrap=root.querySelector("#mnGrid");wrap.innerHTML="";
+        for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+          const b=document.createElement("button");b.type="button";
+          let txt="",bg="var(--card2)";
+          if(open[r][c]){bg="#060a14";txt=mines[r][c]?"💣":(adj(r,c)||"");}else if(flag[r][c])txt="🚩";
+          b.textContent=txt;b.style.cssText=`width:42px;height:42px;border-radius:8px;border:1px solid var(--border);background:${bg};color:#fff;font-weight:800;cursor:pointer`;
+          b.addEventListener("click",()=>{
+            if(done)return;
+            if(flagMode){if(!open[r][c]){flag[r][c]=!flag[r][c];draw();}return;}
+            if(flag[r][c])return; open[r][c]=true;
+            if(mines[r][c]){done=true;draw();alert("💥 Mina!");return;}
+            draw();
+            if(open.flat().filter(Boolean).length===N*N-M){done=true;addCoins(25);alert("🏆 Yutdingiz! +25"); }
+          });
+          wrap.appendChild(b);
+        }
+      }
+      function init(){mines=Array.from({length:N},()=>Array(N).fill(false));open=Array.from({length:N},()=>Array(N).fill(false));flag=Array.from({length:N},()=>Array(N).fill(false));done=false;let p=0;while(p<M){const r=Math.floor(Math.random()*N),c=Math.floor(Math.random()*N);if(!mines[r][c]){mines[r][c]=true;p++;}}draw();}
+      root.querySelector("#mnMode").addEventListener("click",e=>{flagMode=!flagMode;e.target.textContent=flagMode?"🚩 Bayroq":"🔍 Ochish";});
+      root.querySelector("#mnNew").addEventListener("click",init); init();
+    });
+  },
+  bj21(g){
+    openGameModal(`${g.icon} ${g.name}`,`
+      <div class="stage">
+        <div class="info-box">Krupier: <span id="b2D">?</span></div>
+        <div class="info-box">Siz: <span id="b2P">0</span></div>
+        <div id="b2Msg" style="font-weight:700;color:var(--amber);margin:10px 0"></div>
+        <div class="pad">
+          <button type="button" class="btn btn-sm btn-cyan" id="b2Hit">➕ Hit</button>
+          <button type="button" class="btn btn-sm btn-pink" id="b2Stand">✋ Stand</button>
+          <button type="button" class="btn btn-sm" id="b2New">🔄 Yangi</button>
+        </div>
+      </div>
+    `,(root)=>{
+      const card=()=>Math.min(11,Math.floor(Math.random()*10)+2);
+      let p,d,end;
+      function render(showD){root.querySelector("#b2P").textContent=`${p.join(" + ")} = ${p.reduce((a,b)=>a+b,0)}`;root.querySelector("#b2D").textContent=showD?`${d.join(" + ")} = ${d.reduce((a,b)=>a+b,0)}`:`${d[0]} + ?`;}
+      function start(){p=[card(),card()];d=[card(),card()];end=false;root.querySelector("#b2Msg").textContent="Karta oling yoki to‘xtang.";render(false);}
+      root.querySelector("#b2Hit").addEventListener("click",()=>{if(end)return;p.push(card());render(false);if(p.reduce((a,b)=>a+b,0)>21){end=true;render(true);root.querySelector("#b2Msg").textContent="💥 21 dan oshdi!";}});
+      root.querySelector("#b2Stand").addEventListener("click",()=>{if(end)return;end=true;while(d.reduce((a,b)=>a+b,0)<17)d.push(card());const ps=p.reduce((a,b)=>a+b,0),ds=d.reduce((a,b)=>a+b,0);render(true);if(ds>21||ps>ds){addCoins(20);root.querySelector("#b2Msg").textContent="🏆 Yutdingiz! (+20)";}else if(ps===ds)root.querySelector("#b2Msg").textContent="🤝 Durang!";else root.querySelector("#b2Msg").textContent="🤖 Krupier yutdi!";});
+      root.querySelector("#b2New").addEventListener("click",start); start();
     });
   }
 };
-</script>
-<script>
-function runFallbackGame(g){
-  openModal(`${g.icon} ${g.name}`,`<div class="g-stage" style="text-align:center"><p style="color:var(--muted)">${g.desc}</p><div class="g-badge" id="fbScore" style="margin-bottom:12px">Ball: 0</div><br><button type="button" class="btn btn-primary" id="fbAdd">⚡ Ball olish (+25)</button><button type="button" class="btn btn-accent" id="fbSave">🏆 Saqlash</button></div>`,(root)=>{
-    let pts=0;
-    root.querySelector("#fbAdd").addEventListener("click",()=>{ pts+=25; AudioEngine.click(); root.querySelector("#fbScore").textContent=`Ball: ${pts}`; });
-    root.querySelector("#fbSave").addEventListener("click",()=>{ AudioEngine.win(); rewardPlayer(g.id,pts,15,20); showToast(`${pts} ball saqlandi!`); });
-  });
-}
-function openGame(id){
-  const g=GAMES.find(x=>x.id===id); if(!g) return;
-  AudioEngine.click();
-  if(GAME_RUNNERS[id]) GAME_RUNNERS[id](g); else runFallbackGame(g);
-}
 
-document.getElementById("brandHomeBtn").addEventListener("click",()=>{ activeView="home"; activeCategory="Barchasi"; setBottomActive("bnavHome"); renderCategories(); renderCatalog(); });
-document.getElementById("hudCoinsPill").addEventListener("click",openProfileModal);
-document.getElementById("hudLvlPill").addEventListener("click",openProfileModal);
-document.getElementById("openProfileBtn").addEventListener("click",openProfileModal);
-document.getElementById("closeModalBtn").addEventListener("click",closeModal);
-document.getElementById("modalBackdrop").addEventListener("click",e=>{ if(e.target.id==="modalBackdrop") closeModal(); });
-document.getElementById("soundToggle").addEventListener("click",()=>{ state.sound=!state.sound; saveState(); showToast(state.sound?"Ovoz yoqildi":"Ovoz o‘chirildi"); });
-document.getElementById("themeToggle").addEventListener("click",()=>{ state.light=!state.light; saveState(); });
-document.getElementById("heroRandomBtn").addEventListener("click",()=>openGame(GAMES[Math.floor(Math.random()*GAMES.length)].id));
-document.getElementById("heroTetrisBtn").addEventListener("click",()=>openGame("tetris"));
-document.getElementById("heroBunkerBtn").addEventListener("click",()=>openGame("bunker"));
-document.getElementById("searchInput").addEventListener("input",renderCatalog);
-
-document.getElementById("bnavHome").addEventListener("click",()=>{ activeView="home"; activeCategory="Barchasi"; setBottomActive("bnavHome"); renderCategories(); renderCatalog(); });
-document.getElementById("bnavParty").addEventListener("click",()=>{ activeView="home"; activeCategory="Party"; setBottomActive("bnavParty"); renderCategories(); renderCatalog(); });
-document.getElementById("bnavArcade").addEventListener("click",()=>{ activeView="home"; activeCategory="Arkada"; setBottomActive("bnavArcade"); renderCategories(); renderCatalog(); });
-document.getElementById("bnavFavs").addEventListener("click",()=>{ activeView="favs"; setBottomActive("bnavFavs"); renderCatalog(); });
-document.getElementById("bnavProfile").addEventListener("click",openProfileModal);
-
-updateHUD();
-renderCategories();
-renderCatalog();
+const grid = document.getElementById("gamesGrid");
+grid.innerHTML = GAMES.map(g=>`
+  <div class="card">
+    <div><div class="ico">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p></div>
+    <button type="button" class="btn btn-cyan btn-sm" data-gid="${g.id}">O‘ynash ▶</button>
+  </div>
+`).join("");
+grid.querySelectorAll("[data-gid]").forEach(btn=>btn.addEventListener("click",()=>{const id=btn.getAttribute("data-gid"),g=GAMES.find(x=>x.id===id);if(g&&RUNNERS[id])RUNNERS[id](g);}));
+document.getElementById("randomLaunchBtn").addEventListener("click",()=>{const g=GAMES[Math.floor(Math.random()*GAMES.length)];if(g&&RUNNERS[g.id])RUNNERS[g.id](g);});
 </script>
 </body>
 </html>
