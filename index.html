@@ -3,232 +3,296 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yangi Yil — Kod va Animatsiya</title>
+  <title>Yangi Yil 2027</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 65% 45%, #2b0918 0%, #0d0714 55%, #06040a 100%);
-      color: #fff;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      width: 100vw;
-      height: 100vh;
+      background: #090612;
     }
     canvas {
       display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .code-box {
-      position: fixed;
-      left: 16px;
-      bottom: 16px;
-      width: min(520px, calc(100vw - 32px));
-      max-height: 36vh;
-      overflow: hidden;
-      background: rgba(10, 8, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #c8f7dc;
-      backdrop-filter: blur(6px);
-      pointer-events: none;
-    }
-    .code-box .file-tab {
-      color: #ff9ec4;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 11px;
-    }
-    .badge {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 215, 102, 0.14);
-      border: 1px solid rgba(255, 215, 102, 0.35);
-      color: #ffe28a;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
+      width: 100vw;
+      height: 100vh;
     }
   </style>
 </head>
 <body>
-  <div class="badge">Yangi Yil 2027 • Canvas</div>
-  <canvas id="scene"></canvas>
-  <div class="code-box" id="codeBox">
-    <div class="file-tab">new_year.js</div>
-    <pre id="liveCode"></pre>
-  </div>
-  <script>
-    const canvas = document.getElementById("scene");
-    const ctx = canvas.getContext("2d");
-    const liveCodeEl = document.getElementById("liveCode");
+  <canvas id="canvas"></canvas>
 
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
 
     window.addEventListener("resize", () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
     });
 
-    const festiveWords = [
-      "YANGI YIL", "2027", "BAXT", "OMAD", "QUVONCH",
-      "TABRIK", "BAYRAM", "ORZU", "NUR", "DO'STLIK"
-    ];
-
-    const snow = Array.from({ length: 90 }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 1 + Math.random() * 2.2,
-      vy: 0.6 + Math.random() * 1.4,
-      vx: -0.3 + Math.random() * 0.6,
-      alpha: 0.25 + Math.random() * 0.6
-    }));
-
-    function clamp(v, min, max) {
-      return Math.max(min, Math.min(max, v));
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
     }
 
     function lerp(a, b, t) {
       return a + (b - a) * t;
     }
 
-    function drawFigure(baseX, baseY, scale, color, phase, isRight) {
-      const walkSwing = Math.sin(phase) * 14 * scale;
-      const headY = baseY - 125 * scale;
-      const shoulderY = baseY - 95 * scale;
-      const hipY = baseY - 52 * scale;
+    const flakes = Array.from({ length: 85 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1.2 + Math.random() * 2.4,
+      speedY: 0.7 + Math.random() * 1.6,
+      drift: Math.random() * Math.PI * 2,
+      alpha: 0.3 + Math.random() * 0.65
+    }));
+
+    function drawBackgroundAndSnow(t) {
+      const floorY = height * 0.66;
+
+      const sky = ctx.createRadialGradient(
+        width * 0.5,
+        floorY * 0.55,
+        20,
+        width * 0.5,
+        floorY * 0.55,
+        Math.max(width, height) * 0.75
+      );
+      sky.addColorStop(0, "#3b0d24");
+      sky.addColorStop(0.5, "#160a24");
+      sky.addColorStop(1, "#07050e");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+
+      // Qorli zamin chizig'i
+      const ground = ctx.createLinearGradient(0, floorY, 0, height);
+      ground.addColorStop(0, "#291836");
+      ground.addColorStop(1, "#0b0712");
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, floorY, width, height - floorY);
+
+      ctx.strokeStyle = "rgba(255, 215, 235, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, floorY);
+      ctx.lineTo(width, floorY);
+      ctx.stroke();
+
+      // Yog'ayotgan qor
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.y += f.speedY;
+        f.x += Math.sin(t * 1.4 + f.drift + f.y * 0.015) * 0.6;
+
+        if (f.y > height) {
+          f.y = -6;
+          f.x = Math.random() * width;
+        }
+        if (f.x < -10) f.x = width + 10;
+        if (f.x > width + 10) f.x = -10;
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    function drawCharacter(x, floorY, scale, dir, t, walkAmount, isGirl) {
+      const step = Math.sin(t * 7.5) * walkAmount;
+      const bodyBob = Math.abs(step) * 3 * scale;
 
       ctx.save();
-      ctx.font = `${Math.max(9, Math.round(11 * scale))}px monospace`;
-      ctx.fillStyle = color;
-      ctx.textAlign = "center";
-
-      // Bosh (zarra-so'zlar bilan)
-      for (let i = 0; i < 14; i++) {
-        const ang = (i / 14) * Math.PI * 2 + phase * 0.15;
-        const px = baseX + Math.cos(ang) * 14 * scale;
-        const py = headY + Math.sin(ang) * 16 * scale;
-        const word = festiveWords[(i + Math.floor(phase)) % festiveWords.length];
-        ctx.fillText(word[i % word.length], px, py);
-      }
-
-      // Gavda
-      for (let y = shoulderY; y <= hipY; y += 8 * scale) {
-        const word = festiveWords[Math.floor(Math.abs(y)) % festiveWords.length];
-        ctx.fillText(word, baseX, y);
-      }
-
-      // Qo'llar
-      const armReach = (isRight ? -1 : 1) * (24 + Math.cos(phase) * 6) * scale;
-      ctx.fillText("★ ✦ ★", baseX + armReach * 0.6, shoulderY + 14 * scale);
-      ctx.fillText("✦ ★", baseX + armReach, shoulderY + 24 * scale);
+      ctx.translate(x, floorY - bodyBob);
+      ctx.scale(dir * scale, scale);
 
       // Oyoqlar
-      ctx.fillText("|", baseX - walkSwing * 0.6, lerp(hipY, baseY, 0.5));
-      ctx.fillText("|", baseX + walkSwing * 0.6, lerp(hipY, baseY, 0.5));
-      ctx.fillText(".", baseX - walkSwing, baseY);
-      ctx.fillText(".", baseX + walkSwing, baseY);
+      ctx.lineCap = "round";
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = isGirl ? "#ffd1b3" : "#2b4c7e";
 
-      ctx.restore();
-    }
-    const codeLines = [
-      'const newYearWords = ["YANGI YIL", "2027", "BAXT", "OMAD"];',
-      'let progress = clamp((t - 1.0) / 8.0, 0, 1);',
-      'const leftX  = lerp(w * 0.16, w * 0.41, progress);',
-      'const rightX = lerp(w * 0.84, w * 0.59, progress);',
-      'const glowRadius = lerp(20, 175, clamp((progress - 0.55) * 2.2, 0, 1));',
-      'if (progress > 0.65) {',
-      '  drawHolidayBanner("YANGI YIL MUBORAK!", "2027");',
-      '}'
-    ];
-
-    function drawHolidayCenter(t, progress) {
-      const centerX = w * 0.5;
-      const centerY = h * 0.42;
-      const reveal = clamp((progress - 0.5) * 2, 0, 1);
-      if (reveal <= 0) return;
-
-      const radius = lerp(24, Math.min(w, h) * 0.24, reveal);
-      const grad = ctx.createRadialGradient(centerX, centerY, 8, centerX, centerY, radius);
-      grad.addColorStop(0, `rgba(255, 215, 110, ${0.42 * reveal})`);
-      grad.addColorStop(0.55, `rgba(255, 75, 130, ${0.22 * reveal})`);
-      grad.addColorStop(1, "rgba(255, 75, 130, 0)");
-
-      ctx.save();
-      ctx.fillStyle = grad;
+      const legSwing = step * 14;
       ctx.beginPath();
-      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.moveTo(-10, -52);
+      ctx.lineTo(-10 + legSwing, -8);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(10, -52);
+      ctx.lineTo(10 - legSwing, -8);
+      ctx.stroke();
+
+      // Poyabzal
+      ctx.fillStyle = isGirl ? "#ff4d6d" : "#1d1e2c";
+      ctx.beginPath();
+      ctx.ellipse(-10 + legSwing + 4, -4, 10, 5, 0, 0, Math.PI * 2);
+      ctx.ellipse(10 - legSwing + 4, -4, 10, 5, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Aylanib turuvchi bayram yulduzchalari
-      for (let i = 0; i < 18; i++) {
-        const a = (i / 18) * Math.PI * 2 + t * 0.7;
-        const r = radius * 0.62;
-        const sx = centerX + Math.cos(a) * r;
-        const sy = centerY + Math.sin(a) * r * 0.75;
-        ctx.fillStyle = `rgba(255, 240, 175, ${reveal})`;
-        ctx.font = "14px monospace";
-        ctx.fillText(i % 2 === 0 ? "✦" : "❄", sx, sy);
-      }
-
-      // Markaziy Yangi yil matni
-      ctx.globalAlpha = reveal;
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#fff3b0";
-      ctx.font = "bold 24px monospace";
-      ctx.fillText("YANGI YIL MUBORAK!", centerX, centerY - 8);
-      ctx.fillStyle = "#ff9ec4";
-      ctx.font = "bold 20px monospace";
-      ctx.fillText("2027", centerX, centerY + 22);
-      ctx.restore();
-    }
-
-    const startTime = performance.now();
-
-    function render(now) {
-      const t = (now - startTime) / 1000;
-      const progress = clamp((t - 0.8) / 7.5, 0, 1);
-      const groundY = h * 0.62;
-      const scale = clamp(Math.min(w / 900, h / 700), 0.75, 1.35);
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Qor zarralari
-      for (const flake of snow) {
-        flake.y += flake.vy;
-        flake.x += flake.vx + Math.sin(t + flake.y * 0.02) * 0.25;
-        if (flake.y > h) { flake.y = -5; flake.x = Math.random() * w; }
-        if (flake.x < 0) flake.x = w;
-        if (flake.x > w) flake.x = 0;
-
-        ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
+      // Gavda / ko'ylak / sviter
+      if (isGirl) {
+        ctx.fillStyle = "#ff5c8a";
         ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.moveTo(-14, -105);
+        ctx.lineTo(14, -105);
+        ctx.lineTo(28, -50);
+        ctx.lineTo(-28, -50);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#e63946";
+        ctx.beginPath();
+        ctx.roundRect(-18, -108, 36, 58, 10);
         ctx.fill();
       }
 
-      const leftX = lerp(w * 0.16, w * 0.41, progress);
-      const rightX = lerp(w * 0.84, w * 0.59, progress);
-      const stepPhase = t * 5.2 * (1 - progress * 0.65);
+      // Qo'llar
+      ctx.strokeStyle = isGirl ? "#ffd1b3" : "#e63946";
+      ctx.lineWidth = 8;
+      const armReach = (1 - walkAmount) * 14;
+      ctx.beginPath();
+      ctx.moveTo(10, -98);
+      ctx.lineTo(28 + armReach, -74 - armReach * 0.4);
+      ctx.stroke();
 
-      drawHolidayCenter(t, progress);
-      drawFigure(leftX, groundY, scale, "#ff8fab", stepPhase, false);
-      drawFigure(rightX, groundY, scale, "#a8dadc", stepPhase + Math.PI, true);
+      // Bosh
+      ctx.fillStyle = "#ffd1b3";
+      ctx.beginPath();
+      ctx.arc(0, -128, 19, 0, Math.PI * 2);
+      ctx.fill();
 
-      // Pastki kod oynasida satr-satr yozilish effekti
-      const totalChars = codeLines.join("\n").length;
-      const shownChars = Math.floor(clamp(t * 28, 0, totalChars));
-      liveCodeEl.textContent = codeLines.join("\n").slice(0, shownChars);
+      // Soch va bayramona qalpoqcha
+      if (isGirl) {
+        ctx.fillStyle = "#f4a261";
+        ctx.beginPath();
+        ctx.arc(0, -131, 20, Math.PI * 0.85, Math.PI * 2.15);
+        ctx.lineTo(22, -102);
+        ctx.lineTo(12, -102);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#2b2d42";
+        ctx.beginPath();
+        ctx.arc(0, -133, 20, Math.PI, Math.PI * 2);
+        ctx.fill();
+      }
 
-      requestAnimationFrame(render);
+      // Ko'z
+      ctx.fillStyle = "#1b1b1e";
+      ctx.beginPath();
+      ctx.arc(8, -129, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
     }
 
-    requestAnimationFrame(render);
+    function drawTreeAndGreeting(cx, cy, reveal, t) {
+      if (reveal <= 0.01) return;
+
+      ctx.save();
+      ctx.globalAlpha = reveal;
+      ctx.translate(cx, cy);
+      const s = lerp(0.4, 1.05, reveal);
+      ctx.scale(s, s);
+
+      // Markaziy yorug'lik
+      const glow = ctx.createRadialGradient(0, -55, 6, 0, -55, 130);
+      glow.addColorStop(0, "rgba(255, 225, 110, 0.55)");
+      glow.addColorStop(0.6, "rgba(255, 90, 140, 0.2)");
+      glow.addColorStop(1, "rgba(255, 90, 140, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, -55, 130, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Archa tanasi
+      ctx.fillStyle = "#6f4518";
+      ctx.fillRect(-7, -14, 14, 16);
+
+      // Archa qavatlari
+      const tiers = [
+        { y: -96, w: 26, h: 28 },
+        { y: -72, w: 40, h: 32 },
+        { y: -46, w: 54, h: 34 }
+      ];
+
+      for (let i = 0; i < tiers.length; i++) {
+        const tr = tiers[i];
+        ctx.fillStyle = i === 0 ? "#2b9348" : i === 1 ? "#23823e" : "#1b6b32";
+        ctx.beginPath();
+        ctx.moveTo(0, tr.y - tr.h * 0.55);
+        ctx.lineTo(tr.w, tr.y + tr.h * 0.45);
+        ctx.lineTo(-tr.w, tr.y + tr.h * 0.45);
+        ctx.closePath();
+        ctx.fill();
+
+        // Chiroqchalar
+        const lights = [-tr.w * 0.5, 0, tr.w * 0.5];
+        for (let j = 0; j < lights.length; j++) {
+          const blink = 0.55 + 0.45 * Math.sin(t * 6 + i * 2 + j);
+          ctx.fillStyle = (i + j) % 2 === 0
+            ? `rgba(255, 230, 109, ${blink})`
+            : `rgba(255, 107, 129, ${blink})`;
+          ctx.beginPath();
+          ctx.arc(lights[j], tr.y + 4, 4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Tepasidagi yulduz
+      ctx.fillStyle = "#ffd166";
+      ctx.beginPath();
+      ctx.arc(0, -132, 8 + Math.sin(t * 5) * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Yangi yil yozuvi
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff3b0";
+      ctx.font = "bold 22px sans-serif";
+      ctx.fillText("YANGI YIL", 0, 28);
+
+      ctx.fillStyle = "#ff8fab";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("2027", 0, 55);
+
+      ctx.restore();
+    }
+
+    const start = performance.now();
+
+    function animate(now) {
+      const t = (now - start) / 1000;
+      const floorY = height * 0.66;
+      const scale = clamp(Math.min(width / 800, height / 650), 0.75, 1.35);
+
+      const meetProgress = clamp((t - 0.6) / 4.2, 0, 1);
+      const walkAmount = 1 - clamp((meetProgress - 0.72) / 0.28, 0, 1);
+      const treeReveal = clamp((meetProgress - 0.55) / 0.45, 0, 1);
+
+      const boyX = lerp(width * 0.16, width * 0.41, meetProgress);
+      const girlX = lerp(width * 0.84, width * 0.59, meetProgress);
+
+      drawBackgroundAndSnow(t);
+      drawTreeAndGreeting(
+        (boyX + girlX) * 0.5,
+        floorY - 12 * scale,
+        treeReveal,
+        t
+      );
+      drawCharacter(boyX, floorY, scale, 1, t, walkAmount, false);
+      drawCharacter(girlX, floorY, scale, -1, t, walkAmount, true);
+
+      requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
