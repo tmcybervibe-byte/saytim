@@ -1,1096 +1,234 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b13">
-<title>GAME BAR UZ — O'yinlar portali</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --bg:#090b13;
- --panel:#131827;
- --panel2:#1a2032;
- --neon:#00f5c8;
- --purple:#a855f7;
- --pink:#ff3d81;
- --text:#f3f5ff;
- --muted:#8992aa;
-}
-body{
- background:radial-gradient(ellipse at top,#18233a 0%,#090b13 60%);
- color:var(--text);
- font-family:Arial,sans-serif;
- min-height:100vh;
-}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{
- position:sticky;top:0;z-index:10;
- background:rgba(9,11,19,.94);
- backdrop-filter:blur(15px);
- border-bottom:1px solid #252c40;
- padding:14px 16px;
-}
-.top{
- max-width:1100px;margin:auto;
- display:flex;align-items:center;
- justify-content:space-between;gap:10px;
-}
-.logo{
- font-size:21px;font-weight:900;
- letter-spacing:1px;
-}
-.logo span{color:var(--neon)}
-.coins{
- background:#202a35;
- border:1px solid #3c554e;
- padding:9px 13px;border-radius:30px;
- color:#ffe16b;font-weight:bold;
- white-space:nowrap;
-}
-.container{max-width:1100px;margin:auto;padding:20px 15px}
-.hero{
- text-align:center;padding:30px 10px 25px;
-}
-.hero h1{
- font-size:clamp(28px,6vw,48px);
- font-weight:900;
- margin-bottom:10px;
-}
-.hero h1 span{
- color:var(--neon);
- text-shadow:0 0 20px #00f5c866;
-}
-.hero p{color:var(--muted);font-size:14px}
-.random-btn{
- margin-top:20px;
- background:linear-gradient(120deg,#00d9b1,#00a8ff);
- color:#061018;border:0;
- padding:13px 22px;border-radius:13px;
- font-weight:900;
- box-shadow:0 0 20px #00e5c533;
-}
-.section-title{
- display:flex;align-items:center;
- justify-content:space-between;
- margin:20px 0 15px;
- font-size:19px;
-}
-.games{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:13px;
-}
-.game-card{
- background:linear-gradient(145deg,#1b2438,#111725);
- border:1px solid #29344d;
- border-radius:17px;
- padding:18px 12px;
- min-height:145px;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- text-align:center;gap:9px;
- transition:.2s;
- cursor:pointer;
-}
-.game-card:active{transform:scale(.96)}
-.game-card:hover{
- border-color:var(--neon);
- box-shadow:0 0 17px #00f5c822;
-}
-.game-icon{font-size:36px}
-.game-card h3{font-size:14px}
-.game-card p{font-size:11px;color:var(--muted)}
-.tag{
- font-size:9px;
- padding:4px 8px;
- border-radius:20px;
- background:#253c43;color:var(--neon);
-}
-footer{
- text-align:center;color:var(--muted);
- padding:30px 10px;font-size:12px;
-}
-.modal{
- position:fixed;inset:0;
- background:#000c;
- backdrop-filter:blur(8px);
- z-index:50;
- display:none;
- align-items:center;justify-content:center;
- padding:10px;
-}
-.modal.show{display:flex}
-.modal-box{
- width:100%;max-width:550px;
- max-height:92vh;overflow-y:auto;
- background:#111827;
- border:1px solid #35415a;
- border-radius:20px;
- padding:18px;
- box-shadow:0 0 40px #0009;
-}
-.modal-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:18px;
-}
-.modal-head h2{font-size:19px}
-.close{
- border:0;background:#293246;
- color:white;border-radius:10px;
- width:36px;height:36px;font-size:20px;
-}
-.game-content{text-align:center}
-.game-content h3{margin:12px 0}
-.game-content p{color:#b5bfd3;margin:9px 0}
-.game-btn{
- background:linear-gradient(120deg,#00d9b1,#00a8ff);
- color:#07131b;font-weight:bold;
- border:0;padding:12px 17px;
- border-radius:11px;margin:5px;
-}
-.secondary{
- background:#28334b;color:white;
- border:1px solid #46516b;
- padding:11px 15px;border-radius:10px;
- margin:5px;
-}
-.danger{background:#8e2948;color:white}
-.field{
- width:100%;padding:12px;
- background:#0b1220;
- border:1px solid #35415a;
- color:white;border-radius:10px;
- margin:7px 0;
- outline:none;
-}
-.field:focus{border-color:var(--neon)}
-.big-result{
- font-size:29px;font-weight:900;
- color:var(--neon);
- margin:20px 0;
- overflow-wrap:anywhere;
-}
-.timer{
- font-size:32px;color:#ffe16b;
- font-weight:bold;margin:15px;
-}
-.cards{
- display:flex;flex-wrap:wrap;
- justify-content:center;gap:9px;
- margin:15px 0;
-}
-.mini-card{
- background:#202d43;border:1px solid #40506a;
- border-radius:12px;padding:12px;
- min-width:90px;
-}
-canvas{
- max-width:100%;
- border:1px solid #46516b;
- border-radius:9px;
- background:#080d18;
- touch-action:none;
-}
-.options{
- display:flex;justify-content:center;
- flex-wrap:wrap;gap:8px;margin:12px 0;
-}
-@media(max-width:600px){
- .games{grid-template-columns:repeat(2,1fr);gap:10px}
- .game-card{min-height:130px;padding:13px 7px}
- .game-icon{font-size:31px}
- .container{padding:12px}
- .hero{padding:23px 5px}
- .modal-box{padding:14px}
-}
-@media(max-width:350px){
- .games{grid-template-columns:1fr 1fr}
- .logo{font-size:17px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yangi Yil — Kod va Animatsiya</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 65% 45%, #2b0918 0%, #0d0714 55%, #06040a 100%);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .code-box {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: min(520px, calc(100vw - 32px));
+      max-height: 36vh;
+      overflow: hidden;
+      background: rgba(10, 8, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #c8f7dc;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .code-box .file-tab {
+      color: #ff9ec4;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+    .badge {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255, 215, 102, 0.14);
+      border: 1px solid rgba(255, 215, 102, 0.35);
+      color: #ffe28a;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+  </style>
 </head>
 <body>
-
-<header>
- <div class="top">
-  <div class="logo">🎮 GAME BAR <span>UZ</span></div>
-  <div class="coins">🪙 <span id="coinCount">100</span></div>
- </div>
-</header>
-
-<main class="container">
-
- <section class="hero">
-  <h1>GAME <span>BAR UZ</span></h1>
-  <p>Do‘stlaring bilan o‘yna, kul va g‘alaba qozon!</p>
-  <button class="random-btn" onclick="randomGame()">
-   🎲 TASODIFIY O‘YIN
-  </button>
- </section>
-
- <div class="section-title">
-  <b>🔥 Barcha o‘yinlar</b>
-  <span style="color:#8992aa;font-size:12px">10 ta o‘yin</span>
- </div>
-
- <section class="games">
-
-  <div class="game-card" onclick="openGame('mafia')">
-   <div class="game-icon">🕵️</div>
-   <h3>Mafia Yordamchisi</h3>
-   <span class="tag">4–8 O‘YINCHI</span>
+  <div class="badge">Yangi Yil 2027 • Canvas</div>
+  <canvas id="scene"></canvas>
+  <div class="code-box" id="codeBox">
+    <div class="file-tab">new_year.js</div>
+    <pre id="liveCode"></pre>
   </div>
+  <script>
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d");
+    const liveCodeEl = document.getElementById("liveCode");
 
-  <div class="game-card" onclick="openGame('finger')">
-   <div class="game-icon">☝️</div>
-   <h3>Barmoq ruletkasi</h3>
-   <p>Kim tanlanadi?</p>
-  </div>
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
 
-  <div class="game-card" onclick="openGame('letter')">
-   <div class="game-icon">🔤</div>
-   <h3>Random harf</h3>
-   <p>45 soniyalik challenge</p>
-  </div>
+    window.addEventListener("resize", () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
 
-  <div class="game-card" onclick="openGame('bunker')">
-   <div class="game-icon">☢️</div>
-   <h3>Bunker</h3>
-   <p>Apokalipsisdan omon qol!</p>
-  </div>
+    const festiveWords = [
+      "YANGI YIL", "2027", "BAXT", "OMAD", "QUVONCH",
+      "TABRIK", "BAYRAM", "ORZU", "NUR", "DO'STLIK"
+    ];
 
-  <div class="game-card" onclick="openGame('phone')">
-   <div class="game-icon">📞</div>
-   <h3>Buzuq telefon</h3>
-   <p>Yoz, chiz va saqla</p>
-  </div>
+    const snow = Array.from({ length: 90 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: 1 + Math.random() * 2.2,
+      vy: 0.6 + Math.random() * 1.4,
+      vx: -0.3 + Math.random() * 0.6,
+      alpha: 0.25 + Math.random() * 0.6
+    }));
 
-  <div class="game-card" onclick="openGame('truth')">
-   <div class="game-icon">🔥</div>
-   <h3>Haqiqat yoki Jasorat</h3>
-   <p>Qiyin tanlov!</p>
-  </div>
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
 
-  <div class="game-card" onclick="openGame('more')">
-   <div class="game-icon">😂</div>
-   <h3>Kim ko‘proq?</h3>
-   <p>Kulgili davra savollari</p>
-  </div>
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
 
-  <div class="game-card" onclick="openGame('tetris')">
-   <div class="game-icon">🧩</div>
-   <h3>Tetris Neon</h3>
-   <p>Rekord o‘rnat!</p>
-  </div>
+    function drawFigure(baseX, baseY, scale, color, phase, isRight) {
+      const walkSwing = Math.sin(phase) * 14 * scale;
+      const headY = baseY - 125 * scale;
+      const shoulderY = baseY - 95 * scale;
+      const hipY = baseY - 52 * scale;
 
-  <div class="game-card" onclick="openGame('mines')">
-   <div class="game-icon">💣</div>
-   <h3>Sapyor</h3>
-   <p>Minalardan ehtiyot bo‘l!</p>
-  </div>
+      ctx.save();
+      ctx.font = `${Math.max(9, Math.round(11 * scale))}px monospace`;
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
 
-  <div class="game-card" onclick="openGame('blackjack')">
-   <div class="game-icon">🃏</div>
-   <h3>21 — Blackjack</h3>
-   <p>Krupierga qarshi</p>
-  </div>
+      // Bosh (zarra-so'zlar bilan)
+      for (let i = 0; i < 14; i++) {
+        const ang = (i / 14) * Math.PI * 2 + phase * 0.15;
+        const px = baseX + Math.cos(ang) * 14 * scale;
+        const py = headY + Math.sin(ang) * 16 * scale;
+        const word = festiveWords[(i + Math.floor(phase)) % festiveWords.length];
+        ctx.fillText(word[i % word.length], px, py);
+      }
 
- </section>
-</main>
+      // Gavda
+      for (let y = shoulderY; y <= hipY; y += 8 * scale) {
+        const word = festiveWords[Math.floor(Math.abs(y)) % festiveWords.length];
+        ctx.fillText(word, baseX, y);
+      }
 
-<footer>
- GAME BAR UZ © 2026 · Barcha o‘yinlar bitta joyda 🎮
-</footer>
+      // Qo'llar
+      const armReach = (isRight ? -1 : 1) * (24 + Math.cos(phase) * 6) * scale;
+      ctx.fillText("★ ✦ ★", baseX + armReach * 0.6, shoulderY + 14 * scale);
+      ctx.fillText("✦ ★", baseX + armReach, shoulderY + 24 * scale);
 
-<div class="modal" id="gameModal">
- <div class="modal-box">
-  <div class="modal-head">
-   <h2 id="modalTitle">O‘yin</h2>
-   <button class="close" onclick="closeGame()">×</button>
-  </div>
-  <div class="game-content" id="gameContent"></div>
- </div>
-</div>
-<script>
-"use strict";
+      // Oyoqlar
+      ctx.fillText("|", baseX - walkSwing * 0.6, lerp(hipY, baseY, 0.5));
+      ctx.fillText("|", baseX + walkSwing * 0.6, lerp(hipY, baseY, 0.5));
+      ctx.fillText(".", baseX - walkSwing, baseY);
+      ctx.fillText(".", baseX + walkSwing, baseY);
 
-let coins=100;
-let currentGame="";
-let timers=[];
-let gameData={};
+      ctx.restore();
+    }
+    const codeLines = [
+      'const newYearWords = ["YANGI YIL", "2027", "BAXT", "OMAD"];',
+      'let progress = clamp((t - 1.0) / 8.0, 0, 1);',
+      'const leftX  = lerp(w * 0.16, w * 0.41, progress);',
+      'const rightX = lerp(w * 0.84, w * 0.59, progress);',
+      'const glowRadius = lerp(20, 175, clamp((progress - 0.55) * 2.2, 0, 1));',
+      'if (progress > 0.65) {',
+      '  drawHolidayBanner("YANGI YIL MUBORAK!", "2027");',
+      '}'
+    ];
 
-const $=id=>document.getElementById(id);
-const content=$("gameContent");
+    function drawHolidayCenter(t, progress) {
+      const centerX = w * 0.5;
+      const centerY = h * 0.42;
+      const reveal = clamp((progress - 0.5) * 2, 0, 1);
+      if (reveal <= 0) return;
 
-function addCoins(n){
- coins+=n;
- $("coinCount").textContent=coins;
-}
+      const radius = lerp(24, Math.min(w, h) * 0.24, reveal);
+      const grad = ctx.createRadialGradient(centerX, centerY, 8, centerX, centerY, radius);
+      grad.addColorStop(0, `rgba(255, 215, 110, ${0.42 * reveal})`);
+      grad.addColorStop(0.55, `rgba(255, 75, 130, ${0.22 * reveal})`);
+      grad.addColorStop(1, "rgba(255, 75, 130, 0)");
 
-function later(fn,ms){
- let t=setTimeout(fn,ms);
- timers.push(t);
- return t;
-}
+      ctx.save();
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+      ctx.fill();
 
-function interval(fn,ms){
- let t=setInterval(fn,ms);
- timers.push(t);
- return t;
-}
+      // Aylanib turuvchi bayram yulduzchalari
+      for (let i = 0; i < 18; i++) {
+        const a = (i / 18) * Math.PI * 2 + t * 0.7;
+        const r = radius * 0.62;
+        const sx = centerX + Math.cos(a) * r;
+        const sy = centerY + Math.sin(a) * r * 0.75;
+        ctx.fillStyle = `rgba(255, 240, 175, ${reveal})`;
+        ctx.font = "14px monospace";
+        ctx.fillText(i % 2 === 0 ? "✦" : "❄", sx, sy);
+      }
 
-function cleanup(){
- timers.forEach(t=>{
-  clearTimeout(t);
-  clearInterval(t);
- });
- timers=[];
- if(gameData.keyHandler){
-  document.removeEventListener("keydown",gameData.keyHandler);
- }
- gameData={};
-}
+      // Markaziy Yangi yil matni
+      ctx.globalAlpha = reveal;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fff3b0";
+      ctx.font = "bold 24px monospace";
+      ctx.fillText("YANGI YIL MUBORAK!", centerX, centerY - 8);
+      ctx.fillStyle = "#ff9ec4";
+      ctx.font = "bold 20px monospace";
+      ctx.fillText("2027", centerX, centerY + 22);
+      ctx.restore();
+    }
 
-function closeGame(){
- cleanup();
- $("gameModal").classList.remove("show");
- content.innerHTML="";
- currentGame="";
-}
+    const startTime = performance.now();
 
-function openGame(name){
- cleanup();
- currentGame=name;
- $("modalTitle").textContent={
-  mafia:"🕵️ Mafia Yordamchisi",
-  finger:"☝️ Barmoq ruletkasi",
-  letter:"🔤 Random harf",
-  bunker:"☢️ Bunker",
-  phone:"📞 Buzuq telefon",
-  truth:"🔥 Haqiqat yoki Jasorat",
-  more:"😂 Kim ko‘proq?",
-  tetris:"🧩 Tetris Neon",
-  mines:"💣 Sapyor",
-  blackjack:"🃏 Blackjack"
- }[name];
- $("gameModal").classList.add("show");
- ({
-  mafia:mafia,
-  finger:finger,
-  letter:letter,
-  bunker:bunker,
-  phone:phone,
-  truth:truth,
-  more:more,
-  tetris:startTetris,
-  mines:startMines,
-  blackjack:blackjack
- }[name])();
-}
+    function render(now) {
+      const t = (now - startTime) / 1000;
+      const progress = clamp((t - 0.8) / 7.5, 0, 1);
+      const groundY = h * 0.62;
+      const scale = clamp(Math.min(w / 900, h / 700), 0.75, 1.35);
 
-function randomGame(){
- const games=[
- "mafia","finger","letter","bunker","phone",
- "truth","more","tetris","mines","blackjack"
- ];
- openGame(games[Math.floor(Math.random()*games.length)]);
-}
+      ctx.clearRect(0, 0, w, h);
 
-$("gameModal").addEventListener("click",e=>{
- if(e.target===$("gameModal"))closeGame();
-});
+      // Qor zarralari
+      for (const flake of snow) {
+        flake.y += flake.vy;
+        flake.x += flake.vx + Math.sin(t + flake.y * 0.02) * 0.25;
+        if (flake.y > h) { flake.y = -5; flake.x = Math.random() * w; }
+        if (flake.x < 0) flake.x = w;
+        if (flake.x > w) flake.x = 0;
 
-function shuffle(a){
- return [...a].sort(()=>Math.random()-.5);
-}
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.alpha})`;
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
 
-// 1. MAFIA YORDAMCHISI
+      const leftX = lerp(w * 0.16, w * 0.41, progress);
+      const rightX = lerp(w * 0.84, w * 0.59, progress);
+      const stepPhase = t * 5.2 * (1 - progress * 0.65);
 
-function mafia(){
- content.innerHTML=`
- <h3>O‘yinchilar sonini tanlang</h3>
- <select class="field" id="players">
- ${[4,5,6,7,8].map(n=>`<option>${n}</option>`).join("")}
- </select>
- <button class="game-btn" onclick="mafiaStart()">Rollarni tarqatish</button>
- <div id="mafiaArea"></div>
- `;
-}
+      drawHolidayCenter(t, progress);
+      drawFigure(leftX, groundY, scale, "#ff8fab", stepPhase, false);
+      drawFigure(rightX, groundY, scale, "#a8dadc", stepPhase + Math.PI, true);
 
-function mafiaStart(){
- let n=+$("players").value;
- let roles=["Mafia","Doktor","Komissar"];
- while(roles.length<n)roles.push("Tinch aholi");
- gameData.roles=shuffle(roles);
- gameData.index=0;
+      // Pastki kod oynasida satr-satr yozilish effekti
+      const totalChars = codeLines.join("\n").length;
+      const shownChars = Math.floor(clamp(t * 28, 0, totalChars));
+      liveCodeEl.textContent = codeLines.join("\n").slice(0, shownChars);
 
- $("mafiaArea").innerHTML=`
- <h3>Telefonni navbat bilan oling</h3>
- <p id="mafiaPlayer">1-o‘yinchi</p>
- <button class="game-btn" onclick="showRole()">Rolimni ko‘rish 👁</button>
- <div id="roleArea"></div>
- <div class="timer" id="mafiaTimer">60</div>
- <button class="secondary" onclick="nextMafia()">Keyingi o‘yinchi</button>
- `;
- gameData.time=60;
- interval(()=>{
-  gameData.time--;
-  if($("mafiaTimer"))$("mafiaTimer").textContent=gameData.time;
-  if(gameData.time<=0)closeGame();
- },1000);
-}
+      requestAnimationFrame(render);
+    }
 
-function showRole(){
- let role=gameData.roles[gameData.index];
- $("roleArea").innerHTML=`
- <div class="big-result">${role}</div>
- <button class="game-btn" onclick="hideRole()">🙈 Darhol yashirish</button>
- `;
- later(()=>{
-  if($("roleArea")&&currentGame==="mafia")hideRole();
- },5000);
-}
-
-function hideRole(){
- if($("roleArea"))$("roleArea").innerHTML="<p>🔒 Rol yashirildi</p>";
-}
-
-function nextMafia(){
- gameData.index++;
- if(gameData.index>=gameData.roles.length){
-  $("mafiaArea").innerHTML="<div class='big-result'>O‘yin boshlansin! 🎭</div>";
-  return;
- }
- $("mafiaPlayer").textContent=(gameData.index+1)+"-o‘yinchi";
- $("roleArea").innerHTML="";
-}
-
-// 2. BARMOQ RULETKASI
-
-function finger(){
- content.innerHTML=`
- <h3>Nechta ishtirokchi bor?</h3>
- <input class="field" id="fingerCount" type="number" min="2" max="100" value="5">
- <button class="game-btn" onclick="spinFinger()">🎲 Tanlash</button>
- <div id="fingerResult" class="big-result">❔</div>
- `;
-}
-
-function spinFinger(){
- let n=+$("fingerCount").value;
- if(n<2||n>100){alert("2 dan 100 gacha kiriting");return}
- let result=$("fingerResult");
- let count=0;
- let t=interval(()=>{
-  result.textContent="👤 "+(Math.floor(Math.random()*n)+1);
-  count++;
-  if(count>=18){
-   clearInterval(t);
-   timers=timers.filter(x=>x!==t);
-   addCoins(2);
-  }
- },90);
-}
-
-// 3. RANDOM HARF
-
-const letters="ABDEFGHIJKLMNOPQRSTUVXYZ".split("");
-const topics=["Ism","Shahar","Davlat","Hayvon","O‘simlik","Taom","Mashhur inson","Buyum"];
-
-function letter(){
- content.innerHTML=`
- <h3>Harflar va mavzular</h3>
- <div class="cards">
- ${topics.map(x=>`<div class="mini-card">${x}</div>`).join("")}
- </div>
- <div class="big-result" id="randomLetter">?</div>
- <button class="game-btn" onclick="newLetter()">Yangi harf</button>
- <div class="timer" id="letterTimer">45</div>
- <button class="secondary" onclick="stopLetter()">STOP</button>
- `;
- newLetter();
- startLetterTimer();
-}
-
-function newLetter(){
- $("randomLetter").textContent=letters[Math.floor(Math.random()*letters.length)];
-}
-
-function startLetterTimer(){
- let time=45;
- interval(()=>{
-  time--;
-  if($("letterTimer"))$("letterTimer").textContent=time;
-  if(time<=0)stopLetter();
- },1000);
-}
-
-function stopLetter(){
- timers.forEach(t=>clearInterval(t));
- timers=[];
- if($("letterTimer"))$("letterTimer").textContent="STOP!";
-}
-
-// 4. BUNKER
-
-const jobs=["Shifokor","Muhandis","Oshpaz","O‘qituvchi","Dasturchi","Harbiy","Fermer","Olim","Haydovchi","Psixolog"];
-const bags=["Dori qutisi","Oziq-ovqat","Generator","Kompas","Suv zaxirasi","Asboblar","Kitoblar","Qurolsiz himoya vositalari"];
-const fears=["Balandlikdan qo‘rqadi","Qorong‘ilikdan qo‘rqadi","Yolg‘izlikdan qo‘rqadi","Hasharotlardan qo‘rqadi","Suvdan qo‘rqadi","Yopiq joydan qo‘rqadi"];
-const disasters=["Zombi epidemiyasi","Global muzlik davri","Yerga asteroid yaqinlashuvi","Sun’iy intellekt nazoratni egalladi","Dunyo suv ostida qoldi","Kuchli radiatsiya tarqaldi"];
-
-function bunker(){
- content.innerHTML=`
- <h3>☢️ Apokalipsis ssenariysi</h3>
- <div id="disaster" class="big-result">${disasters[Math.floor(Math.random()*disasters.length)]}</div>
- <button class="game-btn" onclick="newDisaster()">Yangi ssenariy</button>
- <hr style="border-color:#35415a;margin:18px 0">
- <h3>O‘yinchi kartalari</h3>
- <input class="field" id="bunkerName" placeholder="O‘yinchi ismi">
- <button class="game-btn" onclick="newBunkerCard()">Kartalarni ochish</button>
- <div id="bunkerCards"></div>
- `;
-}
-
-function newDisaster(){
- $("disaster").textContent=disasters[Math.floor(Math.random()*disasters.length)];
-}
-
-function newBunkerCard(){
- let name=$("bunkerName").value||"O‘yinchi";
- $("bunkerCards").innerHTML=`
- <h3>${escapeHTML(name)}</h3>
- <div class="cards">
- <div class="mini-card">👨‍⚕️ Kasb<br><b>${shuffle(jobs)[0]}</b></div>
- <div class="mini-card">🎒 Bagaj<br><b>${shuffle(bags)[0]}</b></div>
- <div class="mini-card">😨 Fobiya<br><b>${shuffle(fears)[0]}</b></div>
- </div>
- `;
-}
-
-// HTML matnini xavfsiz chiqarish
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",
- '"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-// 5. BUZUQ TELEFON
-
-const funnyPhrases=[
- "Mushuk kosmosga uchib ketdi",
- "Bugun kartoshka direktor bo‘ldi",
- "Robot palov pishirishni o‘rgandi",
- "Fil velosipedda maktabga bordi",
- "Pingvin to‘yda raqsga tushdi",
- "Maymun telefonini muzlatkichga qo‘ydi"
-];
-
-function phone(){
- content.innerHTML=`
- <h3>Kulgili gap</h3>
- <textarea class="field" id="phoneText" rows="3" placeholder="Gap yozing..."></textarea>
- <button class="secondary" onclick="randomPhrase()">🎲 Tasodifiy gap</button>
- <h3>🎨 Rasm chizing</h3>
- <canvas id="drawCanvas" width="500" height="300"></canvas>
- <div class="options">
-  <button class="secondary" onclick="clearDrawing()">🗑 Tozalash</button>
-  <button class="game-btn" onclick="saveDrawing()">💾 Rasmni saqlash</button>
- </div>
- <button class="game-btn" onclick="savePhone()">Gapni saqlash</button>
- `;
- setupCanvas();
-}
-
-function randomPhrase(){
- $("phoneText").value=funnyPhrases[Math.floor(Math.random()*funnyPhrases.length)];
-}
-
-function setupCanvas(){
- let c=$("drawCanvas"),ctx=c.getContext("2d");
- ctx.strokeStyle="#00f5c8";
- ctx.lineWidth=4;ctx.lineCap="round";
- let drawing=false;
- function pos(e){
-  let r=c.getBoundingClientRect();
-  return {
-   x:(e.clientX-r.left)*c.width/r.width,
-   y:(e.clientY-r.top)*c.height/r.height
-  };
- }
- c.onpointerdown=e=>{
-  drawing=true;
-  let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);
- };
- c.onpointermove=e=>{
-  if(!drawing)return;
-  let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();
- };
- c.onpointerup=()=>drawing=false;
- c.onpointerleave=()=>drawing=false;
-}
-
-function clearDrawing(){
- let c=$("drawCanvas");
- c.getContext("2d").clearRect(0,0,c.width,c.height);
-}
-
-function saveDrawing(){
- let c=$("drawCanvas");
- let a=document.createElement("a");
- a.download="gamebar-rasm.png";
- a.href=c.toDataURL("image/png");a.click();
-}
-
-function savePhone(){
- let text=$("phoneText").value;
- if(!text.trim()){alert("Avval gap yozing!");return}
- let blob=new Blob([text],{type:"text/plain"});
- let a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="gamebar-gap.txt";a.click();
- URL.revokeObjectURL(a.href);
- addCoins(2);
-}
-
-// 6. HAQIQAT YOKI JASORAT
-
-const truths=[
- "Eng uyatli voqeangiz qaysi?",
- "Kimga oxirgi marta yolg‘on gapirgansiz?",
- "Yashirin iste’dodingiz nima?",
- "Telefoningizdagi eng kulgili rasm qaysi?",
- "Kim bilan bir kun joy almashishni xohlaysiz?",
- "Bolalikdagi eng katta qo‘rquvingiz nima?"
-];
-
-const dares=[
- "30 soniya raqsga tushing!",
- "Biror hayvon ovoziga taqlid qiling!",
- "10 soniya kulmasdan turing!",
- "Bir qo‘shiqni kuylang!",
- "Keyingi bir daqiqa robotdek gapiring!",
- "Bitta kulgili selfi qiling!"
-];
-
-function truth(){
- content.innerHTML=`
- <h3>Haqiqat yoki Jasorat?</h3>
- <div class="options">
- <button class="game-btn" onclick="truthPick('truth')">❤️ Haqiqat</button>
- <button class="game-btn" onclick="truthPick('dare')">🔥 Jasorat</button>
- </div>
- <div class="big-result" id="truthResult">Tanlang!</div>
- <button class="secondary" onclick="truth()">Qayta boshlash</button>
- `;
-}
-
-function truthPick(type){
- let arr=type==="truth"?truths:dares;
- $("truthResult").textContent=arr[Math.floor(Math.random()*arr.length)];
- addCoins(1);
-}
-
-// 7. KIM KO‘PROQ?
-
-const moreQuestions=[
- "Kim ko‘proq uxlaydi?",
- "Kim birinchi boyib ketadi?",
- "Kim eng ko‘p kuladi?",
- "Kim mashhur bo‘lishi mumkin?",
- "Kim sir saqlay olmaydi?",
- "Kim eng ko‘p ovqat yeydi?",
- "Kim kechikib keladi?",
- "Kim zombi hujumidan omon qoladi?",
- "Kim eng ko‘p telefon ishlatadi?",
- "Kim birinchi turmush quradi?",
- "Kim eng yaxshi aktyor bo‘la oladi?",
- "Kim eng ko‘p sayohat qiladi?"
-];
-
-function more(){
- content.innerHTML=`
- <h3>Kim ko‘proq...?</h3>
- <div class="big-result" id="moreQuestion">😂</div>
- <button class="game-btn" onclick="newMore()">Yangi savol</button>
- <p>Hamma birgalikda javob beradi!</p>
- `;
- newMore();
-}
-
-function newMore(){
- $("moreQuestion").textContent=
- moreQuestions[Math.floor(Math.random()*moreQuestions.length)];
- addCoins(1);
-}
+    requestAnimationFrame(render);
   </script>
- <script>
-
-// 8. TETRIS NEON
-
-function startTetris(){
- content.innerHTML=`
- <h3>🧩 Tetris Neon</h3>
- <p>Ball: <b id="tetrisScore">0</b></p>
- <canvas id="tetrisCanvas" width="240" height="400"
- style="width:240px;height:400px;max-width:100%"></canvas>
- <div class="options">
-  <button class="secondary" onclick="moveT(-1)">⬅️</button>
-  <button class="secondary" onclick="rotateT()">🔄</button>
-  <button class="secondary" onclick="moveT(1)">➡️</button>
-  <button class="secondary" onclick="dropT()">⬇️</button>
- </div>
- <button class="game-btn" onclick="startTetris()">Qayta boshlash</button>
- `;
-
- const c=$("tetrisCanvas"),ctx=c.getContext("2d");
- const W=10,H=20,S=20;
- const colors=["#00f5c8","#a855f7","#ff3d81","#00a8ff","#ffe16b"];
- const shapes=[
- [[1,1,1,1]],
- [[1,0,0],[1,1,1]],
- [[0,0,1],[1,1,1]],
- [[1,1],[1,1]],
- [[0,1,1],[1,1,0]],
- [[0,1,0],[1,1,1]],
- [[1,1,0],[0,1,1]]
- ];
-
- let board=Array.from({length:H},()=>Array(W).fill(0));
- let score=0,over=false;
-
- function piece(){
-  let shape=shapes[Math.floor(Math.random()*shapes.length)];
-  return {
-   shape:shape.map(r=>[...r]),
-   x:3,y:0,
-   color:colors[Math.floor(Math.random()*colors.length)]
-  };
- }
-
- let p=piece();
-
- function collision(x,y,shape){
-  return shape.some((row,dy)=>row.some((v,dx)=>{
-   if(!v)return false;
-   let nx=x+dx,ny=y+dy;
-   return nx<0||nx>=W||ny>=H||
-    (ny>=0&&board[ny][nx]);
-  }));
- }
-
- function draw(){
-  ctx.clearRect(0,0,c.width,c.height);
-  ctx.strokeStyle="#18283a";
-  for(let y=0;y<H;y++){
-   for(let x=0;x<W;x++){
-    if(board[y][x]){
-     ctx.fillStyle=board[y][x];
-     ctx.fillRect(x*S,y*S,S-1,S-1);
-    }
-   }
-  }
-
-  p.shape.forEach((row,y)=>row.forEach((v,x)=>{
-   if(v){
-    ctx.fillStyle=p.color;
-    ctx.fillRect((p.x+x)*S,(p.y+y)*S,S-1,S-1);
-   }
-  }));
- }
-
- function lock(){
-  p.shape.forEach((row,y)=>row.forEach((v,x)=>{
-   if(v&&p.y+y>=0)board[p.y+y][p.x+x]=p.color;
-  }));
-
-  for(let y=H-1;y>=0;y--){
-   if(board[y].every(Boolean)){
-    board.splice(y,1);
-    board.unshift(Array(W).fill(0));
-    score+=100;
-    y++;
-   }
-  }
-
-  $("tetrisScore").textContent=score;
-  p=piece();
-
-  if(collision(p.x,p.y,p.shape)){
-   over=true;
-   ctx.fillStyle="white";
-   ctx.font="bold 22px Arial";
-   ctx.fillText("GAME OVER",45,200);
-   addCoins(score>0?5:0);
-  }
- }
-
- function tick(){
-  if(over)return;
-  if(!collision(p.x,p.y+1,p.shape))p.y++;
-  else lock();
-  draw();
- }
-
- function moveT(dx){
-  if(over)return;
-  if(!collision(p.x+dx,p.y,p.shape))p.x+=dx;
-  draw();
- }
-
- function dropT(){
-  if(over)return;
-  while(!collision(p.x,p.y+1,p.shape))p.y++;
-  lock();draw();
- }
-
- function rotateT(){
-  if(over)return;
-  let rotated=p.shape[0].map((_,i)=>
-   p.shape.map(row=>row[i]).reverse()
-  );
-  if(!collision(p.x,p.y,rotated))p.shape=rotated;
-  draw();
- }
-
- gameData.keyHandler=e=>{
-  if(currentGame!=="tetris")return;
-  if(["ArrowLeft","ArrowRight","ArrowDown","ArrowUp"].includes(e.key))
-   e.preventDefault();
-  if(e.key==="ArrowLeft")moveT(-1);
-  if(e.key==="ArrowRight")moveT(1);
-  if(e.key==="ArrowDown")tick();
-  if(e.key==="ArrowUp")rotateT();
- };
- document.addEventListener("keydown",gameData.keyHandler);
-
- draw();
- interval(tick,600);
- window.moveT=moveT;
- window.rotateT=rotateT;
- window.dropT=dropT;
-}
-
-// 9. SAPYOR
-
-function startMines(){
- content.innerHTML=`
- <h3>💣 Sapyor</h3>
- <p>Kataklarni oching, minalardan qoching!</p>
- <p id="mineInfo">🚩 Bayroq rejimi: o‘chirilgan</p>
- <button class="secondary" onclick="toggleFlag()">🚩 Bayroq rejimi</button>
- <div id="mineBoard" style="
- display:grid;
- grid-template-columns:repeat(8,1fr);
- gap:4px;margin:15px auto;max-width:350px">
- </div>
- <p id="mineStatus">Omad! 🍀</p>
- <button class="game-btn" onclick="startMines()">Yangi o‘yin</button>
- `;
-
- const size=8,total=64,mineCount=10;
- let mines=new Set();
- while(mines.size<mineCount){
-  mines.add(Math.floor(Math.random()*total));
- }
-
- let opened=new Set(),flags=new Set();
- let flagMode=false,ended=false;
- const board=$("mineBoard");
-
- window.toggleFlag=function(){
-  if(ended)return;
-  flagMode=!flagMode;
-  $("mineInfo").textContent=
-   "🚩 Bayroq rejimi: "+(flagMode?"yoqilgan":"o‘chirilgan");
- };
-
- function neighbors(i){
-  let x=i%size,y=Math.floor(i/size),out=[];
-  for(let dy=-1;dy<=1;dy++){
-   for(let dx=-1;dx<=1;dx++){
-    if(!dx&&!dy)continue;
-    let nx=x+dx,ny=y+dy;
-    if(nx>=0&&nx<size&&ny>=0&&ny<size)
-     out.push(ny*size+nx);
-   }
-  }
-  return out;
- }
-
- function drawBoard(){
-  board.innerHTML="";
-  for(let i=0;i<total;i++){
-   let b=document.createElement("button");
-   b.style.cssText=`
-    aspect-ratio:1;border-radius:6px;
-    border:1px solid #46516b;
-    background:${opened.has(i)?"#28374a":"#19243a"};
-    color:white;font-size:18px;
-   `;
-
-   if(opened.has(i)){
-    if(mines.has(i))b.textContent="💣";
-    else{
-     let n=neighbors(i).filter(x=>mines.has(x)).length;
-     b.textContent=n||"";
-     b.style.color="#00f5c8";
-    }
-   }else if(flags.has(i))b.textContent="🚩";
-
-   b.onclick=()=>clickCell(i);
-   board.appendChild(b);
-  }
- }
-
- function reveal(i){
-  if(opened.has(i)||flags.has(i)||ended)return;
-  opened.add(i);
-  if(mines.has(i)){
-   ended=true;
-   mines.forEach(x=>opened.add(x));
-   $("mineStatus").textContent="💥 Mina! Siz yutqazdingiz!";
-   drawBoard();
-   return;
-  }
-
-  let count=neighbors(i).filter(x=>mines.has(x)).length;
-  if(count===0){
-   neighbors(i).forEach(x=>{
-    if(!mines.has(x))reveal(x);
-   });
-  }
-
-  if(opened.size===total-mineCount){
-   ended=true;
-   $("mineStatus").textContent="🏆 G‘ALABA! Barcha xavfsiz kataklar ochildi!";
-   addCoins(10);
-  }
- }
-
- function clickCell(i){
-  if(ended)return;
-  if(flagMode){
-   if(opened.has(i))return;
-   if(flags.has(i))flags.delete(i);
-   else if(flags.size<mineCount)flags.add(i);
-   drawBoard();
-  }else{
-   reveal(i);
-   drawBoard();
-  }
- }
-
- gameData.mineClick=clickCell;
- drawBoard();
-}
-
-// 10. BLACKJACK — 21
-
-function blackjack(){
- content.innerHTML=`
- <h3>🃏 Krupierga qarshi 21</h3>
- <div class="mini-card" style="margin:10px">
-  <b>Krupier</b>
-  <div id="dealerCards" class="cards">?</div>
-  <p>Ball: <span id="dealerScore">?</span></p>
- </div>
- <div class="mini-card" style="margin:10px">
-  <b>Siz</b>
-  <div id="playerCards" class="cards"></div>
-  <p>Ball: <span id="playerScore">0</span></p>
- </div>
- <div id="bjStatus" class="big-result">O‘yin boshlanmoqda</div>
- <div class="options">
-  <button class="game-btn" id="hitBtn" onclick="hitBJ()">Hit</button>
-  <button class="secondary" id="standBtn" onclick="standBJ()">Stand</button>
-  <button class="game-btn" onclick="blackjack()">Yangi raund</button>
- </div>
- `;
-
- const deck=[];
- const suits=["♠","♥","♦","♣"];
- const values=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
-
- for(let s of suits){
-  for(let v of values)deck.push({v,s});
- }
- let shuffled=shuffle(deck);
- let player=[shuffled.pop(),shuffled.pop()];
- let dealer=[shuffled.pop(),shuffled.pop()];
- let finished=false;
-
- function points(cards){
-  let total=0,aces=0;
-  cards.forEach(c=>{
-   if(c.v==="A"){total+=11;aces++}
-   else if(["K","Q","J"].includes(c.v))total+=10;
-   else total+=+c.v;
-  });
-  while(total>21&&aces){
-   total-=10;aces--;
-  }
-  return total;
- }
-
- function show(hide=true){
-  $("playerCards").textContent=player.map(c=>c.v+c.s).join("  ");
-  $("playerScore").textContent=points(player);
-
-  $("dealerCards").textContent=hide
-   ?dealer[0].v+dealer[0].s+"  ❔"
-   :dealer.map(c=>c.v+c.s).join("  ");
-
-  $("dealerScore").textContent=hide
-   ?"?"
-   :points(dealer);
- }
-
- function end(message){
-  finished=true;
-  show(false);
-  $("bjStatus").textContent=message;
-  $("hitBtn").disabled=true;
-  $("standBtn").disabled=true;
-  $("hitBtn").style.opacity=".4";
-  $("standBtn").style.opacity=".4";
- }
-
- window.hitBJ=function(){
-  if(finished)return;
-  player.push(shuffled.pop());
-  show();
-  if(points(player)>21)end("💥 Bust! Siz yutqazdingiz.");
-  else if(points(player)===21)standBJ();
- };
-
- window.standBJ=function(){
-  if(finished)return;
-  while(points(dealer)<17&&shuffled.length)dealer.push(shuffled.pop());
-
-  let p=points(player),d=points(dealer);
-
-  if(d>21)end("🏆 Krupier Bust! Siz yutdingiz!");
-  else if(p>d)end("🏆 G‘ALABA!");
-  else if(p===d)end("🤝 Durrang!");
-  else end("😢 Krupier yutdi!");
-  if(p<=21&&(d>21||p>d))addCoins(5);
- };
-
- show();
-
- if(points(player)===21)standBJ();
- else if(points(dealer)===21){
-  if(points(player)===21)end("🤝 Durrang!");
-  else end("😢 Krupierda Blackjack!");
- }
-}
-
-</script>
-
 </body>
 </html>
