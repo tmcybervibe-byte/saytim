@@ -1,298 +1,163 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yangi Yil 2027</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #090612;
-    }
-    canvas {
-      display: block;
-      width: 100vw;
-      height: 100vh;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Davra game bar</title>
+<style>
+body{margin:0}*{box-sizing:border-box}
+/* menyu -> o'yin ekrani; bar taxtasi uslubi */
+:root{color-scheme:dark;--bg:#14110f;--karta:#221d19;--matn:#f4ece0;--xira:#a99d8c;--sariq:#f2b134;--qizil:#e4573d;--yashil:#4fb286}
+body{background:var(--bg);color:var(--matn);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Georgia,serif;margin:0 0 12px;text-wrap:balance} h1{color:var(--sariq);font-size:32px}
+p{margin:8px 0}.xira{color:var(--xira)}
+button{font:inherit;color:var(--matn);background:var(--karta);border:1px solid #4a4038;border-radius:10px;padding:12px 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--sariq)}
+.asosiy{background:var(--sariq);color:#14110f;border-color:var(--sariq);font-weight:700;width:100%;margin-top:10px}
+.menyu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.menyu button{text-align:left;min-height:96px}.menyu b{display:block;font:700 19px Georgia,serif;color:var(--sariq)}
+.menyu span{font-size:13px;color:var(--xira)}
+.karta{background:var(--karta);border-radius:14px;padding:20px;margin:12px 0;text-align:center}
+.katta{font:700 40px/1.2 Georgia,serif;color:var(--sariq);margin:8px 0}
+.son{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.son div{display:flex;align-items:center;gap:12px}.son button{width:44px;padding:8px}
+dl{text-align:left;margin:0}dt{color:var(--xira);font-size:13px;margin-top:8px}dd{margin:0}
+#maydon{height:60vh;border:2px dashed #4a4038;border-radius:16px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--xira)}
+.doira{position:absolute;width:96px;height:96px;margin:-48px;border-radius:50%;border:8px solid;pointer-events:none}
+</style>
 </head>
 <body>
-  <canvas id="canvas"></canvas>
+<main id="app"></main>
+<script>
+const app=document.getElementById("app");
+const tas=n=>Math.floor(Math.random()*n), bir=a=>a[tas(a.length)];
+const arala=a=>{for(let i=a.length-1;i>0;i--){const j=tas(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let taymer=null;
+const toxta=()=>{clearInterval(taymer);clearTimeout(taymer)};
+function ekran(sarlavha,html){
+  toxta();
+  app.innerHTML=(sarlavha?`<button id="orqaga">← Menyu</button><h2 style="margin-top:16px">${sarlavha}</h2>`:"")+html;
+  const o=document.getElementById("orqaga"); if(o)o.onclick=menyu;
+  scrollTo(0,0);
+}
+const q=s=>app.querySelector(s);
+const bos=(s,f)=>q(s).onclick=f;
 
-  <script>
-    const canvas = document.getElementById("canvas");
-    const ctx = canvas.getContext("2d");
+function menyu(){
+  const list=[["Mafiya","Rollarni tarqatish",mafiya],["Bunker","Kim omon qoladi?",bunker],
+    ["Barmoq ruletkasi","Kimga tushadi?",ruletka],["Tasodifiy harf","Harfga soʻz toping",harf],
+    ["Josus","Josusni toping",josus],["Rost yoki jasorat","Savol va topshiriqlar",rost]];
+  ekran("",`<h1>Davra game bar</h1><p class="xira">Bitta telefon, butun davra uchun.</p><div class="menyu">`+
+    list.map((g,i)=>`<button data-i="${i}"><b>${g[0]}</b><span>${g[1]}</span></button>`).join("")+`</div>`);
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>list[b.dataset.i][2]());
+}
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+// Son tanlagich
+function sozlash(nom,maydonlar,qoida,boshla){
+  const v=maydonlar.map(m=>m[1]);
+  ekran(nom,`<p class="xira">${qoida}</p>`+maydonlar.map((m,i)=>`<div class="son"><span>${m[0]}</span><div><button data-k="${i}" data-d="-1">−</button><b id="v${i}">${m[1]}</b><button data-k="${i}" data-d="1">+</button></div></div>`).join("")+`<button class="asosiy" id="go">Boshlash</button>`);
+  app.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k,m=maydonlar[k];
+    v[k]=Math.min(m[3],Math.max(m[2],v[k]+ +b.dataset.d));q("#v"+k).textContent=v[k];
+  });
+  bos("#go",()=>boshla(v));
+}
+// Telefonni navbat bilan uzatib, kartani yashirin koʻrish
+function tarqat(nom,kartalar,tugadi,i=0){
+  if(i>=kartalar.length)return tugadi();
+  ekran(nom,`<div class="karta"><p class="xira">Telefonni bering:</p><div class="katta">${i+1}-oʻyinchi</div><p>Boshqalar qaramasin.</p></div><button class="asosiy" id="koʻr">Kartamni koʻrish</button>`);
+  bos("#koʻr",()=>{
+    ekran(nom,`<div class="karta">${kartalar[i]}</div><button class="asosiy" id="yop">Yashirish va uzatish</button>`);
+    bos("#yop",()=>tarqat(nom,kartalar,tugadi,i+1));
+  });
+}
 
-    window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+function mafiya(){
+  sozlash("Mafiya",[["Oʻyinchilar",8,5,20],["Mafiyachilar",2,1,6]],"Bir kishi boshlovchi boʻladi, u oʻyinchilar soniga kirmaydi.",([n,m])=>{
+    m=Math.min(m,Math.floor((n-1)/2));
+    const r=[...Array(m).fill("Mafiya"),"Komissar","Doktor"];while(r.length<n)r.push("Tinch aholi");
+    const izoh={"Mafiya":"Tunda sheriklaring bilan qurbon tanlaysan.","Komissar":"Har tunda bir kishini tekshirasan.","Doktor":"Har tunda bir kishini davolaysan.","Tinch aholi":"Kunduzi mafiyani topib, ovoz ber."};
+    const rol=arala(r);
+    tarqat("Mafiya",rol.map(x=>`<div class="katta">${x}</div><p>${izoh[x]}</p>`),()=>{
+      ekran("Boshlovchi uchun",`<div class="karta"><dl>`+rol.map((x,i)=>`<dd>${i+1}-oʻyinchi: <b>${x}</b></dd>`).join("")+`</dl></div><p>1. Hamma koʻzini yumadi.<br>2. Mafiya uygʻonib, qurbon tanlaydi.<br>3. Komissar bir kishini tekshiradi.<br>4. Doktor bir kishini davolaydi.<br>5. Tong: natijani eʼlon qiling, muhokama va ovoz berish.</p><p class="xira">Mafiyalar tugasa aholi yutadi. Mafiya soni qolganlarga tenglashsa mafiya yutadi.</p>`);
     });
+  });
+}
 
-    function clamp(val, min, max) {
-      return Math.max(min, Math.min(max, val));
-    }
+function bunker(){
+  const halokat=["Butun dunyoni muz bosdi","Nomaʼlum virus tarqaldi","Ulkan asteroid urildi","Suv toshqini qitʼalarni yutdi","Robotlar boshqaruvni egalladi","Yer yuzini qum boʻroni qopladi"];
+  const kasb=["Shifokor","Oshpaz","Dehqon","Muhandis","Oʻqituvchi","Bloger","Elektrik","Quruvchi","Tikuvchi","Dasturchi","Haydovchi","Qoʻshiqchi","Veterinar","Kimyogar","Sartarosh","Novvoy"];
+  const salom=["Sogʻlom","Koʻzi yaxshi koʻrmaydi","Juda chidamli","Tez-tez shamollaydi","Uxlab yurishi bor","Sportchi"];
+  const hobbi=["Baliq ovi","Shaxmat","Bogʻdorchilik","Duradgorlik","Latifa aytish","Togʻga chiqish","Radio yasash","Pazandalik"];
+  const yuk=["Urugʻlar xaltasi","Dori qutisi","Gitara","Asboblar toʻplami","Fonar va batareyalar","Bir qop guruch","Mushuk","Suv filtri","Ensiklopediya","Arqon"];
+  const sir=["Suvni tozalashni biladi","Qorongʻidan qoʻrqadi","Xurrak otadi","Uch tilda gapiradi","Tikish-bichishni biladi","Hech kimga ishonmaydi","Birinchi yordam kursini oʻtagan","Yashirincha shokolad olib kirgan"];
+  sozlash("Bunker",[["Oʻyinchilar",6,4,16],["Bunkerdagi joylar",3,2,8]],"Har kim oʻz kartasini oladi, har aylanada bittadan maʼlumot ochadi va nega bunkerga kerakligini isbotlaydi. Soʻng ovoz berib bir kishi chiqariladi.",([n,j])=>{
+    j=Math.min(j,n-1);
+    const h=bir(halokat), y=arala([...yuk]), s=arala([...sir]), k=arala([...kasb]), jins=arala(Array.from({length:n},(_,i)=>i%2?"Ayol":"Erkak"));
+    const kartalar=Array.from({length:n},(_,i)=>`<dl>`+[["Kasbi",k[i%k.length]],["Jinsi",jins[i]],["Yoshi",18+tas(53)],["Sogʻligʻi",bir(salom)],["Qiziqishi",bir(hobbi)],["Yuki",y[i%y.length]],["Siri",s[i%s.length]]].map(([a,b])=>`<dt>${a}</dt><dd><b>${b}</b></dd>`).join("")+`</dl>`);
+    const boshi=()=>{ekran("Bunker",`<div class="karta"><p class="xira">Falokat</p><div class="katta">${h}</div><p>Bunkerda faqat <b>${j}</b> ta joy bor.</p></div><button class="asosiy" id="go">Kartalarni tarqatish</button>`);
+      bos("#go",()=>tarqat("Bunker",kartalar,()=>{
+        ekran("Muhokama",`<div class="karta"><p>${h}. Joylar: <b>${j}</b></p><div class="katta" id="vaqt">60</div></div><button class="asosiy" id="t">1 daqiqa berish</button><p class="xira">Kartangizni eslab qoling yoki qogʻozga yozib oling.</p>`);
+        bos("#t",()=>sana(60,"#vaqt"));
+      }));};
+    boshi();
+  });
+}
+function sana(s,sel){
+  clearInterval(taymer);q(sel).textContent=s;
+  taymer=setInterval(()=>{q(sel).textContent=--s;if(s<=0){clearInterval(taymer);q(sel).textContent="Vaqt tugadi";navigator.vibrate?.(400)}},1000);
+}
 
-    function lerp(a, b, t) {
-      return a + (b - a) * t;
-    }
+function ruletka(){
+  ekran("Barmoq ruletkasi",`<p class="xira">Kamida 2 kishi barmogʻini qoʻyib, ushlab tursin.</p><div id="maydon">Barmoqlarni shu yerga qoʻying</div>`);
+  const m=q("#maydon"), b=new Map(), rang=["#f2b134","#e4573d","#4fb286","#5aa9e6","#c77dff","#ff8fab","#f4ece0","#9ccc65","#ff7f11","#00c2c7"];
+  let tugadi=false,n=0;
+  const joy=(el,e)=>{const r=m.getBoundingClientRect();el.style.left=e.clientX-r.left+"px";el.style.top=e.clientY-r.top+"px"};
+  const qayta=()=>{toxta();if(b.size>1)taymer=setTimeout(()=>{
+    tugadi=true;const g=bir([...b.keys()]);
+    b.forEach((el,id)=>{if(id!==g)el.remove();else{el.style.transform="scale(1.6)";el.style.background=el.style.borderColor}});
+    navigator.vibrate?.(300);
+  },3000)};
+  m.onpointerdown=e=>{
+    if(tugadi){if(b.size&&e.isPrimary===false)return;b.forEach(el=>el.remove());b.clear();tugadi=false}
+    m.setPointerCapture(e.pointerId);
+    const el=document.createElement("div");el.className="doira";el.style.borderColor=rang[n++%rang.length];
+    joy(el,e);m.append(el);b.set(e.pointerId,el);qayta();
+  };
+  m.onpointermove=e=>{const el=b.get(e.pointerId);if(el&&!tugadi)joy(el,e)};
+  m.onpointerup=m.onpointercancel=e=>{if(tugadi)return;b.get(e.pointerId)?.remove();b.delete(e.pointerId);qayta()};
+  m.oncontextmenu=e=>e.preventDefault();
+}
 
-    const flakes = Array.from({ length: 85 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: 1.2 + Math.random() * 2.4,
-      speedY: 0.7 + Math.random() * 1.6,
-      drift: Math.random() * Math.PI * 2,
-      alpha: 0.3 + Math.random() * 0.65
-    }));
+function harf(){
+  const h=["A","B","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","X","Y","Z","Oʻ","Gʻ","Sh","Ch"];
+  const t=["Hayvon","Shahar","Ism","Meva yoki sabzavot","Kasb","Davlat","Uy buyumi","Taom","Oʻsimlik","Transport"];
+  ekran("Tasodifiy harf",`<div class="karta"><p class="xira" id="mavzu">Mavzu</p><div class="katta" id="h" style="font-size:96px">?</div><div id="v" class="katta">10</div></div><button class="asosiy" id="go">Harf tanlash</button>`);
+  bos("#go",()=>{toxta();let i=0;q("#v").textContent=10;
+    taymer=setInterval(()=>{q("#h").textContent=bir(h);q("#mavzu").textContent=bir(t);if(++i>14){clearInterval(taymer);sana(10,"#v")}},70);
+  });
+}
 
-    function drawBackgroundAndSnow(t) {
-      const floorY = height * 0.66;
+function josus(){
+  const joylar=["Aeroport","Bozor","Maktab","Shifoxona","Toʻyxona","Choyxona","Kinoteatr","Stadion","Kutubxona","Poyezd","Hayvonot bogʻi","Sartaroshxona","Plyaj","Muzey"];
+  sozlash("Josus",[["Oʻyinchilar",5,3,15]],"Josusdan boshqa hamma joyni biladi. Bir-biringizga savol berib josusni toping. Josus esa joyni topishga harakat qiladi.",([n])=>{
+    const j=bir(joylar), s=tas(n);
+    tarqat("Josus",Array.from({length:n},(_,i)=>i===s?`<div class="katta" style="color:var(--qizil)">Siz josussiz</div><p>Joyni toping va sezdirmang.</p>`:`<p class="xira">Joy</p><div class="katta">${j}</div>`),()=>{
+      ekran("Josus",`<div class="karta"><p>Savollar boshlandi</p><div class="katta" id="v">300</div><p class="xira">soniya</p></div><button class="asosiy" id="a">Javobni ochish</button>`);
+      sana(300,"#v");
+      bos("#a",()=>{toxta();ekran("Javob",`<div class="karta"><p>Josus: <b>${s+1}-oʻyinchi</b></p><p>Joy: <b>${j}</b></p></div>`)});
+    });
+  });
+}
 
-      const sky = ctx.createRadialGradient(
-        width * 0.5,
-        floorY * 0.55,
-        20,
-        width * 0.5,
-        floorY * 0.55,
-        Math.max(width, height) * 0.75
-      );
-      sky.addColorStop(0, "#3b0d24");
-      sky.addColorStop(0.5, "#160a24");
-      sky.addColorStop(1, "#07050e");
-      ctx.fillStyle = sky;
-      ctx.fillRect(0, 0, width, height);
-
-      // Qorli zamin chizig'i
-      const ground = ctx.createLinearGradient(0, floorY, 0, height);
-      ground.addColorStop(0, "#291836");
-      ground.addColorStop(1, "#0b0712");
-      ctx.fillStyle = ground;
-      ctx.fillRect(0, floorY, width, height - floorY);
-
-      ctx.strokeStyle = "rgba(255, 215, 235, 0.35)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, floorY);
-      ctx.lineTo(width, floorY);
-      ctx.stroke();
-
-      // Yog'ayotgan qor
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i];
-        f.y += f.speedY;
-        f.x += Math.sin(t * 1.4 + f.drift + f.y * 0.015) * 0.6;
-
-        if (f.y > height) {
-          f.y = -6;
-          f.x = Math.random() * width;
-        }
-        if (f.x < -10) f.x = width + 10;
-        if (f.x > width + 10) f.x = -10;
-
-        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-        ctx.beginPath();
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    function drawCharacter(x, floorY, scale, dir, t, walkAmount, isGirl) {
-      const step = Math.sin(t * 7.5) * walkAmount;
-      const bodyBob = Math.abs(step) * 3 * scale;
-
-      ctx.save();
-      ctx.translate(x, floorY - bodyBob);
-      ctx.scale(dir * scale, scale);
-
-      // Oyoqlar
-      ctx.lineCap = "round";
-      ctx.lineWidth = 10;
-      ctx.strokeStyle = isGirl ? "#ffd1b3" : "#2b4c7e";
-
-      const legSwing = step * 14;
-      ctx.beginPath();
-      ctx.moveTo(-10, -52);
-      ctx.lineTo(-10 + legSwing, -8);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(10, -52);
-      ctx.lineTo(10 - legSwing, -8);
-      ctx.stroke();
-
-      // Poyabzal
-      ctx.fillStyle = isGirl ? "#ff4d6d" : "#1d1e2c";
-      ctx.beginPath();
-      ctx.ellipse(-10 + legSwing + 4, -4, 10, 5, 0, 0, Math.PI * 2);
-      ctx.ellipse(10 - legSwing + 4, -4, 10, 5, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Gavda / ko'ylak / sviter
-      if (isGirl) {
-        ctx.fillStyle = "#ff5c8a";
-        ctx.beginPath();
-        ctx.moveTo(-14, -105);
-        ctx.lineTo(14, -105);
-        ctx.lineTo(28, -50);
-        ctx.lineTo(-28, -50);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.fillStyle = "#e63946";
-        ctx.beginPath();
-        ctx.roundRect(-18, -108, 36, 58, 10);
-        ctx.fill();
-      }
-
-      // Qo'llar
-      ctx.strokeStyle = isGirl ? "#ffd1b3" : "#e63946";
-      ctx.lineWidth = 8;
-      const armReach = (1 - walkAmount) * 14;
-      ctx.beginPath();
-      ctx.moveTo(10, -98);
-      ctx.lineTo(28 + armReach, -74 - armReach * 0.4);
-      ctx.stroke();
-
-      // Bosh
-      ctx.fillStyle = "#ffd1b3";
-      ctx.beginPath();
-      ctx.arc(0, -128, 19, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Soch va bayramona qalpoqcha
-      if (isGirl) {
-        ctx.fillStyle = "#f4a261";
-        ctx.beginPath();
-        ctx.arc(0, -131, 20, Math.PI * 0.85, Math.PI * 2.15);
-        ctx.lineTo(22, -102);
-        ctx.lineTo(12, -102);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        ctx.fillStyle = "#2b2d42";
-        ctx.beginPath();
-        ctx.arc(0, -133, 20, Math.PI, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Ko'z
-      ctx.fillStyle = "#1b1b1e";
-      ctx.beginPath();
-      ctx.arc(8, -129, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function drawTreeAndGreeting(cx, cy, reveal, t) {
-      if (reveal <= 0.01) return;
-
-      ctx.save();
-      ctx.globalAlpha = reveal;
-      ctx.translate(cx, cy);
-      const s = lerp(0.4, 1.05, reveal);
-      ctx.scale(s, s);
-
-      // Markaziy yorug'lik
-      const glow = ctx.createRadialGradient(0, -55, 6, 0, -55, 130);
-      glow.addColorStop(0, "rgba(255, 225, 110, 0.55)");
-      glow.addColorStop(0.6, "rgba(255, 90, 140, 0.2)");
-      glow.addColorStop(1, "rgba(255, 90, 140, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(0, -55, 130, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Archa tanasi
-      ctx.fillStyle = "#6f4518";
-      ctx.fillRect(-7, -14, 14, 16);
-
-      // Archa qavatlari
-      const tiers = [
-        { y: -96, w: 26, h: 28 },
-        { y: -72, w: 40, h: 32 },
-        { y: -46, w: 54, h: 34 }
-      ];
-
-      for (let i = 0; i < tiers.length; i++) {
-        const tr = tiers[i];
-        ctx.fillStyle = i === 0 ? "#2b9348" : i === 1 ? "#23823e" : "#1b6b32";
-        ctx.beginPath();
-        ctx.moveTo(0, tr.y - tr.h * 0.55);
-        ctx.lineTo(tr.w, tr.y + tr.h * 0.45);
-        ctx.lineTo(-tr.w, tr.y + tr.h * 0.45);
-        ctx.closePath();
-        ctx.fill();
-
-        // Chiroqchalar
-        const lights = [-tr.w * 0.5, 0, tr.w * 0.5];
-        for (let j = 0; j < lights.length; j++) {
-          const blink = 0.55 + 0.45 * Math.sin(t * 6 + i * 2 + j);
-          ctx.fillStyle = (i + j) % 2 === 0
-            ? `rgba(255, 230, 109, ${blink})`
-            : `rgba(255, 107, 129, ${blink})`;
-          ctx.beginPath();
-          ctx.arc(lights[j], tr.y + 4, 4, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // Tepasidagi yulduz
-      ctx.fillStyle = "#ffd166";
-      ctx.beginPath();
-      ctx.arc(0, -132, 8 + Math.sin(t * 5) * 1.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Yangi yil yozuvi
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#fff3b0";
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillText("YANGI YIL", 0, 28);
-
-      ctx.fillStyle = "#ff8fab";
-      ctx.font = "bold 26px sans-serif";
-      ctx.fillText("2027", 0, 55);
-
-      ctx.restore();
-    }
-
-    const start = performance.now();
-
-    function animate(now) {
-      const t = (now - start) / 1000;
-      const floorY = height * 0.66;
-      const scale = clamp(Math.min(width / 800, height / 650), 0.75, 1.35);
-
-      const meetProgress = clamp((t - 0.6) / 4.2, 0, 1);
-      const walkAmount = 1 - clamp((meetProgress - 0.72) / 0.28, 0, 1);
-      const treeReveal = clamp((meetProgress - 0.55) / 0.45, 0, 1);
-
-      const boyX = lerp(width * 0.16, width * 0.41, meetProgress);
-      const girlX = lerp(width * 0.84, width * 0.59, meetProgress);
-
-      drawBackgroundAndSnow(t);
-      drawTreeAndGreeting(
-        (boyX + girlX) * 0.5,
-        floorY - 12 * scale,
-        treeReveal,
-        t
-      );
-      drawCharacter(boyX, floorY, scale, 1, t, walkAmount, false);
-      drawCharacter(girlX, floorY, scale, -1, t, walkAmount, true);
-
-      requestAnimationFrame(animate);
-    }
-
-    requestAnimationFrame(animate);
-  </script>
+function rost(){
+  const r=["Oxirgi marta qachon yolgʻon gapirgansiz?","Bolalikdagi eng kulgili xatongiz qaysi?","Davrada kimga eng koʻp ishonasiz?","Telefoningizda eng koʻp ishlatadigan ilova qaysi?","Nimadan qoʻrqasiz?","Eng gʻalati orzuingiz nima?","Qaysi odatingizni tashlamoqchisiz?","Oxirgi marta nimadan uyalgansiz?"];
+  const j=["10 marta oʻtirib turing.","Istalgan hayvonga taqlid qiling.","Davradagi bir kishiga uchta maqtov ayting.","30 soniya robotdek gapiring.","Burningiz bilan havoga ismingizni yozing.","Yangiliklar boshlovchisidek bugungi kunni aytib bering.","Bir daqiqa kulmay turing, boshqalar kuldirsin.","Oʻz oʻylab topgan raqsingizni koʻrsating."];
+  ekran("Rost yoki jasorat",`<div class="karta"><div id="s" style="font-size:22px">Birini tanlang</div></div><button class="asosiy" id="r" style="background:var(--yashil)">Rost</button><button class="asosiy" id="j" style="background:var(--qizil)">Jasorat</button>`);
+  bos("#r",()=>q("#s").textContent=bir(r));bos("#j",()=>q("#s").textContent=bir(j));
+}
+menyu();
+</script>
 </body>
 </html>
